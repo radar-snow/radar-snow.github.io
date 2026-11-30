@@ -4,6 +4,232 @@
 window.RADAR = {
   editions: [
     {
+      "id": 4,
+      "date": "2026-11-30",
+      "period": "semana de 23/11 a 30/11/2026 (com versões da Store de 05/11 e o Brazil Patch 2m de 20/11, que ainda não tinham entrado)",
+      "summary": [
+        {
+          "tag": "SecOps",
+          "module": "secops",
+          "html": "<strong>NVD 30.7.4:</strong> mudar o indicador de ransomware ou de Early Warning de uma CVE agora recalcula o risco dos VITs. O EPSS ficou de fora de propósito. Para incluí-lo, adicione a condição na business rule <strong>Set recalculate flag</strong> (tutorial da semana)."
+        },
+        {
+          "tag": "SIR",
+          "module": "secops",
+          "html": "<strong>Integrações do SIR (Store de 05/11):</strong> o Zscaler 11.2.7 aceita <strong>OAuth 2.0</strong>. O CrowdStrike Next-Gen SIEM 2.4.5 para de criar incidentes duplicados. O conector do SharePoint 1.3.5 volta a criar subscriptions depois da mudança no Microsoft Graph."
+        },
+        {
+          "tag": "Patch",
+          "module": "secops",
+          "html": "<strong>Brazil Patch 2 e 2m:</strong> corrigem os dashboards do <strong>SIR Workspace</strong> que davam \"Page not found\" depois do upgrade para Brazil e ACLs inválidas no Exception Management do Configuration Compliance."
+        },
+        {
+          "tag": "BCM",
+          "module": "irm",
+          "html": "<strong>BCM, Crisis Management e Operational Resilience:</strong> sem novidade oficial na semana. O Brazil Patch 2m traz as versões de 08/10 (BCM Advanced 2.1.2, Crisis Management 12.1.2), já cobertas na edição nº 2. No IRM, o TPRM Prime 23.1.0 passa a aceitar o modelo Gemma 4 nas skills de IA."
+        },
+        {
+          "tag": "Radar de erros",
+          "module": "secops",
+          "html": "Três registros novos: <strong>Tenable</strong> (VIT reaberto já como \"Target Missed\" por causa do First Found antigo, sem solução), <strong>Defender</strong> (como reprocessar um incidente já ingerido, por funcionário da ServiceNow) e <strong>Early Warning</strong> (risco não era recalculado, corrigido no NVD 30.7.4)."
+        }
+      ],
+      "items": [
+        {
+          "module": "secops",
+          "subs": [
+            "VR / USEM"
+          ],
+          "kicker": "Security Operations · Store, 05/11/2026",
+          "title": "NVD 30.7.4: indicadores de ransomware e Early Warning passam a recalcular o risco",
+          "rows": [
+            [
+              "O que mudou",
+              "<ul><li><strong>Vulnerability Response Integration with NVD 30.7.4:</strong> antes, quando o indicador de ransomware ou de Early Warning de uma CVE mudava, o risk score dos vulnerable items afetados não era reavaliado. Agora é. A melhoria também deixa mais confiável o roll-up dos dados de SSVC da CVE para as vulnerabilidades.</li><li><strong>EPSS fica de fora de propósito:</strong> segundo a release note, o EPSS muda quase todo dia, então mudanças nele não disparam reavaliação automática. Quem quiser incluir precisa adicionar o EPSS às condições de reavaliação.</li><li><strong>Vulnerability Response Common Workspace 30.9.5:</strong> volta a ser possível criar CI lookup rules para fontes que fazem scan de VR e de AVR. O formulário mostra e exige o campo <strong>Applies to</strong> quando necessário e não se apaga mais quando o save falha.</li></ul>"
+            ],
+            [
+              "Integrações afetadas",
+              "Armis Early Warning (o card ganhou um registro \"resolvido\" no radar de erros). Indiretamente, todas as fontes de CVE que alimentam regras de risco com ransomware ou Early Warning."
+            ],
+            [
+              "Por que importa",
+              "Sem essa correção, uma CVE que passava a ter sinal de exploração iminente continuava com o risco antigo nos VITs até outro evento disparar o recálculo. Para quem usa o Early Warning como critério na regra de risco, era justamente o caso de uso que falhava."
+            ]
+          ],
+          "suggestion": "Depois de atualizar o NVD para a 30.7.4, escolha uma CVE com Early Warning recente e confira se o risk score dos VITs mudou. Se a sua regra de risco usa EPSS, decida com o time se vale recalcular a cada mudança diária: o volume de recálculos pode ser alto em instâncias grandes. Teste em sub-produção antes.",
+          "howto": [
+            {
+              "featured": true,
+              "title": "Incluir o EPSS nas condições de recálculo do risco",
+              "release": "Família Brazil · Vulnerability Response (vale também para as famílias anteriores, que têm a mesma página)",
+              "basis": "Resumo da página oficial \"Add EPSS Score condition in Risk calculator Business Rule\" (docs, atualizada em 10/09/2026). A necessidade de fazer isso foi reforçada na release note do NVD 30.7.4.",
+              "prereqs": [
+                "Role <code>sn_vul.manage_risk_score_configuration</code>."
+              ],
+              "path": "All &gt; System Definition &gt; Business Rule",
+              "steps": [
+                "Vá em <strong>System Definition &gt; Business Rule</strong>.",
+                "Procure a business rule <strong>Set recalculate flag</strong>. Existem duas com esse nome; a doc diz que você pode usar qualquer uma delas.",
+                "Abra a aba <strong>When to run</strong>.",
+                "Selecione <strong>Add \"OR\" Clause</strong>, escolha <strong>EPSS Score</strong> no campo e <strong>changes</strong> no operador.",
+                "Selecione <strong>Update</strong>."
+              ],
+              "note": "Segundo a doc, esse procedimento é necessário para que as atualizações de EPSS nas vulnerabilidades desçam para os vulnerable items. O caminho de menu foi reconstruído: a página exibe \"AllSystem DefinitionBusiness Rule\" sem separadores. <em>Sugestão:</em> como isso altera uma business rule OOB, registre a mudança num update set e revise-a a cada upgrade do VR.",
+              "docUrl": "https://www.servicenow.com/docs/r/security-management/vulnerability-response/add-epss-score-condition-risk-calc-business-rule.html"
+            }
+          ],
+          "sources": [
+            {
+              "title": "Vulnerability Response Integration with NVD release notes (Store Version History)",
+              "url": "https://www.servicenow.com/docs/r/store-release-notes/store-secops-rn-vr-nvd.html",
+              "note": "versão 30.7.4, novembro de 2026"
+            },
+            {
+              "title": "Vulnerability Response Common Workspace release notes (Store Version History)",
+              "url": "https://www.servicenow.com/docs/r/store-release-notes/store-secops-rn-vr-common-ws.html",
+              "note": "versão 30.9.5, novembro de 2026"
+            }
+          ]
+        },
+        {
+          "module": "secops",
+          "subs": [
+            "SIR"
+          ],
+          "kicker": "Security Operations · Store, 05/11/2026",
+          "title": "Integrações do SIR: OAuth 2.0 no Zscaler e fim dos duplicados do CrowdStrike Next-Gen SIEM",
+          "rows": [
+            [
+              "O que mudou",
+              "<ul><li><strong>Security Incident Response integration with Zscaler 11.2.7:</strong> passa a aceitar autenticação <strong>OAuth 2.0 client-credentials</strong>, além de basic auth com API key. Você escolhe o método que combina com o seu tenant Zscaler e pode trocar quando quiser; todos os recursos funcionam com os dois.</li><li><strong>CrowdStrike Next-Gen SIEM 2.4.5:</strong> detecções com IDs compostos longos (cerca de 105 caracteres) não são mais truncadas. Isso evita security incidents duplicados quando a CrowdStrike atualiza essas detecções depois. A tela de Mapping mostra as cinco primeiras sample events sem esperar a busca terminar.</li><li><strong>Microsoft SharePoint File Explorer Connector 1.3.5:</strong> corrige falhas na criação de subscriptions causadas pelo novo modelo de segurança do Microsoft Graph. As subscriptions existentes não são afetadas.</li></ul>"
+            ],
+            [
+              "Por que importa",
+              "OAuth 2.0 tira a dependência de usuário, senha e API key de um admin do Zscaler. Os duplicados do NG-SIEM inflavam a fila do SOC e as métricas de MTTR."
+            ],
+            [
+              "Fora do guia",
+              "Nenhuma das três integrações está nos 16 cards da aba Integrações, por isso não houve registro no radar de erros."
+            ]
+          ],
+          "suggestion": "Se você usa o Zscaler no SIR, planeje a troca para OAuth 2.0 junto com a revisão de contas de serviço. A doc diz que configurações antigas continuam em Basic Auth até alguém trocar o Authentication Type. Para o NG-SIEM, depois de atualizar, procure incidentes duplicados abertos antes da 2.4.5 e feche-os como duplicados.",
+          "howto": [
+            {
+              "title": "Trocar a integração Zscaler do SIR para OAuth 2.0",
+              "release": "Família Brazil · Security Incident Response integration with Zscaler (OAuth disponível a partir da 11.2.7)",
+              "basis": "Resumo da página oficial \"Install and configure Security Incident Response integration with Zscaler\" (docs, release Brazil).",
+              "prereqs": [
+                "Role <code>sn_si.admin</code>.",
+                "App Security Incident Response integration with Zscaler instalado pela Store.",
+                "Client ID, Client Secret e Vanity Domain do Zscaler ZIdentity."
+              ],
+              "path": "Security Operations &gt; Integrations &gt; Integration Configurations",
+              "steps": [
+                "Vá em <strong>Security Operations &gt; Integrations &gt; Integration Configurations</strong>.",
+                "Procure o tile <strong>Security Incident Response integration with Zscaler</strong> e abra a configuração existente (ou selecione <strong>Configure</strong> &gt; <strong>Create new configuration</strong>).",
+                "Em <strong>Authentication Type</strong>, escolha <strong>OAuth 2.0</strong>.",
+                "Preencha <strong>Vanity Domain (Token Domain)</strong> (ex.: acme.zslogin.net), <strong>Client ID</strong> e <strong>Client Secret</strong>.",
+                "Selecione <strong>Validate and Update</strong>. A instância confere os campos e valida a conexão pedindo um token ao endpoint OAuth do ZIdentity."
+              ],
+              "note": "A doc avisa que configurações criadas antes do suporte a OAuth usam Basic Auth; para trocar, basta mudar o Authentication Type, preencher os campos do novo método e validar. O caminho de menu foi reconstruído: a página exibe \"Security OperationsIntegrationsIntegration Configurations\" sem separadores.",
+              "docUrl": "https://www.servicenow.com/docs/r/security-management/security-incident-response/install-zscaler-integration-for-security-operations.html"
+            }
+          ],
+          "sources": [
+            {
+              "title": "Security Incident Response integration with Zscaler release notes (Store Version History)",
+              "url": "https://www.servicenow.com/docs/r/store-release-notes/store-secops-rn-zscaler.html",
+              "note": "versão 11.2.7, novembro de 2026"
+            },
+            {
+              "title": "Security Incident Response Integration with CrowdStrike Next-Gen SIEM release notes (Store Version History)",
+              "url": "https://www.servicenow.com/docs/r/store-release-notes/store-secops-rn-sir-int-crowdstrike-next-gen-siem.html",
+              "note": "versão 2.4.5, novembro de 2026"
+            },
+            {
+              "title": "Microsoft SharePoint File Explorer Connector for SIR release notes (Store Version History)",
+              "url": "https://www.servicenow.com/docs/r/store-release-notes/store-secops-rn-ms-sharepoint-file-explorer.html",
+              "note": "versão 1.3.5, novembro de 2026"
+            }
+          ]
+        },
+        {
+          "module": "secops",
+          "subs": [
+            "SIR",
+            "VR / USEM",
+            "Configuration Compliance"
+          ],
+          "kicker": "Security Operations · Release notes de patch, 05/11 e 20/11/2026",
+          "title": "Brazil Patch 2 e 2m: dashboards do SIR Workspace voltam a abrir",
+          "rows": [
+            [
+              "O que mudou",
+              "<ul><li><strong>PRB2069672 (Security Incident Response Workspace):</strong> depois do upgrade para Brazil, a maioria dos dashboards do menu lateral não carregava e mostrava \"Page not found\". Corrigido no Brazil Patch 2 (05/11).</li><li><strong>PRB2069210 (Vulnerability Response):</strong> ACLs inválidas na configuração de Exception Management do Configuration Compliance. Corrigido no mesmo patch.</li><li><strong>Brazil Patch 2m (20/11):</strong> é um release mensal \"m\". Segundo a nota, inclui tudo do Patch 2 mais as versões mais novas das apps de IA e das apps compatíveis da Store. Para SecOps, a mudança listada é a compatibilidade com Brazil do <strong>Operational Technology Vulnerability Response 31.0.2</strong> e do OT Hardware Vulnerability Assessment 4.2.1 (PRB2107414).</li></ul>"
+            ],
+            [
+              "Atenção",
+              "A lista de apps da Store que acompanha o Patch 2m traz versões anteriores às de novembro para várias apps de SecOps (por exemplo, Vulnerability Response 30.9.2, NVD 30.4.2, Tenable 30.4.4 e Wiz 32.7.0). As versões de 05/11 continuam vindo pela Store."
+            ],
+            [
+              "Por que importa",
+              "Quem subiu para Brazil e perdeu os dashboards do SIR Workspace tem a correção oficial no Patch 2. O aviso das versões evita achar que o patch \"m\" já deixou as integrações de VR na última versão."
+            ]
+          ],
+          "suggestion": "Se os dashboards do SIR Workspace sumiram depois do upgrade, confira o patch da instância antes de abrir caso. Depois de aplicar o Patch 2m, compare as versões instaladas das apps de SecOps com a Store e agende as atualizações de novembro.",
+          "sources": [
+            {
+              "title": "Brazil Patch 2 (release notes)",
+              "url": "https://www.servicenow.com/docs/r/release-notes/brazil-patch-2.html",
+              "note": "lançado em 05/11/2026"
+            },
+            {
+              "title": "Brazil Patch 2m (release notes)",
+              "url": "https://www.servicenow.com/docs/r/release-notes/bp2m-release-notes.html",
+              "note": "lançado em 20/11/2026"
+            },
+            {
+              "title": "Operational Technology Vulnerability Response release notes (Store Version History)",
+              "url": "https://www.servicenow.com/docs/r/store-release-notes/store-rn-manufacturing-op-tech-vr.html",
+              "note": "versão 31.0.2"
+            }
+          ]
+        },
+        {
+          "module": "irm",
+          "subs": [
+            "TPRM",
+            "Licenciamento"
+          ],
+          "kicker": "Integrated Risk Management · Release notes de patch, 20/11/2026",
+          "title": "TPRM Prime 23.1.0 aceita o modelo Gemma 4 nas skills de IA",
+          "rows": [
+            [
+              "O que mudou",
+              "Na lista de apps do Brazil Patch 2m, o <strong>Third-party Risk Management Prime 23.1.0</strong> traz três mudanças: a configuração de IA passa a aceitar o modelo <strong>Gemma 4 26B A4B</strong> nas skills de recomendação e de resumo de issues; os prompts da skill de resumo de issues do TPRM foram atualizados para o modelo Now LLM Generic; e os registros de AI asset subscription passam a aceitar o licenciamento <strong>Mixed AI Native SKU</strong>."
+            ],
+            [
+              "BCM e Crisis Management",
+              "O mesmo patch lista BCM Advanced 2.1.2, BCM Foundation 2.1.3, BCM Prime 1.0.3, Crisis Management 12.1.2 e a integração com Everbridge Notifications 12.1.2, todas de 08/10/2026. Não há versão nova de BCM, Crisis Management ou Operational Resilience (22.5.0) na semana."
+            ],
+            [
+              "Por que importa",
+              "Quem usa as skills de IA do TPRM ganha outra opção de modelo. A menção ao Mixed AI Native SKU sugere mudança no jeito de licenciar IA no IRM, mas a nota não explica o modelo."
+            ]
+          ],
+          "suggestion": "Antes de trocar o modelo das skills de TPRM, compare a qualidade dos resumos de issue com o modelo atual em sub-produção. Sobre o Mixed AI Native SKU, confirme com o account team se o seu contrato é afetado.",
+          "sources": [
+            {
+              "title": "Brazil Patch 2m (release notes): tabela de apps da Store",
+              "url": "https://www.servicenow.com/docs/r/release-notes/bp2m-release-notes.html",
+              "note": "linha Third-party Risk Management Prime 23.1.0"
+            }
+          ]
+        }
+      ],
+      "notes": "Semana sem anúncios novos no newsroom (o último relevante é de 18/11) e sem versões novas da Store desde 05/11. A próxima leva mensal deve sair no início de dezembro, mas não há data oficial. Por isso esta edição traz as versões de 05/11 que ainda não tinham entrado (NVD, VR Common Workspace e integrações do SIR) e os Brazil Patch 2 e 2m. BCM, Crisis Management e Operational Resilience: nenhuma novidade oficial (release notes, Store, Community e newsroom conferidos). Armis e Veza: nada novo além do recálculo de risco por Early Warning no NVD 30.7.4. Sem \"Como aplicar\" nos itens de patch e de TPRM: as notas de patch só listam correções, e a nota do TPRM não aponta procedimento. O artigo de um funcionário da ServiceNow sobre reprocessar incidentes do Defender (24/11) entrou só no radar de erros: o procedimento é por background script, para ambientes não produtivos, e não é página oficial da doc."
+    },
+    {
       "id": 3,
       "date": "2026-11-23",
       "period": "semana de 16/11 a 23/11/2026 (com as versões da Store de 05/11 que ficaram fora da edição nº 2)",
@@ -674,6 +900,7 @@ window.RADAR = {
 
   /* Agenda: eventos oficiais. A página esconde automaticamente os que já passaram. */
   events: [
+    {"date":"2026-12-29","module":"secops","title":"Office Hours: Security Operations Applications (dezembro)","detail":"ServiceNow Exchange · online; a página de inscrição diz que acontece toda última terça do mês, às 8h PT (13h em Brasília)","url":"https://info.servicenow.com/ServiceNowExchange-SecurityandRisk-Solutions.html"},
     { date: "2026-11-24", module: "secops", title: "Office Hours: Security Operations Applications", detail: "ServiceNow Exchange · online, perguntas livres ao time de produto de SecOps", url: "https://www.servicenow.com/community/secops-events/servicenow-exchange-office-hours-security-operations/ec-p/3622626" },
     {"date":"2026-11-18","module":"secops","title":"What's New &amp; What's Next for Security Case Management, Q4 2026","detail":"webinar do time de produto · SIR, TISC e Otto para SIR · 8h–9h PT (13h–14h em Brasília)","url":"https://www.servicenow.com/community/secops-events/what-s-new-amp-what-s-next-for-security-case-management-q4-2026/ev-p/3620823"},
     { date: "2026-11-18", module: "irm", title: "Workshop virtual: Business Continuity Management", detail: "10h–12h PT (15h–17h em Brasília)", url: "https://info.servicenow.com/ServiceNowExchange-SecurityandRisk-Solutions.html?cid=losn:com" },

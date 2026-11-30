@@ -71,6 +71,18 @@ window.RADAR_INT = {
       ],
       "issues": [
         {
+          "level": "comunidade",
+          "status": "sem solução",
+          "date": "2026-11",
+          "added": "2026-11-30",
+          "problem": "VIT reaberto pelo Tenable já entra como \"Target Missed\": a remediation target usa o \"First Found\" de uma detecção antiga e fechada. O Tenable reaproveita plugins genéricos (ex.: fim de vida do .NET), então um VIT fechado há um ano (.NET 6) reabriu nesta semana por causa do .NET 8",
+          "fix": "Sem resposta na thread até 30/11. O autor avalia usar \"Last Opened\" em vez de \"First Found\", mas teme que os times de remediação fechem VITs à mão só para zerar o prazo. Pergunta em aberto: dá para usar o First Found só de detecções ativas? <em>Sugestão:</em> antes de trocar a data-base da target, levante quantos VITs reabertos vêm de plugins genéricos e trate esses plugins à parte (regra de target específica ou revisão manual).",
+          "src": {
+            "title": "Remediation Targets - using \"First Seen\" erroneously causing \"Target Missed\" (Community, usuário, nov/2026, sem resposta)",
+            "url": "https://www.servicenow.com/community/secops-forum/remediation-targets-using-quot-first-seen-quot-erroneously/td-p/3624404"
+          }
+        },
+        {
           "level": "servicenow",
           "status": "ver KB",
           "date": "2026-09",
@@ -493,6 +505,18 @@ window.RADAR_INT = {
         "Teste a volta: feche um incidente no SIR e confira o status no Defender."
       ],
       "issues": [
+        {
+          "level": "servicenow",
+          "status": "observação",
+          "date": "2026-11",
+          "added": "2026-11-30",
+          "problem": "Incidente do Defender já ingerido não pode ser reprocessado só rodando a ingestão de novo: o evento de ingestão só dispara para dados novos",
+          "fix": "Artigo de funcionária da ServiceNow (24/11) mostra o caminho, indicado para ambientes não produtivos: (1) abra o Security Incident gerado e, pelo número do incidente, o registro bruto de importação; copie o sys_id; (2) apague a linha do related list <strong>Defender Incident to Task</strong>; (3) apague o Security Incident gerado, se houver; (4) rode o background script do artigo, que recoloca o registro bruto (<code>sn_sec_def_sntl_incident_raw</code>) na fila. O profile de ingestão do Defender precisa estar ativo. O artigo recomenda filtrar o profile pelos IDs dos incidentes que você quer reprocessar.",
+          "src": {
+            "title": "Reprocessing a Microsoft Defender Incident Raw Record in Security Incident Response (Community, funcionária ServiceNow, nov/2026)",
+            "url": "https://www.servicenow.com/community/secops-articles/reprocessing-a-microsoft-defender-incident-raw-record-in/ta-p/3624374"
+          }
+        },
         {
           "level": "comunidade",
           "status": "sem solução",
@@ -2293,6 +2317,18 @@ window.RADAR_INT = {
         "Acompanhe o histórico de execuções e a saúde da ingestão na página de overview da integração."
       ],
       "issues": [
+        {
+          "level": "oficial",
+          "status": "resolvido",
+          "date": "2026-11",
+          "added": "2026-11-30",
+          "problem": "Mudança no indicador de Early Warning (ou de ransomware) de uma CVE não disparava a reavaliação do risk score dos vulnerable items afetados",
+          "fix": "Corrigido no <strong>Vulnerability Response Integration with NVD 30.7.4</strong> (Store, nov/2026). Mudanças no EPSS continuam sem disparar o recálculo automático de propósito; para incluí-las, adicione o EPSS às condições da business rule <strong>Set recalculate flag</strong> (ver o tutorial da edição nº 4).",
+          "src": {
+            "title": "Vulnerability Response Integration with NVD release notes, versão 30.7.4 (docs ServiceNow, nov/2026)",
+            "url": "https://www.servicenow.com/docs/r/store-release-notes/store-secops-rn-vr-nvd.html"
+          }
+        },
         {
           "level": "oficial",
           "status": "mudança",
