@@ -7,7 +7,7 @@ var __EXP = __D + "employee-service-management/employee-experience-foundation/";
 var __KB = "https://support.servicenow.com/kb?id=kb_article_view&sysparm_article=";
 var __IBM = "https://ibmresilient.github.io/resilient-community-apps/fn_service_now/docs/install_guide/README.html";
 window.RADAR_INT = {
-  "reviewed": "2026-11-24",
+  "reviewed": "2026-12-01",
   "release": "Brazil",
   "tag": "ITSM",
   "items": [
@@ -109,6 +109,18 @@ window.RADAR_INT = {
         "Comentários e fechamento voltam para o Defender."
       ],
       "issues": [
+        {
+          "added": "2026-12-01",
+          "level": "servicenow",
+          "status": "observação",
+          "date": "2026-11",
+          "problem": "Incidente do Defender já ingerido não é reprocessado só rodando a ingestão de novo: o evento de ingestão só dispara para dados novos",
+          "fix": "Artigo de funcionária da ServiceNow (24/11) mostra o caminho, indicado para ambientes não produtivos: apagar a linha do related list <strong>Defender Incident to Task</strong> e o security incident gerado, e rodar o background script do artigo, que recoloca o registro bruto (<code>sn_sec_def_sntl_incident_raw</code>) na fila. O profile de ingestão precisa estar ativo. <em>Sugestão:</em> filtre o profile pelos IDs dos incidentes a reprocessar e confira se o incidente de TI vinculado também precisa ser refeito. Passo a passo completo no guia do Radar SecOps.",
+          "src": {
+            "title": "Reprocessing a Microsoft Defender Incident Raw Record in Security Incident Response (Community, funcionária ServiceNow, nov/2026)",
+            "url": "https://www.servicenow.com/community/secops-articles/reprocessing-a-microsoft-defender-incident-raw-record-in/ta-p/3624374"
+          }
+        },
         {
           "added": "2026-11-13",
           "level": "oficial",

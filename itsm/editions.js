@@ -3,6 +3,208 @@ var RN = "https://www.servicenow.com/docs/r/release-notes/";
 window.RADAR = {
   "editions": [
     {
+      "id": 3,
+      "date": "2026-12-01",
+      "period": "25/11 a 01/12/2026 (versões da Store de novembro e Brazil Patch 2m)",
+      "summary": [
+        {
+          "tag": "segurança",
+          "module": "warn",
+          "html": "<strong>ITSM Autonomous Workforce 1.3.3:</strong> o Catalog Agent do L1 IT Service Desk AI Specialist rodava com todos os roles de quem o acionava. Um usuário privilegiado ou uma prompt injection podia pedir itens de catálogo com esse privilégio. Atualize."
+        },
+        {
+          "tag": "ia",
+          "module": "warn",
+          "html": "<strong>Otto for ITSM 18.1.0 e 18.1.1</strong> (e ITSM Foundation, Advanced e Prime 2.4.3/2.4.4): os resumos de incidente, request e change passam a usar Gemini 3.5 Flash e Claude Sonnet 4.6 por padrão. O <strong>Problem Summarization</strong> vem desligado."
+        },
+        {
+          "tag": "ai specialist",
+          "module": "secops",
+          "html": "<strong>Novo dashboard do AI Specialist (1.3.0):</strong> funil de atribuição até resolução durável, tendência de auto-resolve e cobertura e um gráfico das recomendações de reatribuição."
+        },
+        {
+          "tag": "release",
+          "module": "secops",
+          "html": "<strong>Brazil Patch 2m (20/11) e hotfix W48 (25/11):</strong> o 2m soma o Patch 2 às versões mais recentes das apps de IA. Para ITSM, as correções são as mesmas do Patch 2."
+        }
+      ],
+      "items": [
+        {
+          "module": "secops",
+          "subs": [
+            "IA (Otto)",
+            "Upgrade e segurança",
+            "Incident"
+          ],
+          "alert": true,
+          "kicker": "ITSM Autonomous Workforce 1.3.0 e 1.3.3 · Store, nov/2026",
+          "title": "L1 IT Service Desk AI Specialist: correções de acesso e novo dashboard de desempenho",
+          "rows": [
+            [
+              "Segurança (1.3.3 e 1.3.0)",
+              "<ul><li><strong>1.3.3:</strong> o Catalog Agent rodava as ferramentas de pedido de catálogo e de engajamento com <strong>todos os roles da sessão</strong> que o acionava. Um usuário privilegiado ou uma prompt injection podia submeter pedidos com esse privilégio. Agora ele roda só com os roles de AI Specialist worker e service desk agent.</li><li><strong>1.3.0:</strong> falhas de controle de acesso deixavam usuários ou chamadas de ferramenta injetadas lerem registros além das permissões pelo Catalog Agent e pelas ferramentas do AI Specialist. Passos de IA generativa também rodavam sem checar o acesso do usuário que disparou.</li></ul>"
+            ],
+            [
+              "Outras correções (1.3.3)",
+              "<ul><li>O limite de interações com o solicitante valia 3, e não o padrão de 10, quando o campo estava vazio ou zerado.</li><li>O AI Specialist não buscava nas fontes de pesquisa externas configuradas, como web crawler.</li><li>Dados pessoais copiados da descrição (assinatura, nome de colega) eram tratados como vazamento e o incidente era reatribuído sem necessidade.</li><li>E-mails redigidos apareciam em branco; agora ficam parcialmente mascarados e outros dados mostram <code>[REDACTED]</code>.</li><li>Os gráficos de motivos de reatribuição contavam pela data do run, não pela data de fechamento do incidente.</li><li>Grupos de atribuição deixam de ser obrigatórios no profile base do AI Specialist.</li></ul>"
+            ],
+            [
+              "Novidades (1.3.0)",
+              "<ul><li>Dashboard AI Specialist Performance com gráfico de tendência do auto-resolve durável e da cobertura, funil de quatro etapas (do incidente atribuído a grupo elegível até a resolução durável) e gráfico das recomendações de reatribuição entre grupos (adotadas, recusadas ou pendentes).</li><li>O admin define em qual portal abrem os links de conhecimento e catálogo enviados ao solicitante.</li><li>O AI Specialist preenche variáveis do catálogo com dados do incidente e do caller e faz menos perguntas.</li><li>Depois de três falhas ao montar uma nota, ele passa o incidente para uma pessoa.</li></ul>"
+            ],
+            [
+              "Por que importa",
+              "As correções de acesso tocam o ponto mais sensível de um agente autônomo: agir com mais privilégio do que deveria. Quem já usa o AI Specialist em produção deve tratar a 1.3.3 como atualização de segurança."
+            ]
+          ],
+          "suggestion": "Atualize o ITSM Autonomous Workforce para 1.3.3 na próxima janela. Antes, confira no Store o requisito de família da versão. Depois, revise o campo de limite de interações do profile: se estava vazio, o comportamento muda de 3 para 10 interações. Use o novo funil para mostrar à gestão quanto do volume elegível está sendo resolvido de forma durável.",
+          "howto": [
+            {
+              "featured": true,
+              "title": "ver o desempenho do L1 IT Service Desk AI Specialist",
+              "release": "Brazil",
+              "basis": "Procedimento \"View the performance of the L1 IT Service Desk AI Specialist\" da documentação oficial.",
+              "prereqs": [
+                "Role <code>sn_sow_itsm_common.sn_service_desk_manager</code> ou <code>admin</code>.",
+                "ServiceNow Otto for ITSM instalado: os gráficos usam o ZTSD Worker Template da coleção de agentes de ITSM."
+              ],
+              "path": "All &gt; Service Operations Workspace",
+              "steps": [
+                "Vá em All &gt; Service Operations Workspace.",
+                "Na Homepage, selecione o card <strong>L1 Service Desk AI Specialist</strong>.",
+                "No guided setup do AI Specialist, abra a aba <strong>Performance</strong>.",
+                "Revise o dashboard de desempenho do AI Specialist.",
+                "Opcional: selecione uma visualização para abrir, numa aba do SOW, a lista dos incidentes que ela representa. A lista respeita os filtros e o período ativos."
+              ],
+              "note": "Para médias como Mean time to resolution, a lista mostra os incidentes usados no cálculo. Os gráficos novos da versão 1.3.0 (funil, tendência e reatribuição) aparecem nesse mesmo dashboard. <em>Sugestão:</em> revise o dashboard toda semana nas primeiras semanas de uso e ajuste profile e tarefas a partir dele.",
+              "docUrl": "https://www.servicenow.com/docs/r/it-service-management/perf-l1-sd-ai-spec.html"
+            }
+          ],
+          "sources": [
+            {
+              "title": "ITSM Autonomous Workforce release notes (versões 1.3.0 e 1.3.3)",
+              "url": "https://www.servicenow.com/docs/r/store-release-notes/store-rn-itsm-autonomous-workforce.html",
+              "note": "docs oficiais · Store"
+            },
+            {
+              "title": "View the performance of the L1 IT Service Desk AI Specialist",
+              "url": "https://www.servicenow.com/docs/r/it-service-management/perf-l1-sd-ai-spec.html",
+              "note": "docs oficiais"
+            }
+          ]
+        },
+        {
+          "module": "secops",
+          "subs": [
+            "IA (Otto)",
+            "Change",
+            "Incident"
+          ],
+          "kicker": "ServiceNow Otto for ITSM 18.1.0 e 18.1.1 · ITSM Foundation, Advanced e Prime 2.4.3 e 2.4.4 · Store, nov/2026",
+          "title": "Otto for ITSM troca os modelos padrão e desliga o Problem Summarization",
+          "rows": [
+            [
+              "Modelos padrão (18.1.0 / 2.4.3)",
+              "<ul><li>Resumo de incidente (New, In progress, Resolved e Closed) e geração de resolution notes passam a usar <strong>Gemini 3.5 Flash e Claude Sonnet 4.6</strong>. As configurações antigas ficam com prioridade menor.</li><li>Resumos de request, RITM e catalog task, resumo de change e explicação de risco de change trocam os modelos pequenos pelos mesmos dois.</li><li>O gerador de respostas do Change risk assessment no Gemini passa de Gemini 2.5 Flash Lite para Gemini 3.5 Flash.</li><li>Release notes generation, Classify consent, Simplify description e Engagement Message Composer também mudam.</li></ul>"
+            ],
+            [
+              "Mudanças na 18.1.1 / 2.4.4",
+              "<ul><li>O skill <strong>Problem Summarization</strong> passa a vir desligado por padrão.</li><li>Novas configurações de prompt para Claude Sonnet 4.6, Gemini 3.5 Flash e Gemma 4 em deflexão de ticket, resumos de status e de service disruption, dashboard de interações de ITSM e contexto do incident assist.</li><li>Corrigido: resumos de RITM mostravam preço zero como se fosse preço real em itens sem preço configurado.</li><li>Corrigido: em instalação nova, o job de topic clustering não era criado.</li></ul>"
+            ],
+            [
+              "Correções de agentes (18.1.0)",
+              "<ul><li>Change outage assistant converte datas no formato do usuário (ex.: MM-dd-yyyy) para ISO 8601 e pergunta quando a data é ambígua.</li><li>A ferramenta Get relevant knowledge articles volta a achar artigos quando o índice semântico tem nome diferente do padrão.</li><li>O app não apaga mais um complex object global do Flow Designer, que fazia flows falharem após a instalação.</li><li>Links colados em Additional comments no modal de resolução do SOW continuam clicáveis.</li></ul>"
+            ],
+            [
+              "Por que importa",
+              "Trocar o modelo muda o texto que o agente recebe: tamanho, tom e qualidade dos resumos. Quem usa o resumo de problema vai notar que ele sumiu depois da atualização."
+            ]
+          ],
+          "suggestion": "Antes de atualizar em produção, gere resumos de alguns incidentes e changes reais em subprod e compare com a versão atual. Se o time usa Problem Summarization, inclua no roteiro do upgrade religar o skill. Se o datacenter ou a política da empresa restringe provedores de modelo, confira com o account team quais configurações ficam ativas.",
+          "sources": [
+            {
+              "title": "ServiceNow Otto for ITSM release notes (versões 18.1.0 e 18.1.1)",
+              "url": "https://www.servicenow.com/docs/r/store-release-notes/store-rn-itsm-now-assist.html",
+              "note": "docs oficiais · Store"
+            },
+            {
+              "title": "ITSM - Foundation release notes (versões 2.4.3 e 2.4.4)",
+              "url": "https://www.servicenow.com/docs/r/store-release-notes/store-rn-itsm-foundation.html",
+              "note": "docs oficiais · Store"
+            },
+            {
+              "title": "ITSM - Advanced release notes",
+              "url": "https://www.servicenow.com/docs/r/store-release-notes/store-rn-itsm-advanced.html",
+              "note": "docs oficiais · Store"
+            },
+            {
+              "title": "ITSM - Prime release notes",
+              "url": "https://www.servicenow.com/docs/r/store-release-notes/store-rn-itsm-prime.html",
+              "note": "docs oficiais · Store"
+            }
+          ]
+        },
+        {
+          "module": "secops",
+          "subs": [
+            "Upgrade e segurança"
+          ],
+          "kicker": "Brazil Patch 2m · 20/11/2026 · hotfix W48 · 25/11/2026",
+          "title": "Patch 2m: Patch 2 mais as apps de IA mais recentes",
+          "rows": [
+            [
+              "O que é",
+              "O Brazil Patch 2m saiu em 20/11/2026. É a primeira release mensal com \"m\" no nome: traz tudo do patch base, a versão mais recente de todas as apps de IA e as dependências não-IA dessas apps. As correções de segurança estão no KB3234986."
+            ],
+            [
+              "Para ITSM",
+              "As correções de ITSM são as mesmas do Brazil Patch 2, já cobertas na edição nº 2: DF Advisor (PRB2093236), Dynamic CI Groups (PRB2079977), client scripts no RITM (PRB2089751) e o erro de cross scope ao criar incidente pelo SOW (PRB2078372)."
+            ],
+            [
+              "Hotfix W48",
+              "Em 25/11 saíram os hotfixes <strong>Brazil Patch 2 W48</strong> (KB3237605) e <strong>Brazil Patch 2m W48</strong> (KB3237607). Os detalhes estão em KBs atrás de login e não foram lidos."
+            ]
+          ],
+          "suggestion": "Se a instância usa as apps de IA de ITSM, o 2m evita atualizar cada app da Store separadamente depois do patch. Quem vai para o Patch 2 agora pode ir direto para o 2m com o W48. Leia os KBs do hotfix antes de agendar.",
+          "sources": [
+            {
+              "title": "Brazil Patch 2m release notes",
+              "url": RN + "bp2m-release-notes.html",
+              "note": "docs oficiais"
+            },
+            {
+              "title": "Available patches and hotfixes",
+              "url": RN + "available-versions.html",
+              "note": "docs oficiais"
+            }
+          ]
+        },
+        {
+          "module": "secops",
+          "subs": [
+            "Apps novos"
+          ],
+          "kicker": "On-Call Onboarding 1.0.5 · Store, nov/2026",
+          "title": "On-Call Onboarding corrige falha de instalação",
+          "rows": [
+            [
+              "O que mudou",
+              "A versão 1.0.5 corrige um problema que impedia a instalação do app. A 1.0.4 (set/2026) trouxe o Bulk Schedule Setup Wizard, que cria escalas de on-call para vários times de uma vez."
+            ]
+          ],
+          "suggestion": "Se a instalação do On-Call Onboarding falhou antes, tente de novo com a 1.0.5. O wizard ajuda quem está migrando escalas de outra ferramenta para o On-Call Scheduling.",
+          "sources": [
+            {
+              "title": "On-Call Onboarding release notes",
+              "url": "https://www.servicenow.com/docs/r/store-release-notes/store-rn-itsm-on-call-onboarding.html",
+              "note": "docs oficiais · Store"
+            }
+          ]
+        }
+      ],
+      "notes": "As release notes da Store de ITSM foram atualizadas em 19/11 e não tinham entrado na edição nº 2; entram agora. As release notes da família Brazil para Change, Incident, Request, Service Catalog, SOW, Otto for ITSM e ITSM MCP Server seguem sem mudança desde setembro. A newsroom não trouxe anúncio de ITSM desde a última edição. Os hotfixes W48 estão em KBs atrás de login e não foram lidos."
+    },
+    {
       "id": 2,
       "date": "2026-11-24",
       "period": "13 a 24 nov/2026 (Brazil Patch 2)",
