@@ -4,6 +4,74 @@ var D = "https://www.servicenow.com/docs/r/";
 window.RADAR = {
   editions: [
     {
+      id: 3,
+      date: "2026-12-04",
+      period: "20 de novembro a 4 de dezembro de 2026",
+      summary: [
+        { tag: "CMDB", module: "secops", html: "<strong>SG-Intune 2.9.1:</strong> novo import opcional SG-Intune Software Removal tira do CMDB o software que o Intune não reporta mais, sem o post-script lento em tenants grandes." },
+        { tag: "CMDB", module: "secops", html: "<strong>Integration Commons for CMDB 2.26.1:</strong> extension point <code>RecordRemovalBatchDeletion</code> deixa cada conector trazer a própria lógica de remoção de registros obsoletos." },
+        { tag: "Rede", module: "secops", html: "<strong>SGC for Nautobot 1.0.2:</strong> tags de Namespace, Prefix, IP Address e Server entram na tabela key-value do CMDB, com custom fields configuráveis." },
+        { tag: "Otto", module: "secops", html: "<strong>CMDB success advisor 3.2.2:</strong> o Ask Otto do advisor de Data Foundations volta a passar pelo AI agent, e o painel abre mais rápido." }
+      ],
+      items: [
+        {
+          module: "secops", subs: ["CMDB"],
+          kicker: "Service Graph Connectors · SG-Intune 2.9.1 e Integration Commons for CMDB 2.26.1 (Store, nov/2026)",
+          title: "SG-Intune ganha import próprio para remover software obsoleto",
+          rows: [
+            ["O que mudou", "<ul><li><strong>SG-Intune 2.9.1:</strong> novo import opcional <strong>SG-Intune Software Removal</strong>. Ele remove o software que o Intune deixou de reportar e substitui a remoção feita pelos post-scripts dos data sources Software e Software Reports, que pode demorar muito em tenants grandes.</li><li>O recurso liga pela propriedade <code>sn_intune_integrat.enable_software_removal_import</code>, desativada por padrão. Desligada, a remoção continua como antes.</li><li><strong>Integration Commons for CMDB 2.26.1:</strong> novo extension point <code>RecordRemovalBatchDeletion</code>, para conectores fornecerem a própria lógica de remoção de registros obsoletos. Conectores existentes, como o SG-Tanium, seguem com o comportamento anterior.</li></ul>"],
+            ["Pré-requisitos", "Papel <code>sgc_admin</code> e Integration Commons for CMDB 2.26.1 ou superior. Detalhes do processo no KB3234519 (Now Support)."],
+            ["Por que importa", "Em tenants grandes, a remoção de software no post-script alonga a importação e deixa software desinstalado no CMDB por mais tempo, o que distorce os dados que o SAM usa."]
+          ],
+          suggestion: "Se o import de software do Intune passa horas rodando, teste a propriedade numa instância de subprodução: compare a duração do import e a contagem de software removido antes e depois. Atualize primeiro o Integration Commons, que é a base de todos os conectores certificados.",
+          howto: [
+            { featured: true, title: "ativar o import SG-Intune Software Removal", release: "SG-Intune 2.9.1+ (Store)",
+              basis: "Seção \"System property\" da página oficial de propriedades do Service Graph Connector for Microsoft Intune.",
+              prereqs: ["Service Graph Connector for Microsoft Intune 2.9.1 ou superior.", "Integration Commons for CMDB 2.26.1 ou superior.", "Papel <code>sgc_admin</code>."],
+              path: "Filtro de navegação &gt; sys_properties.list",
+              steps: ["No filtro de navegação, digite <code>sys_properties.list</code> para abrir a tabela System Properties [sys_properties].", "Localize a propriedade <code>sn_intune_integrat.enable_software_removal_import</code>.", "Mude o valor de <code>false</code> (padrão) para <code>true</code> e salve.", "A partir daí, a remoção de software roda no import <strong>SG-Intune Software Removal</strong>, e não mais no post-script dos data sources Software ou Software Reports.", "Para voltar ao comportamento anterior, defina a propriedade como <code>false</code>."],
+              note: "A doc remete ao KB3234519 para detalhes do processo de remoção.",
+              docUrl: D + "servicenow-platform/service-graph-connectors/cmdb-sgc-intune-props.html" }
+          ],
+          sources: [
+            { title: "Service Graph Connector for Microsoft Intune release notes · versão 2.9.1", url: D + "store-release-notes/store-platcap-rn-service-graph-connector-ms-intune.html", note: "Store release notes" },
+            { title: "Integration Commons for CMDB release notes · versão 2.26.1", url: D + "store-release-notes/store-cmdb-rn-integration-commons.html", note: "Store release notes" },
+            { title: "Service Graph Connector for Microsoft Intune properties", url: D + "servicenow-platform/service-graph-connectors/cmdb-sgc-intune-props.html", note: "docs oficiais" }
+          ]
+        },
+        {
+          module: "secops", subs: ["CMDB"],
+          kicker: "Service Graph Connector for Nautobot · versão 1.0.2 (Store, nov/2026)",
+          title: "Conector do Nautobot passa a trazer tags para o CMDB",
+          rows: [
+            ["O que mudou", "<ul><li>Tags agora são gravadas na tabela key-value do CMDB para CIs de Namespace, Prefix, IP Address e Server.</li><li>Nova propriedade de conexão define quais custom fields adicionais do Nautobot entram como tags.</li></ul>"],
+            ["Contexto", "O conector saiu em out/2026 (1.0.1). Ele importa redes e endereços IP do Nautobot, uma plataforma de \"Network Source of Truth\", é configurado pelo SGC Central e filtra por namespace e tipo de rede (IPv4 ou IPv6)."],
+            ["Por que importa", "Tags levam ao CMDB o contexto que o time de redes já mantém no Nautobot, como site, dono ou ambiente, sem customizar o transform."]
+          ],
+          suggestion: "Escolha dois ou três custom fields do Nautobot que ajudam a rotear incidentes (ex.: site e time responsável) e importe como tags. Depois use esses valores em filtros do CMDB Workspace e em regras de atribuição.",
+          sources: [
+            { title: "Service Graph Connector for Nautobot release notes · versão 1.0.2", url: D + "store-release-notes/store-platcap-rn-service-graph-connector-nautobot.html", note: "Store release notes" },
+            { title: "Service Graph Connector for Nautobot", url: D + "servicenow-platform/service-graph-connectors/sgc-integration-nautobot.html", note: "docs oficiais" }
+          ]
+        },
+        {
+          module: "secops", subs: ["CMDB", "IA (Otto)"],
+          kicker: "CMDB success advisor · versões 3.2.1 e 3.2.2 (Store, nov/2026)",
+          title: "CMDB success advisor corrige o Ask Otto e gráficos de SAM e HAM",
+          rows: [
+            ["O que mudou", "<ul><li><strong>3.2.2:</strong> selecionar <strong>Ask Otto</strong> no dashboard do advisor de Data Foundations não pula mais o AI agent.</li><li><strong>3.2.1:</strong> o painel do Otto deixou de levar de 10 a 15 segundos para abrir; o gráfico de CIs virtuais sem relacionamento de cluster (SAM advisor) volta a permitir drill-down com uma só tecnologia de virtualização; a tendência do KPI de install status vs. asset state (HAM advisor) volta a aparecer depois do drill-down.</li></ul>"],
+            ["Contexto", "São correções sobre a 3.2.0 (out/2026), que trouxe os agentes de deduplicação, de CI obsoleto e o ingestion optimizer, além de tendências de KPI de 6 meses."],
+            ["Por que importa", "Quem testou o Ask Otto no advisor e achou a resposta rasa ou lenta pode ter batido nesses defeitos. Vale reavaliar depois de atualizar."]
+          ],
+          suggestion: "Atualize para a 3.2.2 antes de demonstrar o advisor a donos de dados ou ao time de SAM, e refaça o teste do Ask Otto com uma pergunta concreta, como quais classes concentram CIs duplicados.",
+          sources: [
+            { title: "CMDB success advisor release notes · versões 3.2.1 e 3.2.2", url: D + "store-release-notes/store-cmdb-rn-success-advisor.html", note: "Store release notes" }
+          ]
+        }
+      ],
+      notes: "As versões desta edição são de novembro de 2026 e tiveram as release notes da Store publicadas em 19/11, depois do fechamento da edição nº 2. As release notes da família Brazil de Discovery, Service Mapping, CMDB, Event Management, ITOM AIOps, AIOps AI Specialist, Health Log Analytics e OT Discovery não mudaram desde então. O comunicado da ServiceNow com a Microsoft no Ignite (17/11) é anterior ao período."
+    },
+    {
       id: 2,
       date: "2026-11-19",
       period: "13 a 19 de novembro de 2026",
