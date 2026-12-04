@@ -3,6 +3,58 @@ var RN = "https://www.servicenow.com/docs/r/release-notes/";
 window.RADAR = {
   editions: [
     {
+      id: 4,
+      date: "2026-12-04",
+      period: "28 de novembro a 4 de dezembro de 2026",
+      summary: [
+        { tag: "governança", module: "secops", html: "<strong>AI Control Tower + Amazon Bedrock AgentCore:</strong> no re:Invent (01/12), a ServiceNow anunciou políticas sincronizadas entre as duas plataformas, com limite de tokens por equipe. Está em preview, sem data de disponibilidade." },
+        { tag: "segurança", module: "secops", html: "<strong>AI Passport:</strong> cada agente apresenta seu contexto de negócio e governança antes de usar uma ferramenta, e o passaporte pode ser desligado na hora. Ainda não está na doc." },
+        { tag: "hoje", module: "secops", html: "<strong>O que já dá para usar:</strong> o Control Tower já bloqueia e desbloqueia agentes do Bedrock e do Bedrock AgentCore como <em>control enforcement points</em>, inclusive pelo kill switch." },
+        { tag: "tutorial", module: "secops", html: "<strong>Tutorial da semana:</strong> como conectar o AWS Bedrock AgentCore ao Control Tower para aplicar políticas e o kill switch." }
+      ],
+      items: [
+        {
+          module: "secops", subs: ["Governança de IA"],
+          kicker: "AI Control Tower · AWS re:Invent · 01/12/2026",
+          title: "AI Control Tower vai sincronizar políticas com o Amazon Bedrock AgentCore e ganha o AI Passport (preview)",
+          rows: [
+            ["O que mudou", "<ul><li>No AWS re:Invent, em 01/12, a ServiceNow anunciou uma integração do <strong>Super Intelligence Control Tower</strong> (o AI Control Tower) com o <strong>Amazon Bedrock AgentCore</strong>.</li><li>A ideia é definir a política de uso de IA uma vez e sincronizá-la nas duas plataformas. Exemplo do anúncio: um limite de tokens para os agentes de uma equipe, com alerta para quem passar dele. Isso traz controle de custo (FinOps) para o mesmo modelo das regras de segurança e acesso.</li><li><strong>AI Passport:</strong> o agente apresenta seu contexto de negócio e governança (incluindo limites de tokens e de gasto) e faz check-in antes de acessar as ferramentas de um fluxo. Se não deve mais ter acesso, o passaporte é desligado na hora, sem novo deploy.</li><li>Numa demo técnica, o Control Tower usa o AWS Greenlight para propor correções quando acha lacunas nas regras de um agente, e o AgentCore aponta nos logs a ação exata em que o agente saiu dos limites.</li></ul>"],
+            ["Status", "Em desenvolvimento e em teste com clientes selecionados. A ServiceNow diz que vai divulgar a disponibilidade depois. AI Passport e a sincronização de políticas ainda não aparecem na doc."],
+            ["O que já existe", "Na doc da Brazil, o Control Tower já tem o AWS Bedrock e o AWS Bedrock AgentCore como <em>control enforcement points</em>: as políticas e o kill switch bloqueiam e desbloqueiam agentes que rodam lá. Também dá para monitorar agentes do AgentCore com uma conexão de trace do AWS CloudWatch."],
+            ["Por que importa", "Quem constrói agentes fora da ServiceNow costuma ter uma regra em cada plataforma, e elas se desencontram. O anúncio aponta para o Control Tower como ponto único de política, auditoria e custo, inclusive para agentes que rodam na AWS."]
+          ],
+          suggestion: "Se a empresa já tem agentes no Bedrock AgentCore, conecte o enforcement point agora e teste o kill switch num agente de homologação. Assim, quando o AI Passport e a sincronização de políticas saírem, o inventário e as credenciais já estarão prontos. Vale também levantar com FinOps quais equipes precisariam de limite de tokens.",
+          howto: [
+            {
+              featured: true,
+              title: "Conectar o AWS Bedrock AgentCore ao Control Tower",
+              release: "Brazil",
+              basis: "Procedimento oficial \"Add an AWS Bedrock or AWS Bedrock Agent Core connection\"",
+              prereqs: ["Papel sn_ai_governance.ai_steward", "Conta de serviço IAM com GetResourcePolicy, PutResourcePolicy e DeleteResourcePolicy no namespace bedrock-agentcore: (recursos runtime/*)", "Access key ID e secret access key dessa conta"],
+              path: "Control Tower &gt; Settings &gt; Integrations &gt; Control Enforcement Points",
+              steps: [
+                "Abra <strong>Connection &amp; Credential Aliases</strong> (<code>sys_alias.list</code>), selecione <strong>New</strong>, defina Type como <em>Credential</em> e selecione <strong>Submit</strong>.",
+                "No alias criado, crie uma credencial: Credential type <em>AWS Credentials</em>, a access key e a secret key da conta de serviço, e Auth algorithm <em>Amazon Bedrock AgentCore AICT-AiSP</em>. Selecione <strong>Submit</strong>.",
+                "Navegue até <strong>Control Tower &gt; Settings &gt; Integrations &gt; Control Enforcement Points</strong>.",
+                "Na sub-aba <strong>Available connectors</strong>, selecione <strong>AWS Bedrock Agent Core</strong>.",
+                "Preencha Name, escolha em Connection Alias o alias que você criou e marque <strong>Active</strong>.",
+                "Selecione <strong>Submit</strong>."
+              ],
+              note: "O conector aparece na sub-aba Established connections. A partir daí o Control Tower aplica políticas e o kill switch aos agentes do AgentCore. Para o Bedrock clássico, o caminho é o mesmo, com outras permissões IAM (namespace bedrock:) e o Auth algorithm Amazon Bedrock Agent AICT-AiSP.",
+              docUrl: "https://www.servicenow.com/docs/r/intelligent-experiences/aict-configure-aws-bedrock-security-connection.html"
+            }
+          ],
+          sources: [
+            { title: "ServiceNow brings real-time governance and management to AI agents built on AWS", url: "https://newsroom.servicenow.com/press-releases/details/2026/ServiceNow-brings-real-time-governance-and-management-to-AI-agents-built-on-AWS/default.aspx", note: "newsroom oficial (01/12/2026)" },
+            { title: "Add an AWS Bedrock or AWS Bedrock Agent Core connection", url: "https://www.servicenow.com/docs/r/intelligent-experiences/aict-configure-aws-bedrock-security-connection.html", note: "docs oficiais (procedimento)" },
+            { title: "Control enforcement points", url: "https://www.servicenow.com/docs/r/intelligent-experiences/gov-pol-enforcement-points.html", note: "docs oficiais" },
+            { title: "Add an AWS CloudWatch trace connection", url: "https://www.servicenow.com/docs/r/intelligent-experiences/aict-configure-aws-cloudwatch-trace.html", note: "docs oficiais" }
+          ]
+        }
+      ],
+      notes: "As release notes de AI Agent Studio, AI Control Tower, AI Agent Advisor e AI Search não mudaram desde a última edição, e a busca da doc não mostrou páginas novas do escopo depois de 26/11. O Australia Patch 2 Hotfix 1, documentado em 03/12, não tem correções de IA. O AI Passport e a sincronização de políticas com o AgentCore só aparecem no comunicado, sem data. O texto da newsroom de 03/12 sobre resiliência criptográfica cita o Super Intelligence Control Tower no título, mas trata de produtos de segurança (Crypto Inventory em early access) e fica fora deste radar."
+    },
+    {
       id: 3,
       date: "2026-11-27",
       period: "21 a 27 de novembro de 2026",
