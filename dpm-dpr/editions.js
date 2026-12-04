@@ -4,6 +4,49 @@ var D = "https://www.servicenow.com/docs/r/";
 window.RADAR = {
   editions: [
     {
+      id: 3,
+      date: "2026-12-04",
+      period: "Digital Portfolio Management na Store (até a 7.9.1) e DPR sem versão nova",
+      summary: [
+        { tag: "DPM", module: "warn", html: "<strong>Desde a 7.5.0, o papel <code>sn_dpm.dpm_manager</code> perdeu mais de 700 ACLs de leitura</strong> em tabelas relacionadas. Revise o acesso antes de atualizar." },
+        { tag: "DPM", module: "secops", html: "<strong>Digital Portfolio Management 7.9.1</strong> (novembro de 2026) é a versão mais recente na Store, com correções de defeitos." },
+        { tag: "DPM", module: "secops", html: "<strong>Suporte às novas tabelas de enterprise agile planning</strong> para business applications, desde a 7.5.0." },
+        { tag: "DPR", module: "secops", html: "<strong>Digital Product Release continua na 2.7.0</strong>: nenhuma release note nova desde a edição anterior." }
+      ],
+      items: [
+        {
+          module: "secops", subs: ["DPM", "Acesso"], alert: true,
+          kicker: "Digital Portfolio Management · Store, versões 7.5.0 e 7.6.2 (julho de 2026)",
+          title: "dpm_manager perde mais de 700 ACLs de leitura em tabelas relacionadas",
+          rows: [
+            ["O que mudou", "A ServiceNow removeu mais de 700 ACLs de leitura diretas do papel <code>sn_dpm.dpm_manager</code>, em tabelas secundárias e terciárias. Vale para instalações novas e existentes. Quem abre um registro principal (um incident ou change, por exemplo) continua vendo esse registro, mas deixa de ter leitura automática nas tabelas relacionadas."],
+            ["Por que importa", "A doc marca a mudança com um aviso explícito. Depois do upgrade, gerentes de portfólio podem ver listas relacionadas vazias ou erros de acesso ao detalhar registros no DPM Workspace."],
+            ["O que fazer", "Segundo a doc, se o time for afetado, devolva manualmente a leitura nas tabelas que os DPM managers precisam: no próprio <code>dpm_manager</code>, num sub-papel novo ou direto para usuários específicos."]
+          ],
+          suggestion: "Antes de atualizar para 7.5.0 ou superior, peça a dois ou três gerentes de portfólio que naveguem pelos registros que usam no dia a dia, em subprodução já atualizada, e anote o que sumiu. Um sub-papel dedicado mantém o acesso enxuto e deixa claro o que foi concedido de propósito.",
+          sources: [
+            { title: "Digital Portfolio Management release notes (Store Version History)", url: D + "store-release-notes/store-rn-itsm-digital-portfolio-mgmt.html", note: "docs oficiais, atualizado em 05/11/2026" }
+          ]
+        },
+        {
+          module: "secops", subs: ["DPM"],
+          kicker: "Digital Portfolio Management · Store, versões 7.5.0 a 7.9.1 (Zurich+)",
+          title: "Agile planning, coleta de dados mais leve e versões de correção",
+          rows: [
+            ["O que mudou", "<ul><li><strong>7.5.0 e 7.6.2 (julho):</strong> suporte às novas tabelas de enterprise agile planning para business applications. A breakdown obsoleta do DPM saiu (PRB2004635), o que melhora o desempenho do job de coleta de dados.</li><li><strong>7.7.3 (setembro) e 7.8.0 (outubro):</strong> correções de defeitos e de acessibilidade.</li><li><strong>7.9.1 (novembro):</strong> correções de defeitos.</li></ul>"],
+            ["Compatibilidade", "Todas essas versões exigem Zurich ou superior. Confira os requisitos no ServiceNow Store antes de instalar."],
+            ["Por que importa", "As release notes da família (Brazil) seguem sem novidades para DPM. As mudanças reais chegam pelo app da Store."]
+          ],
+          suggestion: "Se o time já usa enterprise agile planning, vale conectar essas tabelas aos KPIs das business applications no DPM. Assim o portfólio passa a refletir o trabalho ágil sem planilhas paralelas.",
+          sources: [
+            { title: "Digital Portfolio Management release notes (Store Version History)", url: D + "store-release-notes/store-rn-itsm-digital-portfolio-mgmt.html", note: "docs oficiais, atualizado em 05/11/2026" },
+            { title: "Combined Digital Portfolio Management (DPM) release notes, Yokohama to Brazil", url: D + "delta-yokohama-brazil/brazil-yokohama-digitalportfoliomanagementdpm-release-notes.html", note: "docs oficiais, atualizado em 19/11/2026, Brazil sem novidades" }
+          ]
+        }
+      ],
+      notes: "As release notes do app Digital Portfolio Management na Store (atualizadas em 05/11/2026) não tinham entrado nas edições anteriores, que acompanhavam só as release notes da família. Esta edição corrige isso. Digital Product Release segue na 2.7.0 (Store, 08/10/2026), a página principal de release notes do DPR não muda desde 05/10/2026 e o Policy Content Pack desde 10/09/2026. Não há procedimento oficial novo para um tutorial nem eventos novos na agenda."
+    },
+    {
       id: 2,
       date: "2026-11-27",
       period: "Digital Product Release 2.7.0 (Store) e DPM sem mudanças na Brazil",
