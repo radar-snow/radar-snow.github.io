@@ -4,6 +4,162 @@
 window.RADAR = {
   editions: [
     {
+      "id": 5,
+      "date": "2026-12-07",
+      "period": "semana de 30/11 a 07/12/2026",
+      "summary": [
+        {
+          "tag": "Criptografia",
+          "module": "secops",
+          "html": "<strong>Pós-quântica:</strong> depois do alerta da NSA de 02/12, a ServiceNow publicou o seu plano. O <strong>Crypto Inventory</strong> está em Early Access como add-on do Armis Centrix e mapeia onde há criptografia fraca nos ativos. A orientação é priorizar pelo tempo de vida do dado protegido."
+        },
+        {
+          "tag": "IRM",
+          "module": "irm",
+          "html": "<strong>Compliance Case Management:</strong> guia novo de um administrador da ServiceNow explica o app de ponta a ponta: pedidos e casos, triagem, investigação com Smart Assessment Engine e controle do que precisa ser reportado ao regulador (tutorial da semana)."
+        },
+        {
+          "tag": "Agentes",
+          "module": "secops",
+          "html": "<strong>Governança de agentes de IA na AWS:</strong> o Super Intelligence Control Tower vai se integrar ao Amazon Bedrock AgentCore, com políticas sincronizadas e AI Passport. Por enquanto é preview com clientes selecionados, sem data."
+        },
+        {
+          "tag": "BCM",
+          "module": "irm",
+          "html": "<strong>BCM, Crisis Management e Operational Resilience:</strong> sem novidade oficial na semana. Também não saíram versões novas na Store desde 05/11. Dos produtos de \"Autonomous Security\" previstos para dezembro, nenhum foi anunciado como disponível até 07/12."
+        },
+        {
+          "tag": "Radar de erros",
+          "module": "secops",
+          "html": "<strong>Tenable:</strong> o caso do VIT reaberto como \"Target Missed\" ganhou contorno (usar <strong>Last opened</strong> na Remediation Target Rule). Novo registro: CIs criados em Unclassed Hardware quando não há match. Revisão mensal: roles do <strong>Qualys</strong> atualizadas conforme a doc de 11/11."
+        }
+      ],
+      "items": [
+        {
+          "module": "secops",
+          "subs": [
+            "Estratégia e agentes",
+            "VR / USEM"
+          ],
+          "kicker": "Newsroom e Community · 03/12/2026",
+          "title": "Criptografia pós-quântica: Crypto Inventory em Early Access e CBOM no Armis Centrix",
+          "rows": [
+            [
+              "O que mudou",
+              "<ul><li><strong>Contexto:</strong> em 02/12, agências do governo dos EUA (ONCD, NSA e CISA) publicaram uma declaração conjunta e a NSA lançou o advisory \"Immediate Actions to Push Toward Post-Quantum\". Segundo o texto da ServiceNow, a conclusão das agências é que não há perigo amplo e imediato para a criptografia atual, mas a migração não pode esperar.</li><li><strong>Posição da ServiceNow (newsroom, 03/12):</strong> o problema é de inventário, dependências, governança e gestão de mudança. O texto diz que a ServiceNow não fornece algoritmos e cita um <strong>Crypto Inventory</strong> em early access, que mapeia onde há criptografia em ativos gerenciados e não gerenciados e alimenta o CMDB.</li><li><strong>Detalhes no blog da Armis (Community, 03/12, publicado por funcionária da ServiceNow):</strong> o Crypto Inventory é um <strong>add-on Early Access do Armis Centrix</strong>. Ele mostra algoritmos, certificados e chaves públicas de cada ativo e marca o que está fraco ou desatualizado. O <strong>Armis Centrix for Application Security</strong> passa a gerar o CBOM (cryptographic bill of materials) das aplicações no próprio scan.</li><li><strong>Divisão de papéis segundo a ServiceNow:</strong> Security Operations sequencia a remediação, ITSM e ITOM executam as trocas, e o IRM guarda política, atestação e evidência da migração.</li></ul>"
+            ],
+            [
+              "Por que importa",
+              "É a primeira vez que a ServiceNow descreve, com nome de capacidade, como pretende tratar o inventário criptográfico. A ordem recomendada é inventariar, priorizar pelo tempo que o dado precisa ficar secreto e só então trocar. O \"Cryptography Asset Compliance\", previsto para dezembro desde agosto, não é citado pelo nome nesse texto e continua sem anúncio de disponibilidade."
+            ],
+            [
+              "O que ainda não dá para afirmar",
+              "Não há release note nem página de procedimento na documentação para o Crypto Inventory. Também não há informação oficial de licença, preço ou critério de entrada no Early Access."
+            ]
+          ],
+          "suggestion": "Abra já um risco no IRM para \"migração para criptografia pós-quântica\", com dono e prazo, e ligue a ele os controles de gestão de certificados que você já tem. Para VR, um primeiro passo sem produto novo: levante os VITs e achados ligados a algoritmos fracos ou chaves pequenas (ex.: TLS antigo, RSA de 1024 bits) que os scanners já trazem e trate como um grupo de remediação. Se o seu time usa Armis Centrix, pergunte ao account team como entrar no Early Access do Crypto Inventory.",
+          "sources": [
+            {
+              "title": "ServiceNow Super Intelligence Control Tower boosts cryptographic resilience, the enterprise challenge of the AI era (Newsroom)",
+              "url": "https://newsroom.servicenow.com/press-releases/details/2026/ServiceNow-Super-Intelligence-Control-Tower-boosts-cryptographic-resilience-the-enterprise-challenge-of-the-AI-era/default.aspx",
+              "note": "03/12/2026, texto de opinião do Futures Director da ServiceNow"
+            },
+            {
+              "title": "NSA's post-quantum warning: how to find, prioritize and replace vulnerable cryptography (Community, armis-blog)",
+              "url": "https://www.servicenow.com/community/armis-blog/nsa-s-post-quantum-warning-how-to-find-prioritize-and-replace/ba-p/3626895",
+              "note": "03/12/2026, publicado por funcionária da ServiceNow; reproduz o blog da Armis"
+            }
+          ]
+        },
+        {
+          "module": "irm",
+          "subs": [
+            "Policy & Compliance",
+            "Compliance Case Management"
+          ],
+          "kicker": "Community (grc-articles) · 04/12/2026",
+          "title": "Compliance Case Management: guia oficial explica o app de ponta a ponta",
+          "rows": [
+            [
+              "O que mudou",
+              "<ul><li>Um administrador da Community publicou o artigo \"What is Compliance Case Management?\". Não é recurso novo: o app <strong>GRC: Compliance Case Management</strong> já existe (última versão na Store em 10/09/2026). O artigo organiza como usar.</li><li><strong>Dois tipos de registro:</strong> <em>compliance requests</em> (pedidos de orientação, revisão ou aprovação) e <em>compliance cases</em> (relatos de possível não conformidade, conduta, violação de política ou reclamação).</li><li><strong>Entradas:</strong> Employee Center, Anonymous Reporting Center, caixa de e-mail de compliance e integrações via API.</li><li><strong>Ciclo de vida padrão:</strong> new, triage, investigation, resolution, post-case review e closure. O State Model Configuration permite fluxos diferentes por tipo de caso, e regras de prazo podem usar regulador, jurisdição ou regulamento.</li><li><strong>Investigação:</strong> tarefas de caso para outras áreas e questionários do Smart Assessment Engine. Segundo o artigo, só templates publicados, categorizados para CCM e voltados a Action tasks e Compliance cases aparecem, e um administrador precisa habilitar o Smart Assessment Engine para o CCM.</li><li><strong>Ligação com o IRM:</strong> o caso se liga a entidades, políticas, citações, controles, control objectives e risk events. Achados viram issues. Para cada regulamento afetado, dá para registrar se a violação é reportável, o status e a data de entrega ao regulador.</li><li><strong>IA:</strong> a skill de resumo de caso do ServiceNow Otto for IRM precisa ser ativada no AI Admin Hub e exige a role de usuário de IA de caso GRC.</li></ul>"
+            ],
+            [
+              "Por que importa",
+              "Para quem já tem Policy &amp; Compliance, o CCM fecha o ciclo: uma denúncia ou violação vira caso, o caso aponta controle ineficaz ou ausente e isso volta para políticas e riscos. A parte de \"reportável ou não\" ajuda a documentar decisões que reguladores costumam pedir."
+            ]
+          ],
+          "suggestion": "Comece com dois tipos de caso só: \"pedido de orientação sobre política\" (request) e \"suspeita de violação de política\" (case). Ligue cada caso à política e ao controle afetados desde o primeiro dia; assim, no fim do trimestre, dá para mostrar quais controles mais geraram casos. Se a empresa tem canal de denúncia externo, avalie se ele deve entrar pelo Anonymous Reporting Center ou por API.",
+          "howto": [
+            {
+              "featured": true,
+              "title": "Criar um compliance case no Compliance Workspace",
+              "release": "Família Brazil · GRC: Compliance Case Management",
+              "basis": "Resumo da página oficial \"Create a compliance case in the Compliance Workspace\" (docs, atualizada em 10/09/2026).",
+              "prereqs": [
+                "Roles <code>sn_compliance_ws.corporate_compliance_analyst</code> e <code>sn_compliance_ws.corporate_compliance_manager</code> (a doc lista as duas).",
+                "App GRC: Compliance Case Management instalado."
+              ],
+              "path": "All &gt; Compliance Workspace",
+              "steps": [
+                "Vá em <strong>All &gt; Compliance Workspace</strong>.",
+                "Selecione o ícone <strong>Compliance case management</strong>.",
+                "Em <strong>Create</strong>, escolha <strong>Case</strong>.",
+                "Preencha os campos do formulário (a doc descreve cada um na página \"Compliance Case form\").",
+                "Selecione <strong>Save</strong>."
+              ],
+              "note": "Segundo a doc, esse caminho serve para o time de compliance registrar casos recebidos por telefone ou e-mail e anexar os detalhes. O caminho de menu foi reconstruído: a página exibe \"AllCompliance Workspace\" sem separador. <em>Sugestão:</em> defina antes, no State Model Configuration, os tipos de caso e as condições de avanço, para que os primeiros casos já sigam o fluxo certo.",
+              "docUrl": "https://www.servicenow.com/docs/r/governance-risk-compliance/compliance-case-management/create-compliance-case.html"
+            }
+          ],
+          "sources": [
+            {
+              "title": "What is Compliance Case Management? (Community, grc-articles)",
+              "url": "https://www.servicenow.com/community/grc-articles/what-is-compliance-case-management/ta-p/3626836",
+              "note": "04/12/2026, autor com rank de Administrator na Community"
+            },
+            {
+              "title": "Create a compliance case in the Compliance Workspace (docs)",
+              "url": "https://www.servicenow.com/docs/r/governance-risk-compliance/compliance-case-management/create-compliance-case.html",
+              "note": "família Brazil"
+            },
+            {
+              "title": "GRC: Compliance Case Management release notes (Store Version History)",
+              "url": "https://www.servicenow.com/docs/r/store-release-notes/store-grc-rn-compliance-case-mgmt.html",
+              "note": "última atualização em 10/09/2026"
+            }
+          ]
+        },
+        {
+          "module": "secops",
+          "subs": [
+            "Estratégia e agentes"
+          ],
+          "kicker": "Newsroom · AWS re:Invent, 01/12/2026",
+          "title": "Control Tower e Amazon Bedrock AgentCore: governança de agentes de IA da política à ação (preview)",
+          "rows": [
+            [
+              "O que mudou",
+              "<ul><li>A ServiceNow anunciou a integração do <strong>Super Intelligence Control Tower</strong> com o <strong>Amazon Bedrock AgentCore</strong>.</li><li>Políticas de uso de IA definidas uma vez e sincronizadas nos dois lados (o exemplo do anúncio é um orçamento de tokens por time).</li><li>Com o <strong>AI Passport</strong>, o agente apresenta seu contexto de negócio e governança antes de acessar ferramentas. O passaporte pode ser desativado na hora.</li><li>O AgentCore analisa os logs de atividade e aponta a ação em que o agente saiu dos limites; o caso pode ser tratado em tempo real ou ir para revisão humana.</li><li><strong>Disponibilidade:</strong> em desenvolvimento, em teste com clientes selecionados. A ServiceNow diz que vai informar a disponibilidade depois.</li></ul>"
+            ],
+            [
+              "Por que importa",
+              "Para IRM e segurança, é a governança de agentes saindo da ServiceNow e chegando a onde o agente roda. O cliente citado no anúncio usa o Control Tower para registrar riscos e controles dos agentes e planeja \"kill switches\" aplicados na AWS. O anúncio não cita Veza nem Armis."
+            ]
+          ],
+          "suggestion": "Se a empresa já tem agentes em produção na AWS, comece pelo inventário: cadastre cada agente como ativo de IA, com dono, finalidade e dados que acessa, e ligue a ele os riscos de IA no IRM. Isso vale com ou sem a integração nova e deixa o terreno pronto quando ela sair.",
+          "sources": [
+            {
+              "title": "ServiceNow brings real-time governance and management to AI agents built on AWS (Newsroom)",
+              "url": "https://newsroom.servicenow.com/press-releases/details/2026/ServiceNow-brings-real-time-governance-and-management-to-AI-agents-built-on-AWS/default.aspx",
+              "note": "01/12/2026"
+            }
+          ]
+        }
+      ],
+      "notes": "Semana sem versões novas na Store (a última leva continua sendo a de 05/11) e sem patch novo da família Brazil; os hotfixes Brazil Patch 2 W48 e 2m W48 (25/11) só têm notas no Now Support. BCM, Crisis Management e Operational Resilience: nenhuma novidade oficial (release notes, Store, Community e newsroom conferidos). Armis e Veza: entrou o Crypto Inventory (Early Access) e o CBOM do Armis Centrix for Application Security; os produtos de \"Autonomous Security\" previstos para dezembro seguem sem anúncio de disponibilidade. Sem \"Como aplicar\" nos itens de criptografia e da AWS: não há página de procedimento oficial (um é Early Access e o outro é preview). Revisão mensal do guia: as 77 páginas da doc citadas respondem; só a de pré-requisitos do Qualys mudou desde 08/11. Avisos de fabricante conferidos e não registrados: a mudança de paginação no endpoint list_scans do Tenable VM (prevista para 19/01/2027) não aparece nas REST messages da integração da ServiceNow, que usa os exports; sobre a aposentadoria das Advanced Hunting APIs do MDE/XDR (aviso MC1220762 da Microsoft, fim em 01/02/2027), a doc da integração do Defender para SIR só pede as permissões SecurityIncident do Graph e não há nota da ServiceNow sobre impacto; se você usa consultas de advanced hunting em fluxos próprios, confira. Sem eventos novos de SecOps ou GRC na agenda."
+    },
+    {
       "id": 4,
       "date": "2026-11-30",
       "period": "semana de 23/11 a 30/11/2026 (com versões da Store de 05/11 e o Brazil Patch 2m de 20/11, que ainda não tinham entrado)",

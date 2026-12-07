@@ -3,7 +3,7 @@
    "servicenow" (funcionário ServiceNow na Community), "comunidade" (relato de usuário). */
 var __DOCS = "https://www.servicenow.com/docs/r/security-management/";
 window.RADAR_INT = {
-  "reviewed": "2026-11-08",
+  "reviewed": "2026-12-07",
   "release": "Brazil",
   "notices": [
     {
@@ -72,14 +72,26 @@ window.RADAR_INT = {
       "issues": [
         {
           "level": "comunidade",
-          "status": "sem solução",
-          "date": "2026-11",
+          "status": "contorno",
+          "date": "2026-12",
           "added": "2026-11-30",
           "problem": "VIT reaberto pelo Tenable já entra como \"Target Missed\": a remediation target usa o \"First Found\" de uma detecção antiga e fechada. O Tenable reaproveita plugins genéricos (ex.: fim de vida do .NET), então um VIT fechado há um ano (.NET 6) reabriu nesta semana por causa do .NET 8",
-          "fix": "Sem resposta na thread até 30/11. O autor avalia usar \"Last Opened\" em vez de \"First Found\", mas teme que os times de remediação fechem VITs à mão só para zerar o prazo. Pergunta em aberto: dá para usar o First Found só de detecções ativas? <em>Sugestão:</em> antes de trocar a data-base da target, levante quantos VITs reabertos vêm de plugins genéricos e trate esses plugins à parte (regra de target específica ou revisão manual).",
+          "fix": "Atualizado em 07/12: a thread ganhou resposta de outro usuário em 02/12 (não marcada como solução). Pela resposta, o padrão OOB do campo <strong>Target from (date)</strong> nas Remediation Target Rules é <strong>Last opened</strong>, e a regra roda de novo quando o VI reabre. Com Last opened, o VI reaberto ganha prazo novo. Se alguns VIs precisarem mesmo de First found, separe-os por condição em outra regra (quando várias regras casam, vale a mais restritiva). Para evitar fechamento manual só para zerar o prazo, a resposta sugere deixar o scanner fechar os VIs com Auto-Close Rules e usar o estado Deferred com aprovação para exceções. Usar First found só para VIs nunca reabertos exige campo de data próprio, preenchido por business rule (customização; a resposta cita o KB1642413). <em>Sugestão:</em> teste a troca em poucos VIs reabertos antes, porque a mudança vale quando a regra é reavaliada.",
           "src": {
-            "title": "Remediation Targets - using \"First Seen\" erroneously causing \"Target Missed\" (Community, usuário, nov/2026, sem resposta)",
+            "title": "Remediation Targets - using \"First Seen\" erroneously causing \"Target Missed\" (Community, pergunta nov/2026, resposta de usuário em dez/2026)",
             "url": "https://www.servicenow.com/community/secops-forum/remediation-targets-using-quot-first-seen-quot-erroneously/td-p/3624404"
+          }
+        },
+        {
+          "level": "comunidade",
+          "status": "contorno",
+          "date": "2026-11",
+          "added": "2026-12-07",
+          "problem": "Integração do Tenable cria CIs na classe Unclassed Hardware, com poucos dados, quando o ativo não casa com nenhum CI existente. O autor quer saber se o enriquecimento posterior no Tenable atualiza o CI e como impedir a criação",
+          "fix": "Resposta de outro usuário (nov/2026, não marcada como solução): o import não cria o CI direto. Ele cria um Discovered Item ligado ao ativo do Tenable, e as CI Lookup Rules rodam a cada import. Se o dado enriquecido passar a casar com um CI do CMDB, o Discovered Item e os VITs passam para esse CI, mas o CI antigo em Unclassed Hardware não é apagado sozinho: revise e aposente pelo processo de qualidade do CMDB. Dá para desligar a criação de CI quando não há match na configuração da integração. Aí o Discovered Item fica como Unmatched e os VITs ficam sem CI (regras de atribuição por dono do CI deixam de funcionar). <em>Sugestão:</em> antes de desligar, acompanhe o volume de Discovered Items Unmatched e ajuste as lookup rules e a cobertura do CMDB.",
+          "src": {
+            "title": "VR: Tenable Integration creating assets in Unclassed Hardware (Community, pergunta ago/2026, resposta de usuário em nov/2026)",
+            "url": "https://www.servicenow.com/community/secops-forum/vr-tenable-integration-creating-assets-in-unclassed-hardware/td-p/3587039"
           }
         },
         {
@@ -1136,12 +1148,13 @@ window.RADAR_INT = {
         "Suporta autenticação OAuth nas REST messages (página própria na doc)."
       ],
       "vendorSide": [
-        "Credenciais da Qualys Cloud Platform com acesso à API.",
+        "Credenciais da Qualys Cloud Platform com acesso à API. A doc pede permissão suficiente para ler as informações de knowledge, scan e detection da subscription.",
         "Saiba a URL da plataforma Qualys correta para a sua conta (há várias regiões)."
       ],
       "snSide": [
         "<code>admin</code> instala; <code>sn_vul.vulnerability_admin</code> configura no Setup Assistant.",
-        "A doc pede usuários com <code>admin</code>, <code>sn_vuln.admin</code> e <code>sn_vul_qualys.admin</code>.",
+        "A doc pede usuários com <code>admin</code>, <code>sn_vul.vulnerability_admin</code> e <code>sn_vul_qualys.admin</code> (página atualizada em 11/11/2026).",
+        "Se for usar host tags em Assignment Rules ou Remediation Task Rules, rode a integração <strong>Qualys Host List</strong> antes de criar as regras.",
         "Cada integração roda com o usuário <code>VR.System</code>: a doc diz para <strong>não</strong> trocar."
       ],
       "setup": [
