@@ -4,6 +4,46 @@ var D = "https://www.servicenow.com/docs/r/";
 window.RADAR = {
   editions: [
     {
+      id: 2,
+      date: "2026-12-10",
+      period: "14/11 a 10/12/2026",
+      summary: [
+        { tag: "IA", module: "secops", html: "<strong>Status report com IA no Project Workspace:</strong> o ServiceNow Otto prevê a saúde do projeto (cronograma, custo, recursos e escopo) e escreve o resumo executivo." },
+        { tag: "IA", module: "secops", html: "<strong>Quem decide o vermelho:</strong> o LLM compara os achados com critérios RAG escritos pelo administrador. Mesmos dados, critérios diferentes, resultado diferente." },
+        { tag: "agenda", module: "secops", html: "<strong>SPM Vision Series 2027</strong> em 11 de março (Américas/EMEA, ao vivo): roadmap de SPM e CWM com o time de produto." },
+        { tag: "release notes", module: "secops", html: "Sem versões novas dos apps de SPM nas release notes oficiais no período." }
+      ],
+      items: [
+        {
+          module: "secops", subs: ["PPM", "IA (Otto)"],
+          kicker: "Project Workspace · ServiceNow Otto · release Brazil",
+          title: "Status report de projeto gerado por IA: como a saúde é calculada",
+          rows: [
+            ["O que é", "No Project Workspace, o gerente de projeto gera um status report em que a IA preenche a saúde geral e a de cada dimensão (schedule, cost, resources, scope), um resumo executivo e a justificativa de cada previsão, a partir dos dados semanais do projeto. Ao publicar, a análise sobe para a nova coluna <strong>Project health analysis</strong> na lista de projetos. Um status report comum (sem IA) limpa essa coluna."],
+            ["Como a IA decide", "Segundo artigos de funcionários da ServiceNow na Community: cada dimensão roda tópicos de análise que leem tarefas, planos de custo, alocações e riscos, e geram achados com severidade. O LLM recebe esses achados junto com os <strong>critérios RAG</strong> (texto livre) escritos pelo administrador e devolve Red, Amber ou Green. A janela padrão é semanal: de 7 dias antes a 7 dias depois de hoje, de segunda a domingo."],
+            ["Métricas padrão", "Uma por dimensão vem selecionada: <strong>Schedule Variance</strong>, <strong>Cost Variance Issues</strong>, <strong>Resource Overallocation</strong> e <strong>Open Risks</strong>. No Schedule Variance, as faixas são Minor (7 a 13 dias de atraso sobre a baseline), Moderate (14 a 29) e Critical (30 ou mais). O administrador pode trocar as métricas e ajustar tópicos por projeto."],
+            ["Template", "O relatório pode partir de um template. Para mostrar os campos gerados pela IA no documento, o template precisa de dynamic tokens; sem eles, só o resumo executivo aparece. O template padrão é definido na propriedade <code>sn_pw.ai_project_status_report_default_templateId</code>."]
+          ],
+          suggestion: "Antes de liberar para os gerentes de projeto, escreva os critérios RAG com o PMO, no mesmo texto que vocês já usam para classificar status (ex.: \"Red se o atraso for Critical ou mais de 30% das tarefas estiverem vencidas\"). Sem isso, cada projeto vira uma interpretação do LLM. Rode algumas semanas em paralelo com o status manual e compare.",
+          howto: [
+            { featured: true, title: "gerar um status report de projeto com IA", release: "Brazil · Project Workspace",
+              basis: "Procedimento \"Generate a project status report using ServiceNow Otto\" da documentação oficial.",
+              prereqs: ["Role <code>it_project_manager</code>.", "Project Workspace instalado.", "Opcional: template com dynamic tokens, para os campos da IA aparecerem no documento."],
+              path: "Project Workspace &gt; projeto &gt; Status Reports",
+              steps: ["Abra um projeto pela home do Project Workspace.", "Abra a página de status reports do projeto selecionando <strong>Status Reports</strong> na lista.", "Na seção Pages, selecione <strong>Generate status report</strong>. Para usar um template, escolha <strong>Generate from template</strong>; sem template, vale o padrão definido pelo admin.", "Revise os campos gerados: saúde geral prevista, saúde por dimensão, resumo executivo e as análises que justificam cada previsão.", "Edite o que for preciso.", "Selecione <strong>Submit</strong> e, se quiser, confira o relatório enviado."],
+              note: "Ao publicar um status report com IA, a análise de saúde aparece na coluna Project health analysis da lista do Project Workspace.",
+              docUrl: D + "it-business-management/project-workspace/generate-ai-project-status-report.html" }
+          ],
+          sources: [
+            { title: "Generate a project status report using ServiceNow Otto", url: D + "it-business-management/project-workspace/generate-ai-project-status-report.html", note: "docs oficiais" },
+            { title: "How AI-Generated Project Status Report Works in Otto for SPM", url: "https://www.servicenow.com/community/spm-articles/how-ai-generated-project-status-report-works-in-otto-for-spm/ta-p/3624305", note: "Community, funcionário ServiceNow" },
+            { title: "How Each Health Metric Is Calculated in AI Status Reports in Project Workspace", url: "https://www.servicenow.com/community/spm-articles/how-each-health-metric-is-calculated-in-ai-status-reports-in/ta-p/3624328", note: "Community, funcionário ServiceNow" }
+          ]
+        }
+      ],
+      notes: "Semana de poucas novidades: as release notes de SPM (PPM, Portfolio Planning, Strategic Planning, Goal Framework, Resource Management Workspace, MCP for SPM, CWM, Export to PowerPoint e demais apps da família) não mudaram desde a edição nº 1. O destaque veio de artigos técnicos de funcionários da ServiceNow na Community. A agenda ganhou a SPM Vision Series de março/2027 e a série semanal de Office Hours de Resource Management."
+    },
+    {
       id: 1,
       date: "2026-11-13",
       period: "release Brazil e versões da Store até nov/2026 (edição de estreia)",
@@ -98,6 +138,8 @@ window.RADAR = {
   events: [
     { date: "2026-11-30", module: "secops", title: "Resource Management Office Hours", detail: "Sessão semanal de perguntas com o time de Product Management de Resource Management. Segunda, 07:00 PST (12:00 em Brasília), online.", url: "https://www.servicenow.com/community/spm-events/resource-management-office-hours/ev-p/3624025" },
     { date: "2026-12-07", module: "secops", title: "Resource Management Office Hours", detail: "Sessão semanal de perguntas com o time de Product Management de Resource Management. Segunda, 07:00 PST (12:00 em Brasília), online.", url: "https://www.servicenow.com/community/spm-events/resource-management-office-hours/ev-p/3624026" },
-    { date: "2026-12-14", module: "secops", title: "Resource Management Office Hours", detail: "Sessão semanal de perguntas com o time de Product Management de Resource Management. Segunda, 07:00 PST (12:00 em Brasília), online.", url: "https://www.servicenow.com/community/spm-events/resource-management-office-hours/ev-p/3624027" }
+    { date: "2026-12-14", module: "secops", title: "Resource Management Office Hours", detail: "Sessão semanal de perguntas com o time de Product Management de Resource Management. Segunda, 07:00 PST (12:00 em Brasília), online.", url: "https://www.servicenow.com/community/spm-events/resource-management-office-hours/ev-p/3624027" },
+    { date: null, module: "secops", title: "Resource Management Office Hours (série semanal)", detail: "Toda segunda, 07:00 PST (12:00 em Brasília), pelo Zoom, até junho de 2027. Perguntas direto ao time de Product Management de Resource Management.", url: "https://www.servicenow.com/community/spm-articles/register-for-resource-management-weekly-office-hours/ta-p/3624032" },
+    { date: "2027-03-11", module: "secops", title: "SPM Vision Series 2027 (Américas/EMEA, ao vivo)", detail: "Roadmap de SPM e CWM, caso de cliente e Q&amp;A com o time de produto. 8h PT (13h em Brasília). Sessões gravadas com Q&amp;A ao vivo para ANZ e Ásia em 12/03.", url: "https://www.servicenow.com/community/spm-articles/register-today-2027-march-spm-vision-series-roadmap-customer/ta-p/3626583" }
   ]
 };
