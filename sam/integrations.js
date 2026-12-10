@@ -6,7 +6,7 @@ var __SL = __D + "saas-license-management/";
 var __SA = __D + "software-asset-management/";
 var __PROFILE_PATH = "Core UI: All &gt; Software Asset &gt; SaaS License &gt; Direct Integration Profiles · Workspace: License operations &gt; User subscriptions &gt; Direct integration profiles";
 window.RADAR_INT = {
-  "reviewed": "2026-12-02",
+  "reviewed": "2026-12-09",
   "release": "Brazil",
   "tag": "SAM",
   "items": [
@@ -105,7 +105,20 @@ window.RADAR_INT = {
       "validate": [
         "As assinaturas da Adobe aparecem no Software Asset Management e entram nos relatórios de compliance."
       ],
-      "issues": [],
+      "issues": [
+        {
+          "added": "2026-12-09",
+          "level": "comunidade",
+          "status": "contorno",
+          "date": "2025-05",
+          "problem": "O job <strong>SAM - Import Adobe User Subscriptions</strong> falha com <code>SampAdobeAdminUnhandled exception</code> e uma página 404 Not Found (openresty). Outro usuário viu a mensagem pedindo para ativar o SaaS License Management, mesmo com o plugin instalado. Relato repetido por vários usuários entre maio e setembro de 2025",
+          "fix": "Um usuário indicou atualizar o plugin SaaS License Management (na época, para a 15.0.17) e conferir se o registro de conexão tem o <strong>org ID</strong> da Adobe. Não há solução aceita nem resposta da ServiceNow no tópico. <em>Sugestão:</em> mantenha o SaaS License Management na versão mais recente da sua família, confira o org ID e a credencial OAuth Server to Server, e veja o <code>sys_outbound_http_log</code> antes de abrir chamado.",
+          "src": {
+            "title": "SAM - Import Adobe User Subscriptions Failing (ServiceNow Community)",
+            "url": "https://www.servicenow.com/community/sam-forum/sam-import-adobe-user-subscriptions-failing/td-p/3267309"
+          }
+        }
+      ],
       "docs": [
         { "title": "Integrating with Adobe Cloud", "url": __SA + "adobe-cloud-integration.html" },
         { "title": "Integrate with SaaS applications", "url": __SL + "create-integration-profile.html" }

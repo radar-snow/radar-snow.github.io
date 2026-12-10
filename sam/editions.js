@@ -3,6 +3,66 @@ var RN = "https://www.servicenow.com/docs/r/release-notes/";
 window.RADAR = {
   "editions": [
     {
+      "id": 3,
+      "date": "2026-12-09",
+      "period": "Brazil Patch 3 (build de 03/12/2026, notas publicadas em 08/12/2026) · Store sem versões novas de SAM desde 05/11/2026",
+      "summary": [
+        {
+          "tag": "correção",
+          "module": "secops",
+          "html": "<strong>Brazil Patch 3 (PRB2084740):</strong> a discovery de hosts ESX via vCenter não reativa mais a instalação que o SAM marcou como inativa por exclusão de dispositivo."
+        },
+        {
+          "tag": "correção",
+          "module": "secops",
+          "html": "<strong>Mesmo PRB:</strong> CI de ESX com <code>os_version</code> vazio fazia o business rule criar e apagar a instalação na mesma transação, deixando o host sem install."
+        },
+        {
+          "tag": "store",
+          "module": "secops",
+          "html": "<strong>Sem versões novas na Store:</strong> Software Asset Management segue na 5.1.3, Software Asset Workspace na 12.1.0 e Otto for SAM na 13.0.0."
+        }
+      ],
+      "items": [
+        {
+          "module": "secops",
+          "subs": [
+            "Publishers",
+            "Implantação"
+          ],
+          "kicker": "Brazil Patch 3 · VMware Discovery · PRB2084740 · dezembro/2026",
+          "title": "Instalações de ESX deixam de ser reativadas ou apagadas pela discovery",
+          "rows": [
+            [
+              "O que mudou",
+              "O Brazil Patch 3 corrige o business rule <strong>Create OS SW Record</strong> do ESX. Ele sobrescrevia o campo <strong>Active</strong>, que pertence ao SAM, e apagava a instalação que acabara de criar quando o <code>os_version</code> estava vazio."
+            ],
+            [
+              "Cenário 1",
+              "Com a propriedade <code>com.snc.samp.exclude_device_flag</code> apontando para um campo de <code>cmdb_ci_hardware</code>, o job <strong>SAM - Adjust installs for excluded CIs</strong> deixava a instalação do ESX inativa. Uma nova discovery do vCenter, ou qualquer update no CI, voltava <code>active = true</code>, com <code>primary_key</code> e <code>discovery_model</code> vazios."
+            ],
+            [
+              "Cenário 2",
+              "Em CI de ESX com OS preenchido e <code>os_version</code> vazio, cada update inseria e apagava o registro em <code>cmdb_sam_sw_install</code> na mesma transação. O host ficava sem instalação."
+            ],
+            [
+              "Por que importa",
+              "Os dois casos distorcem a contagem de instalações de VMware: hosts excluídos voltam a consumir licença, ou hosts reais somem da reconciliação."
+            ]
+          ],
+          "suggestion": "Antes de aplicar o patch, liste os hosts ESX com flag de exclusão e instalação ativa, e os hosts ESX sem registro em <code>cmdb_sam_sw_install</code>. Depois do patch, rode a discovery do vCenter e o job de exclusão e compare. Se a reconciliação de VMware vSphere mudar, revise a posição de licença antes de reportar ao fornecedor.",
+          "sources": [
+            {
+              "title": "Brazil Patch 3 release notes",
+              "url": "https://www.servicenow.com/docs/r/release-notes/brazil-patch-3.html",
+              "note": "docs oficiais, PRB2084740 (VMware Discovery)"
+            }
+          ]
+        }
+      ],
+      "notes": "Semana de poucas novidades. As release notes da Store dos apps de SAM (Software Asset Management, Software Asset Workspace, Otto for SAM, SAM AI Advanced/Prime e SaaS License Management) não tiveram versões novas desde a edição nº 2, e a página mensal do SAM na família Brazil segue atualizada em 10/09/2026. A única novidade oficial é a correção PRB2084740 no Brazil Patch 3. Sem eventos oficiais novos de ITAM/SAM para a agenda."
+    },
+    {
       "id": 2,
       "date": "2026-11-26",
       "period": "Store de out–nov/2026 (Software Asset Management 5.1.3, Software Asset Workspace 12.1.0, Otto for SAM 12.0.0 e 13.0.0)",
