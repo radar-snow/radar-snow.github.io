@@ -4,6 +4,202 @@
 window.RADAR = {
   editions: [
     {
+      "id": 6,
+      "date": "2026-12-14",
+      "period": "semana de 07/12 a 14/12/2026",
+      "summary": [
+        {
+          "tag": "Ameaça ativa",
+          "module": "secops",
+          "html": "<strong>NemesIIS (CVE-2026-142748):</strong> falha crítica no ASP.NET do .NET Framework, explorada desde 09/12. O <strong>Early Warning</strong> da Armis incluiu a CVE no mesmo dia. Tutorial da semana: usar o flag de Early Warning na risk rule do USEM."
+        },
+        {
+          "tag": "Criptografia",
+          "module": "secops",
+          "html": "<strong>Pós-quântica:</strong> comunicado de 08/12 diz que o <strong>Cryptographic Asset Compliance</strong> já está disponível com o ITOM e o CBOM do Application Security também. O produto de PQC fica para o 1º tri/2027."
+        },
+        {
+          "tag": "Upgrade",
+          "module": "warn",
+          "html": "<strong>Brazil Patch 3</strong> saiu em 08/12 com 222 correções e correções de segurança (KB3234716). Para IRM, corrige campos do CAM que sumiam no upgrade."
+        },
+        {
+          "tag": "Radar de erros",
+          "module": "secops",
+          "html": "<strong>VR:</strong> integrações paradas na fila em não-produção ganharam guia de funcionária da ServiceNow. Novos registros em <strong>Qualys</strong>, <strong>Wiz</strong>, <strong>Checkmarx</strong> (AVR em PDI), <strong>BitSight</strong> (Brazil ainda sem suporte para TPRM) e <strong>Armis SGC</strong>."
+        },
+        {
+          "tag": "BCM",
+          "module": "irm",
+          "html": "<strong>BCM, Crisis Management e Operational Resilience:</strong> sem novidade oficial na semana. A Store não tem versão nova desde out/2026 (BCM e Crisis Management) e set/2026 (Operational Resilience)."
+        }
+      ],
+      "items": [
+        {
+          "module": "secops",
+          "subs": [
+            "VR / USEM",
+            "Threat Intelligence"
+          ],
+          "alert": true,
+          "kicker": "Community (armis-blog) · 09/12/2026",
+          "title": "NemesIIS: CVE crítica do .NET Framework explorada e já no Early Warning da Armis",
+          "rows": [
+            [
+              "O que mudou",
+              "<ul><li>O time Armis by ServiceNow Threat and Defense publicou dois alertas no blog da Armis na Community (09/12). Em 08/12, a Microsoft corrigiu a <strong>CVE-2026-142748</strong> (apelido NemesIIS): execução remota de código sem login no ASP.NET clássico sobre IIS, CVSS 9.8.</li><li><strong>Afetados:</strong> .NET Framework 3.5 e 4.6.2 a 4.8.1 servindo ASP.NET clássico pelo IIS. <strong>Não afetados:</strong> ASP.NET Core e .NET 5 ou superior.</li><li>Segundo o alerta, há exploração ativa desde 09/12 e prova de conceito pública desde 08/12. O alerta atualizado diz que a CVE entrou no CISA KEV em 09/12.</li><li><strong>Early Warning:</strong> o Armis Centrix for Early Warning adicionou a CVE à lista em 09/12 (tipo Intel, Admiralty Score A2).</li><li>O alerta atualizado cita também a <strong>CVE-2026-145705</strong> (IIS2Bleed), corrigida no mesmo ciclo, sem exploração confirmada até 09/12.</li></ul>"
+            ],
+            [
+              "Por que importa",
+              "Muitos produtos usam ASP.NET clássico no IIS sem que o time saiba: o alerta cita Outlook on the web do Exchange, RD Web Access, WSUS e portais de fornecedores. Se você tem o app <strong>Early Warning for Security Exposure Management</strong>, a marcação de Early Warning pode subir a prioridade desses vulnerable items antes de o scanner ter a detecção."
+            ],
+            [
+              "Onde aparece na ServiceNow",
+              "O flag de Early Warning e o Admiralty score ficam na entrada da NVD e podem entrar como critério com peso na risk rule do USEM (ver tutorial)."
+            ]
+          ],
+          "suggestion": "Use a CVE como teste do processo: confira se ela já aparece com o flag de Early Warning na sua instância, rode o Preview da risk rule e veja se os servidores IIS expostos à internet sobem para o topo. Se não subirem, o peso do critério está baixo. Em paralelo, cruze a lista de servidores Windows com IIS no CMDB com os resultados do Tenable ou do Defender para achar quem ainda não tem o patch.",
+          "howto": [
+            {
+              "featured": true,
+              "title": "Adicionar o critério de Early Warning a uma risk rule",
+              "release": "Família Brazil · Early Warning for Security Exposure Management (USEM)",
+              "basis": "Resumo da página oficial \"Add Early Warning criteria to a risk rule\" (docs, atualizada em 10/09/2026).",
+              "prereqs": [
+                "Role <code>sn_sec_calculator.admin</code>.",
+                "Plugin Early Warning for Security Exposure Management instalado e pelo menos uma execução da integração concluída, para os campos de Early Warning aparecerem no construtor de critérios."
+              ],
+              "path": "Workspaces &gt; Security Exposure Management Workspace",
+              "steps": [
+                "Abra o <strong>Security Exposure Management Workspace</strong> e, no painel de navegação, selecione <strong>Administration</strong>.",
+                "Em <strong>Configurations</strong>, no tile <strong>Risk calculators</strong>, selecione <strong>Review</strong>.",
+                "Abra a risk rule que vai receber o critério (ex.: <strong>Default Risk Rule</strong>).",
+                "Na seção <strong>Criteria</strong>, selecione <strong>+ New criteria</strong>.",
+                "Em <strong>Reference table</strong>, escolha <strong>Vulnerable Item --&gt; Vulnerability</strong>; em <strong>Table</strong>, <strong>National Vulnerability Database Entry</strong>.",
+                "Em <strong>Field</strong>, digite <strong>armis</strong> e escolha o flag de Early Warning (peso só por estar na lista) ou o Admiralty score (para considerar a confiança).",
+                "Informe o peso em <strong>Weightage %</strong> e selecione <strong>Update</strong>."
+              ],
+              "note": "A doc recomenda usar <strong>Preview</strong> na seção Criteria para ver como a regra pontua os vulnerable items existentes antes de salvar. A página mostra o caminho sem separador (\"WorkspacesSecurity Exposure Management Workspace\"); o \"&gt;\" foi reconstruído. <em>Sugestão:</em> comece com peso baixo e compare o ranking antes e depois com uma CVE conhecida, como a NemesIIS.",
+              "docUrl": "https://www.servicenow.com/docs/r/security-management/add-armis-early-warning-risk-rule.html"
+            }
+          ],
+          "sources": [
+            {
+              "title": "NemesIIS: critical .NET Framework vulnerability exploited in the wild (Armis by ServiceNow, Community, 09/12/2026)",
+              "url": "https://www.servicenow.com/community/armis-blog/nemesiis-critical-net-framework-vulnerability-exploited-in-the/ba-p/3628976",
+              "note": "Alerta inicial: CVE, versões afetadas e inclusão no Early Warning em 09/12."
+            },
+            {
+              "title": "Updated NemesIIS (CVE-2026-142748) + IIS2Bleed (CVE-2026-145705) Intelligence Report (Community, 09/12/2026)",
+              "url": "https://www.servicenow.com/community/armis-blog/updated-nemesiis-cve-2026-142748-iis2bleed-cve-2026-145705/ba-p/3628979",
+              "note": "Atualização: CISA KEV e a CVE relacionada IIS2Bleed."
+            },
+            {
+              "title": "Add Early Warning criteria to a risk rule (docs Brazil)",
+              "url": "https://www.servicenow.com/docs/r/security-management/add-armis-early-warning-risk-rule.html",
+              "note": "Procedimento oficial do tutorial."
+            },
+            {
+              "title": "Early Warning for Security Exposure Management (docs Brazil)",
+              "url": "https://www.servicenow.com/docs/r/security-management/armis-early-warning-integration.html",
+              "note": "Visão geral do app."
+            }
+          ]
+        },
+        {
+          "module": "secops",
+          "subs": [
+            "Estratégia e agentes",
+            "VR / USEM"
+          ],
+          "kicker": "Newsroom · 08/12/2026",
+          "title": "Criptografia pós-quântica: Cryptographic Asset Compliance disponível com ITOM e produto de PQC previsto para o 1º tri/2027",
+          "rows": [
+            [
+              "O que mudou",
+              "<ul><li>Novo comunicado (08/12) detalha como a plataforma junta TI e segurança para achar, priorizar e trocar criptografia vulnerável a computação quântica.</li><li><strong>Disponível agora:</strong> o <strong>Cryptographic Asset Compliance</strong> (CAC), com o ServiceNow IT Operations Management, inventaria certificados TLS e chaves em ambiente local, nuvem e SaaS e classifica ativos não conformes com orientações do NIST, FIPS e ISO. A geração de <strong>CBOM</strong> (cryptography bill of materials) está disponível no Application Security.</li><li><strong>Priorização:</strong> o Unified Exposure Management avalia os achados de criptografia considerando exposição à internet e vulnerabilidades conhecidas.</li><li><strong>Previsto:</strong> um produto de Post Quantum Cryptography (PQC) no 1º trimestre de 2027, com inventário criptográfico automático. O <strong>Crypto Inventory</strong> segue em early access.</li><li>O comunicado lembra o <strong>Field Encryption Enterprise</strong> do ServiceNow Vault (release Australia), que deixa as chaves do cliente no AWS KMS.</li></ul>"
+            ],
+            [
+              "Por que importa",
+              "Na edição nº 5, o Cryptography Asset Compliance aparecia como \"previsto para dezembro\" sem anúncio. Agora há confirmação oficial de disponibilidade, mas ligada ao <strong>ITOM</strong>, não ao SecOps. Para o IRM, o comunicado fala em monitorar controles com evidência para NIST, DORA, NIS2 e GDPR."
+            ]
+          ],
+          "suggestion": "Se a empresa tem ITOM, peça ao account team para confirmar se o CAC já está no seu contrato. Um primeiro uso prático: listar certificados TLS de serviços expostos à internet que vencem em até 90 dias, criar o controle \"certificados com algoritmo aprovado\" no Policy &amp; Compliance e usar a lista como evidência.",
+          "sources": [
+            {
+              "title": "Cryptographic resilience becomes a governed enterprise workflow with the ServiceNow Super Intelligence Control Tower (Newsroom, 08/12/2026)",
+              "url": "https://newsroom.servicenow.com/press-releases/details/2026/Cryptographic-resilience-becomes-a-governed-enterprise-workflow-with-the-ServiceNow-Super-Intelligence-Control-Tower/default.aspx",
+              "note": "Fonte de disponibilidade (CAC e CBOM) e da previsão do PQC."
+            }
+          ]
+        },
+        {
+          "module": "secops",
+          "subs": [
+            "VR / USEM"
+          ],
+          "kicker": "Community (secops-articles) · 07/12/2026",
+          "title": "Integrações de VR paradas na fila em não-produção: causa e como liberar",
+          "rows": [
+            [
+              "O que mudou",
+              "<ul><li>Uma funcionária da ServiceNow publicou um artigo sobre integrações de VR (o texto cita Qualys, Microsoft Defender for Cloud e Microsoft Defender TVM) que ficam <strong>In progress</strong> por muito tempo e não importam dados, mesmo com credenciais válidas.</li><li><strong>Causa:</strong> execuções antigas sob demanda deixam entradas no estado <strong>Queued</strong> na tabela <code>sn_vul_ds_import_q_entry</code>. Enquanto elas existem, as execuções novas da mesma integração não andam.</li><li><strong>Contorno do artigo:</strong> na execução In progress, abrir a lista <strong>Vulnerability Data Source Import Queue Entries</strong>, filtrar por Queued e mudar para <strong>Error</strong> só as entradas confirmadamente velhas.</li><li>Um comentário de usuário (10/12) lembra que a integração do Wiz usa outras tabelas: <code>sn_vul_int_fw_ds_import_q_entry</code> e <code>sn_vul_int_fw_integration</code>.</li></ul>"
+            ],
+            [
+              "Por que importa",
+              "Afeta as integrações do guia (Qualys, Defender TVM, Wiz). O artigo avisa: mudar uma entrada ativa interrompe um import válido, e mudar para Error não reprocessa nada; é preciso rodar a integração de novo."
+            ],
+            [
+              "Integrações afetadas",
+              "Registrado no Radar de erros de Qualys, Microsoft Defender Vulnerability Management e Wiz."
+            ]
+          ],
+          "suggestion": "Em ambientes de teste, combine com o time uma regra simples: não disparar a mesma integração de novo antes de a anterior terminar. Antes de mexer na fila, agrupe a tabela por status (o passo que a doc oficial indica) e anote quais entradas vai mudar.",
+          "sources": [
+            {
+              "title": "VR: Integrations Stuck in Queue in Non Production (Community, funcionária ServiceNow, 07/12/2026)",
+              "url": "https://www.servicenow.com/community/secops-articles/vr-integrations-stuck-in-queue-in-non-production/ta-p/3627681",
+              "note": "Causa e contorno."
+            },
+            {
+              "title": "Troubleshooting Common Vulnerability Reporting Framework data import (docs Brazil)",
+              "url": "https://www.servicenow.com/docs/r/security-management/vulnerability-response/troubleshooting-cvrf-data-import.html",
+              "note": "A doc oficial citada pelo artigo: agrupar sn_vul_ds_import_q_entry por status quando a execução demora."
+            }
+          ]
+        },
+        {
+          "module": "irm",
+          "subs": [
+            "Upgrades",
+            "Continuous Authorization and Monitoring"
+          ],
+          "alert": true,
+          "kicker": "Release notes · 08/12/2026",
+          "title": "Brazil Patch 3: 222 correções, correções de segurança e ajuste no CAM",
+          "rows": [
+            [
+              "O que mudou",
+              "<ul><li>O <strong>Brazil Patch 3</strong> saiu em 08/12/2026 com 222 correções. As correções de segurança estão no <strong>KB3234716</strong> (Now Support); as notas de upgrade estão nos KB3237184 e KB3235732.</li><li><strong>IRM:</strong> PRB2121820 (GRC: Continuous Authorization and Monitoring) corrige campos de authorization boundary que sumiam no upgrade de Zurich para as versões 22.x do Australia com o plugin CAM WS.</li><li><strong>Governança de IA:</strong> PRB2129231 (AI Security and Privacy) corrige o agente AICT Security Threat Analyzer, que ficava ativo na versão 6.0.10 do app quando deveria estar inativo (consumo excessivo de Now Assist).</li><li>Na lista pública não há correção com categoria de Security Operations.</li></ul>"
+            ],
+            [
+              "Por que importa",
+              "A ServiceNow recomenda o patch pelas correções de segurança. Os KBs estão atrás de login e não foram lidos aqui."
+            ]
+          ],
+          "suggestion": "Se você usa o CAM e veio de Zurich, inclua no teste de regressão a abertura de um authorization boundary e confira os campos. Se usa o AI Control Tower com o app AI Security and Privacy, confira o estado do agente Security Threat Analyzer depois do patch.",
+          "sources": [
+            {
+              "title": "Brazil Patch 3 (release notes, 08/12/2026)",
+              "url": "https://www.servicenow.com/docs/r/release-notes/brazil-patch-3.html",
+              "note": "Data, número de correções, PRBs citados e KBs."
+            }
+          ]
+        }
+      ],
+      "notes": "BCM, Crisis Management e Operational Resilience: nenhuma novidade oficial (release notes, Store Version History, blog e artigos de GRC na Community e newsroom conferidos em 14/12). A Store Version History segue sem versões novas de SecOps e IRM desde 05/11; a página de release notes do Brazil Patch 3 foi a única atualização oficial de release na semana. Sem \"Como aplicar\" no item de criptografia (comunicado sem procedimento; PQC é previsão), no Brazil Patch 3 (detalhes nos KBs atrás de login) e no item da fila de integrações (a doc oficial só manda agrupar a tabela por status; o passo de mudar entradas para Error vem do artigo da Community, não de procedimento oficial). A página de eventos da Community não carregou nesta execução (\"Some Community features are unavailable\"), então a agenda não ganhou eventos novos. A varredura de erros cobriu a primeira página do fórum de SecOps, os artigos de SecOps e Armis, o fórum de GRC e a base de conhecimento da BitSight; o developer-forum não foi varrido. Armis e Veza: o Cryptographic Asset Compliance passou a \"disponível\" (com ITOM) e entrou o produto de PQC como previsto para o 1º tri/2027; o comunicado de 08/12 não cita a Armis pelo nome. Tier 2 SOC AI Specialist e Vulnerability Resolution AI Specialist seguem sem anúncio de disponibilidade."
+    },
+    {
       "id": 5,
       "date": "2026-12-07",
       "period": "semana de 30/11 a 07/12/2026",

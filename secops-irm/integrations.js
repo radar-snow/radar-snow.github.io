@@ -3,7 +3,7 @@
    "servicenow" (funcionário ServiceNow na Community), "comunidade" (relato de usuário). */
 var __DOCS = "https://www.servicenow.com/docs/r/security-management/";
 window.RADAR_INT = {
-  "reviewed": "2026-12-07",
+  "reviewed": "2026-12-14",
   "release": "Brazil",
   "notices": [
     {
@@ -356,6 +356,18 @@ window.RADAR_INT = {
         "Depois de mudar a chave em Vulnerability Response &gt; Administration &gt; Configure Detection Granularity, rode um <strong>import completo</strong> para ver o efeito."
       ],
       "issues": [
+        {
+          "level": "comunidade",
+          "status": "observação",
+          "date": "2026-12",
+          "added": "2026-12-14",
+          "problem": "Execução da integração do Wiz parada em \"In progress\" sem importar dados: as tabelas do artigo sobre fila de VR (<code>sn_vul_ds_import_q_entry</code>, <code>sn_vul_rest_integration</code>) não mostram nada",
+          "fix": "Um usuário comentou no artigo da ServiceNow (10/12) que a integração do Wiz usa o novo framework e outras tabelas: <code>sn_vul_int_fw_ds_import_q_entry</code> e <code>sn_vul_int_fw_integration</code>. A lógica do artigo (entradas velhas em Queued travam as novas) não foi confirmada por funcionário para o Wiz. <em>Sugestão:</em> olhe a fila nessas tabelas e abra caso no suporte antes de mudar estados em produção.",
+          "src": {
+            "title": "Comentário em \"VR: Integrations Stuck in Queue in Non Production\" (Community, usuário, dez/2026)",
+            "url": "https://www.servicenow.com/community/secops-articles/vr-integrations-stuck-in-queue-in-non-production/ta-p/3627681"
+          }
+        },
         {
           "added": "2026-11-09",
           "level": "comunidade",
@@ -1062,6 +1074,18 @@ window.RADAR_INT = {
       ],
       "issues": [
         {
+          "level": "comunidade",
+          "status": "sem solução",
+          "date": "2026-12",
+          "added": "2026-12-14",
+          "problem": "Em Personal Developer Instance, as tabelas de Application Vulnerability Response (ex.: <code>sn_vul_app_vulnerable_item</code>) aparecem vazias até para admin, a REST API devolve \"[]\" na leitura e 403 na criação. As ACLs chamam <code>sn_sec_cmn.EntitlementUtils.hasEntitlement('sn_vul', 'vr_application_vulnerability_response')</code>, que retorna false na PDI",
+          "fix": "Sem resposta até 14/12. Pelo relato, os registros existem (o demo data carrega cerca de 5.000 AVITs), mas ficam ocultos por falta do entitlement de AVR. Afeta quem testa integrações que gravam em AVR, como a do Checkmarx One, em PDI. <em>Sugestão:</em> teste em uma subprod com a licença de Application Vulnerability Response, não em PDI.",
+          "src": {
+            "title": "Application Vulnerability Response returns no records on a developer instance (Community, usuário, dez/2026)",
+            "url": "https://www.servicenow.com/community/secops-forum/application-vulnerability-response-returns-no-records-on-a/td-p/3629338"
+          }
+        },
+        {
           "level": "fabricante",
           "problem": "Dados inconsistentes depois de trocar de tenant",
           "fix": "Use um único tenant Checkmarx One por instância de integração. Trocar de tenant não é suportado.",
@@ -1183,6 +1207,30 @@ window.RADAR_INT = {
         "Confira os data sources do Host Detection (registros de import) e o log de Outbound HTTP Requests para ver endpoint e códigos de resposta."
       ],
       "issues": [
+        {
+          "level": "servicenow",
+          "status": "contorno",
+          "date": "2026-12",
+          "added": "2026-12-14",
+          "problem": "Integração da Qualys (e de outras de VR) fica \"In progress\" por muito tempo e não importa nada em instância de não-produção, mesmo com credenciais válidas. Os registros de Vulnerability Integration Process ficam em Waiting ou Processing",
+          "fix": "Pelo artigo de uma funcionária da ServiceNow: execuções antigas sob demanda deixam entradas em <strong>Queued</strong> na tabela <code>sn_vul_ds_import_q_entry</code> e travam as novas. Abra a integração (a maioria das REST fica em <code>sn_vul_rest_integration</code>), a execução In progress e a lista <strong>Vulnerability Data Source Import Queue Entries</strong>; filtre por Queued e mude para <strong>Error</strong> só as entradas comprovadamente velhas. Mudar para Error não reprocessa os dados: rode a integração de novo. Evite disparar a mesma integração várias vezes antes de a anterior terminar. <em>Sugestão:</em> use isso em não-produção, como o artigo recomenda; em produção, abra caso no suporte.",
+          "src": {
+            "title": "VR: Integrations Stuck in Queue in Non Production (Community, artigo de funcionária ServiceNow, dez/2026)",
+            "url": "https://www.servicenow.com/community/secops-articles/vr-integrations-stuck-in-queue-in-non-production/ta-p/3627681"
+          }
+        },
+        {
+          "level": "comunidade",
+          "status": "contorno",
+          "date": "2026-12",
+          "added": "2026-12-14",
+          "problem": "Depois de um upgrade, a Qualys Host Detection Integration falha ao rodar pelo Setup Assistant (Scanner Integrations &gt; Qualys &gt; Edit): as credenciais validam, mas a execução não termina com sucesso",
+          "fix": "Pergunta e resposta do mesmo usuário, sem resposta de funcionário e sem marcação de solução. O contorno relatado: em <strong>REST Message &gt; Qualys Host Detection</strong>, abrir o método <strong>POST</strong>, apagar o parâmetro <code>vuln_detection_source</code> em <strong>HTTP Query Parameters</strong> e rodar a integração de novo. <em>Sugestão:</em> isso altera um registro OOB; documente como customização, confira antes se o parâmetro é usado pela sua conta Qualys e abra caso no suporte para saber se há correção oficial.",
+          "src": {
+            "title": "Qualys Host Detection Integration failing from Setup Assistant / Scanner Integration after upgrade (Community, usuário, dez/2026)",
+            "url": "https://www.servicenow.com/community/secops-forum/qualys-host-detection-integration-failing-from-setup-assistant/td-p/3628711"
+          }
+        },
         {
           "level": "comunidade",
           "status": "limitação",
@@ -1462,6 +1510,18 @@ window.RADAR_INT = {
         "Confira as execuções das integrações MS TVM (máquinas e vulnerabilidades) e os VITs criados."
       ],
       "issues": [
+        {
+          "level": "servicenow",
+          "status": "contorno",
+          "date": "2026-12",
+          "added": "2026-12-14",
+          "problem": "Integrações do Microsoft Defender for Cloud ou do Defender TVM ficam \"In progress\" e não importam dados em não-produção, mesmo com conexão e credenciais válidas",
+          "fix": "Mesmo artigo da funcionária da ServiceNow que vale para a Qualys: entradas velhas em <strong>Queued</strong> na <code>sn_vul_ds_import_q_entry</code> travam as novas execuções. Mude para <strong>Error</strong> só as entradas comprovadamente velhas e rode a integração de novo (Error não reprocessa). Não dispare várias execuções sob demanda seguidas.",
+          "src": {
+            "title": "VR: Integrations Stuck in Queue in Non Production (Community, artigo de funcionária ServiceNow, dez/2026)",
+            "url": "https://www.servicenow.com/community/secops-articles/vr-integrations-stuck-in-queue-in-non-production/ta-p/3627681"
+          }
+        },
         {
           "level": "oficial",
           "status": "resolvido",
@@ -1996,6 +2056,18 @@ window.RADAR_INT = {
       "issues": [
         {
           "level": "fabricante",
+          "status": "limitação",
+          "date": "2026-12",
+          "added": "2026-12-14",
+          "problem": "Bitsight for Third-party Risk Management ainda não aparece como suportado na família Brazil: a tabela da BitSight lista Brazil como \"Supported for IT Service Management (ITSM) and Security Incident Response (SIR)\" (desde 07/12/2026)",
+          "fix": "Na revisão de 11/12, a BitSight marcou Xanadu como deprecated e manteve Yokohama, Zurich e Australia como suportadas para as integrações, incluindo a de TPRM. Quem já está em Brazil ou vai subir deve confirmar com a BitSight o suporte do app de TPRM antes do upgrade. A parte nativa do TPRM (Risk Intelligence Providers) segue a doc da ServiceNow.",
+          "src": {
+            "title": "Supported versions for ServiceNow integrations (BitSight, atualizado em dez/2026)",
+            "url": "https://help.bitsighttech.com/hc/en-us/articles/20864809201175-Supported-versions-for-ServiceNow-integrations"
+          }
+        },
+        {
+          "level": "fabricante",
           "status": "resolvido",
           "problem": "Fornecedores duplicados ou casados com a empresa errada no import",
           "fix": "O import casa primeiro pelo GUID da BitSight e, sem GUID, por nome ou domínio. Com nomes diferentes e sem GUID, um vendor novo pode ser criado se \"Insert Bitsight companies that do not match...\" estiver ligado (vem desligado). Deixe o nome idêntico nas duas pontas. Se casou errado, corrija o GUID na aba <strong>Bitsight Portfolio Information</strong> do vendor.",
@@ -2424,6 +2496,18 @@ window.RADAR_INT = {
         "Confira os CIs criados ou atualizados e a classe atribuída a cada tipo de dispositivo."
       ],
       "issues": [
+        {
+          "level": "servicenow",
+          "status": "observação",
+          "date": "2026-09",
+          "added": "2026-12-14",
+          "problem": "Falhas intermitentes e difíceis de diagnosticar no Service Graph Connector for Armis, ou requisições que travam por timeout",
+          "fix": "Artigo de funcionário da ServiceNow na Community da Armis: (1) não reutilize a mesma API secret da Armis em várias integrações ou instâncias; o token de uma invalida o da outra. Crie um usuário e uma secret por app e por instância (ex.: SGC e VR em Dev, Test e Prod = seis). (2) Em timeout, reduza <code>x_armis_cmdb.page_length</code> e ajuste <code>x_armis_cmdb.import_timeout</code>. Para validar, use <strong>Test Load 20 Records</strong> no Data Source do Guided Setup e veja <strong>System Logs &gt; Outbound HTTP Requests</strong> (401/403 indicam credencial ou token).",
+          "src": {
+            "title": "Armis Service Graph Connector for ServiceNow — Basic Troubleshooting Before Opening a Case (Community, artigo de funcionário ServiceNow, set/2026)",
+            "url": "https://www.servicenow.com/community/armis-articles/armis-service-graph-connector-for-servicenow-basic/ta-p/3594162"
+          }
+        },
         {
           "level": "comunidade",
           "status": "sem solução",
