@@ -7,7 +7,7 @@ var __EXP = __D + "employee-service-management/employee-experience-foundation/";
 var __KB = "https://support.servicenow.com/kb?id=kb_article_view&sysparm_article=";
 var __IBM = "https://ibmresilient.github.io/resilient-community-apps/fn_service_now/docs/install_guide/README.html";
 window.RADAR_INT = {
-  "reviewed": "2026-12-08",
+  "reviewed": "2026-12-15",
   "release": "Brazil",
   "tag": "ITSM",
   "items": [
@@ -195,6 +195,15 @@ window.RADAR_INT = {
           "problem": "Usuário vincula a conta do Teams à ServiceNow e depois perde o vínculo: o scheduled job \"Expire Guest Session Identifier\" desativa os registros <code>sys_cs_consumer</code>",
           "fix": "Corrigido no Brazil Patch 2 (PRB2079671), tanto para vínculo manual quanto automático. <em>Sugestão:</em> se o Virtual Agent no Teams pede vínculo de novo sem motivo, confira se a instância está no Patch 2 ou superior.",
           "src": { "title": "Brazil Patch 2 release notes (PRB2079671)", "url": __D + "release-notes/brazil-patch-2.html" }
+        },
+        {
+          "added": "2026-12-15",
+          "level": "oficial",
+          "status": "resolvido",
+          "date": "2026-12",
+          "problem": "No Teams, trocar do chat padrão para o Premium Chat no meio da conversa faz a conversa falhar (fault), em vez de seguir no modo padrão até o fim",
+          "fix": "Corrigido no Brazil Patch 3 (PRB2137761). <em>Sugestão:</em> se usuários relatam conversas do Virtual Agent no Teams que caem depois de ativar o Premium Chat, confira se a instância está no Patch 3 ou superior; até lá, evite trocar de modo com conversas abertas.",
+          "src": { "title": "Brazil Patch 3 release notes (PRB2137761)", "url": __D + "release-notes/brazil-patch-3.html" }
         }
       ],
       "docs": [

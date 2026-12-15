@@ -3,6 +3,191 @@ var RN = "https://www.servicenow.com/docs/r/release-notes/";
 window.RADAR = {
   "editions": [
     {
+      "id": 4,
+      "date": "2026-12-15",
+      "period": "02/12 a 15/12/2026 (Brazil Patch 3 e hotfixes W49/W50)",
+      "summary": [
+        {
+          "tag": "catálogo",
+          "module": "warn",
+          "html": "<strong>Brazil Patch 3 muda o catálogo:</strong> variáveis de referência só aceitam sys_id válido. Valor que não é sys_id é descartado e trocado pelo padrão da variável. Integrações que mandam display value pela Cart API ou REST perdem o dado. Há nova propriedade para desligar (KB3230708)."
+        },
+        {
+          "tag": "release",
+          "module": "secops",
+          "html": "<strong>Brazil Patch 3 (08/12) e hotfix W50 (10/12):</strong> correções de segurança no KB3234716. Australia Patch 5c W50 e Zurich Patch 12b W50 são os alvos do programa de patching do 4º trimestre."
+        },
+        {
+          "tag": "incident",
+          "module": "secops",
+          "html": "<strong>Incident e SOW:</strong> outage criado pelo SOW volta a gerar <code>task_outage</code>, <code>incident_state</code> acompanha o comentário do caller e o botão Send Email volta a funcionar no workspace."
+        },
+        {
+          "tag": "sla",
+          "module": "secops",
+          "html": "<strong>SLA:</strong> o Patch 3 corrige SLA que seguia contando com a tarefa pausada e podia mudar o estado de breach errado (PRB2036311)."
+        },
+        {
+          "tag": "ia",
+          "module": "secops",
+          "html": "<strong>Agentes de ITSM:</strong> o ITSM Zero Touch Service Desk Agent volta a gravar o AI usage log, e a troca de chat padrão para Premium Chat no Teams não derruba mais a conversa."
+        }
+      ],
+      "items": [
+        {
+          "module": "secops",
+          "subs": [
+            "Service Catalog",
+            "Upgrade e segurança"
+          ],
+          "kicker": "Brazil Patch 3 · 08/12/2026 · PRB2129608",
+          "title": "Patch 3: variáveis de referência do catálogo passam a exigir sys_id",
+          "rows": [
+            [
+              "O que mudou",
+              "Uma correção de XSS armazenado passou a validar, no CartRecord, as variáveis de referência (type 8). Antes de gravar em <code>sc_item_option.value</code>, o valor precisa ser um sys_id de 32 caracteres hexadecimais. Se não for, é descartado e trocado pelo valor inicial ou padrão da variável."
+            ],
+            [
+              "Por que importa",
+              "A doc chama isso de mudança de comportamento. Quem envia de propósito outro valor (display value, chave codificada ou valor resolvido depois por script ou integração) pela Cart API, pelo formulário clássico do catálogo ou por Scripted REST perde esse dado em silêncio depois do upgrade."
+            ],
+            [
+              "O que o Patch 3 traz",
+              "O PRB2129608 adiciona uma propriedade de sistema para ligar ou desligar essa validação. O nome e o procedimento estão no KB3230708, atrás de login, e não foram lidos."
+            ],
+            [
+              "Release e hotfixes",
+              "Brazil Patch 3 saiu em 08/12/2026 (correções de segurança no KB3234716; notas de upgrade nos KBs KB3237184 e KB3235732). Em 10/12 saíram os hotfixes W50 para Patch 3 (KB3240034), Patch 2m (KB3240031) e Patch 2 (KB3240033). Os W48 e W49 ficaram indisponíveis. Para quem não está em Brazil, os alvos do 4º trimestre são Australia Patch 5c W50 e Zurich Patch 12b W50."
+            ]
+          ],
+          "suggestion": "Antes do upgrade, liste os itens de catálogo que recebem pedidos por integração ou Scripted REST e confira se as variáveis de referência chegam com sys_id. Se algum fornecedor manda nome ou e-mail no lugar do sys_id, teste em subprod e leia o KB3230708 antes de mexer na propriedade: desligar a validação reabre a falha de XSS que ela fecha.",
+          "sources": [
+            {
+              "title": "Brazil Patch 3 release notes (PRB2129608)",
+              "url": RN + "brazil-patch-3.html",
+              "note": "docs oficiais"
+            },
+            {
+              "title": "Available patches and hotfixes",
+              "url": RN + "available-versions.html",
+              "note": "docs oficiais"
+            },
+            {
+              "title": "KB3230708",
+              "url": "https://hi.service-now.com/kb_view.do?sysparm_article=KB3230708",
+              "note": "KB oficial, exige login; não lido"
+            }
+          ]
+        },
+        {
+          "module": "secops",
+          "subs": [
+            "Incident",
+            "Service Operations Workspace"
+          ],
+          "kicker": "Brazil Patch 3 · Incident Management e Service Operations Workspace",
+          "title": "Incident e SOW: outage, incident_state e e-mail no workspace",
+          "rows": [
+            [
+              "Outage pelo SOW",
+              "Criar outage a partir de um incidente no SOW preenchia <code>cmdb_ci_outage.task_number</code>, mas não criava o registro em <code>task_outage</code>. O outage não aparecia na related list do incidente (PRB2130068)."
+            ],
+            [
+              "incident_state",
+              "Com o incidente em On Hold / Awaiting caller, o comentário do caller levava o state para In progress, mas o campo legado <code>incident_state</code> não mudava (PRB2142206)."
+            ],
+            [
+              "E-mail no workspace",
+              "No Unified IT Service Management Workspace, o botão Send Email de um <code>sys_email_draft</code> (Reply, Reply All, Forward) não fazia nada (PRB2088304). E-mails com muitas respostas ficavam ilegíveis na aba Conversation (PRB2032875)."
+            ],
+            [
+              "Outros do SOW",
+              "Cache de Form Declarative Actions não era invalidado ao mudar <code>sys_declarative_action_assignment</code> (PRB2116360). O banner \"Running transaction\" da página Services Overview era falso positivo (PRB2095480). Itens do menu + (New Incident, New Change Request, New Problem) não eram lidos por NVDA e JAWS (PRB2106453)."
+            ]
+          ],
+          "suggestion": "Quem tem relatório ou regra que ainda lê <code>incident_state</code> (comum em integrações antigas e SLAs legados) deve conferir os incidentes que ficaram com valor desatualizado antes do patch. O mesmo vale para outages criados no SOW sem vínculo em <code>task_outage</code>: podem faltar em relatórios de disponibilidade.",
+          "sources": [
+            {
+              "title": "Brazil Patch 3 release notes",
+              "url": RN + "brazil-patch-3.html",
+              "note": "docs oficiais"
+            }
+          ]
+        },
+        {
+          "module": "secops",
+          "subs": [
+            "Service Catalog",
+            "Incident"
+          ],
+          "kicker": "Brazil Patch 3 · SLA, Request e Catalog",
+          "title": "SLA que contava pausado e travamentos no RITM e no Catalog Builder",
+          "rows": [
+            [
+              "SLA",
+              "A flow action SLA Percentage Timer sobrescrevia o <code>task_sla</code> pausado com estado antigo. O SLA seguia acumulando tempo com a tarefa pausada e o breach podia mudar errado (PRB2036311, KB3141836). Está entre as correções de maior impacto do patch."
+            ],
+            [
+              "RITM",
+              "O ícone (i) de preview no campo de referência do RITM congelava o formulário na UI clássica quando havia variável multi line text (PRB2138130, KB3238207)."
+            ],
+            [
+              "Catalog",
+              "Scripts de Advanced Redirect dos Expert Panels legados falhavam com erro de KittyScript depois do Australia Patch 5a (PRB2128806). No Catalog Builder, um erro no assistente de perguntas deixava a mensagem \"running transactions\" presa na tela (PRB2071698). O template de KB article ganhava uma seção extra depois do upgrade de AP4 para BP1 (PRB2104678)."
+            ]
+          ],
+          "suggestion": "Se o time de serviço contestou violações de SLA em tarefas pausadas nas últimas semanas, este pode ser o motivo. Depois do patch, vale revisar os <code>task_sla</code> de tarefas que passaram por pausa e recalcular os que ficaram com breach indevido.",
+          "sources": [
+            {
+              "title": "Brazil Patch 3 release notes",
+              "url": RN + "brazil-patch-3.html",
+              "note": "docs oficiais"
+            },
+            {
+              "title": "KB3141836",
+              "url": "https://hi.service-now.com/kb_view.do?sysparm_article=KB3141836",
+              "note": "KB oficial, exige login; não lido"
+            }
+          ]
+        },
+        {
+          "module": "secops",
+          "subs": [
+            "IA (Otto)"
+          ],
+          "kicker": "Brazil Patch 3 · agentes de IA e Virtual Agent",
+          "title": "Zero Touch Service Desk, AI Specialist e Virtual Agent",
+          "rows": [
+            [
+              "Consumo de IA",
+              "As execuções do ITSM Zero Touch Service Desk Agent (DARE) ficavam com o AI usage log vazio. O consumo do agente não aparecia direito em AI Agent Analytics &gt; Assist consumption (PRB2101779)."
+            ],
+            [
+              "Domain separation",
+              "Em instância com domain separation, ferramentas de agentes rodando fora da Glide (ex.: o worker do Zero Touch Service Desk acionado por um incidente) rodavam no domínio do usuário run-as. Os registros de <code>sn_aia_tools_execution</code> não apareciam no execution plan (PRB2091219)."
+            ],
+            [
+              "AI Specialist",
+              "Depois de atualizar o ITSM L1 AI Specialist, o dashboard de desempenho podia ficar com conteúdo antigo: métricas 1 e 2 da jornada de roteamento iguais e sem a seção de contagens e taxas na aba Detailed view (PRB2115103)."
+            ],
+            [
+              "Virtual Agent",
+              "Trocar de chat padrão para Premium Chat no meio da conversa no Teams derrubava a conversa (PRB2137761). Quebras de linha duplas não apareciam nas respostas do VA desde Australia (PRB2096880, KB3235312). Há ainda correções de Enhanced Chat e de topics off-Glide."
+            ]
+          ],
+          "suggestion": "Quem paga o Zero Touch Service Desk por consumo deve considerar os números de Assist consumption anteriores ao patch como incompletos. Para o AI Specialist, confira o dashboard depois do patch antes de levar os números para a diretoria.",
+          "sources": [
+            {
+              "title": "Brazil Patch 3 release notes",
+              "url": RN + "brazil-patch-3.html",
+              "note": "docs oficiais"
+            }
+          ]
+        }
+      ],
+      "notes": "As release notes da Store de ITSM (Foundation, Advanced, Prime, Now Assist, Autonomous Workforce, On-Call Onboarding, MCP Server) não mudaram desde 19/11. As release notes da família Brazil por produto seguem de setembro. Na newsroom, o único anúncio ligado a service desk foi o caso BayOne com o Flow by ServiceNow (07/12), um service desk conversacional vendido à parte, fora do escopo do módulo. Os hotfixes W49/W50 e os KBs citados estão atrás de login e não foram lidos. Sem procedimento oficial público para a nova propriedade do catálogo, a edição não traz \"Como aplicar\"."
+    },
+    {
       "id": 3,
       "date": "2026-12-01",
       "period": "25/11 a 01/12/2026 (versões da Store de novembro e Brazil Patch 2m)",
