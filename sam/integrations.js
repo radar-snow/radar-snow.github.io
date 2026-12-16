@@ -6,7 +6,7 @@ var __SL = __D + "saas-license-management/";
 var __SA = __D + "software-asset-management/";
 var __PROFILE_PATH = "Core UI: All &gt; Software Asset &gt; SaaS License &gt; Direct Integration Profiles · Workspace: License operations &gt; User subscriptions &gt; Direct integration profiles";
 window.RADAR_INT = {
-  "reviewed": "2026-12-09",
+  "reviewed": "2026-12-16",
   "release": "Brazil",
   "tag": "SAM",
   "items": [
@@ -64,7 +64,20 @@ window.RADAR_INT = {
       "validate": [
         "Os usuários e as assinaturas do Microsoft 365 aparecem no SaaS License Management, e a reconciliação roda sem erro de autorização."
       ],
-      "issues": [],
+      "issues": [
+        {
+          "added": "2026-12-16",
+          "level": "comunidade",
+          "status": "contorno",
+          "date": "2025-06",
+          "problem": "Com o Software Asset Management Professional for Microsoft e o SaaS License Management instalados, e até depois de repair dos plugins, o Microsoft 365 não aparece como opção de integration profile",
+          "fix": "Solução aceita: o suporte da ServiceNow enviou um XML para recriar o registro <code>sys_wizard_answer</code> que faltava, e a configuração seguiu. Outra resposta aponta o Microsoft Publisher Pack ausente e sugere reinstalar <code>com.sn_samp_master_ws</code>. <em>Sugestão:</em> confirme o publisher pack da Microsoft e abra chamado citando o <code>sys_wizard_answer</code> ausente.",
+          "src": {
+            "title": "Microsoft 365 Integration Profile Missing as an option (ServiceNow Community)",
+            "url": "https://www.servicenow.com/community/sam-forum/microsoft-365-integration-profile-missing-as-an-option/td-p/3283617"
+          }
+        }
+      ],
       "docs": [
         { "title": "Integrating with Microsoft 365", "url": __SA + "integrate-with-microsoft.html" },
         { "title": "Create a Microsoft 365 integration profile", "url": __SA + "set-up-microsoft-office-365.html" },
@@ -166,7 +179,20 @@ window.RADAR_INT = {
       "validate": [
         "Os usuários do Miro e a última atividade de cada um aparecem no SaaS License Management."
       ],
-      "issues": [],
+      "issues": [
+        {
+          "added": "2026-12-16",
+          "level": "comunidade",
+          "status": "contorno",
+          "date": "2025-09",
+          "problem": "Depois de instalar o SaaS License Management, o Direct Integration Profile do Miro não aparece. Outro usuário relatou que a versão 15.0.18 do SaaS License Management não instalava direito o recurso opcional do Miro",
+          "fix": "A solução aceita é ativar o aplicativo SaaS do Miro dentro do SaaS License Management (a opção da integração com Workday não tem relação). Outra resposta lembra que o recurso não está disponível em PDI. No caso da 15.0.18, o suporte recomendou voltar à 15.0.17. <em>Sugestão:</em> confira se o Miro Spoke e o recurso do Miro foram ativados e se o SaaS License Management está na versão atual da sua família antes de abrir chamado.",
+          "src": {
+            "title": "install plugin for the Miro integration: Software Asset Management - SaaS License Management (ServiceNow Community)",
+            "url": "https://www.servicenow.com/community/itsm-forum/install-plugin-for-the-miro-integration-software-asset/td-p/3387915"
+          }
+        }
+      ],
       "docs": [
         { "title": "Integrating with Miro Enterprise", "url": __SL + "integrate-with-miro-enterprise.html" }
       ]
@@ -206,6 +232,18 @@ window.RADAR_INT = {
         "As licenças de cada serviço Salesforce aparecem no SaaS License Management com os usuários atribuídos."
       ],
       "issues": [
+        {
+          "added": "2026-12-16",
+          "level": "fabricante",
+          "status": "limitação",
+          "date": "2026-07",
+          "problem": "Desde julho de 2026 a Salesforce exige PKCE em apps novos (external client apps e connected apps) com grant Authorization code, e a opção fica travada. A doc da ServiceNow manda desmarcar <strong>Require Proof Key for Code Exchange (PKCE) Extension for Supported Authorization Flows</strong>. Em app criado depois disso, o pedido do token OAuth falha com <code>missing required code challenge</code> (relato na Community, outubro de 2026)",
+          "fix": "Segundo a Salesforce, a regra vale para apps criados a partir de julho de 2026 (desde agosto, em todos os apps novos); apps anteriores não são afetados, salvo Partner Applications. Ela também exige rotação de refresh token e TTL de 30 dias para refresh tokens ociosos. A doc da ServiceNow aceita o grant Client Credentials a partir do <code>sn_sam_saas_int</code> 16.1.0. Na Community, um usuário sugeriu marcar <strong>Always Use PKCE</strong> no application registry do perfil OAuth, sem confirmação. <em>Sugestão:</em> para app novo, prefira Client Credentials, que não usa authorization code; se precisar do Authorization code, teste o PKCE em subprodução e acompanhe a doc da ServiceNow.",
+          "src": {
+            "title": "Salesforce: OAuth Security Controls Are Enforced for New External Client Apps and Connected Apps",
+            "url": "https://help.salesforce.com/s/articleView?id=release-notes.rn_security_oauth_controls_new_apps.htm&release=262&type=5"
+          }
+        },
         {
           "added": "2026-11-26", "level": "oficial", "status": "observação", "date": "2026-05",
           "problem": "A segurança da empresa não permite dar ao usuário de integração as permissões administrativas da doc (como Customize Application e Manage Connected Apps)",
