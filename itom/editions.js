@@ -4,6 +4,100 @@ var D = "https://www.servicenow.com/docs/r/";
 window.RADAR = {
   editions: [
     {
+      id: 4,
+      date: "2026-12-17",
+      period: "5 a 17 de dezembro de 2026",
+      summary: [
+        { tag: "Discovery", module: "secops", html: "<strong>Discovery and Service Mapping Patterns 1.35.2:</strong> 24 novos padrões (Oracle, Red Hat, IBM FlashSystem, AWS Marketplace), VRF em Cisco Nexus e Kubernetes com MID Server cluster." },
+        { tag: "Discovery", module: "secops", html: "<strong>Oracle Wallet no Windows:</strong> com Patterns 1.35.2 e Visibility Content 6.35.1, o Discovery lê credenciais do Oracle Database direto do host, também em Windows." },
+        { tag: "ação", module: "warn", html: "<strong>ACC Framework 7.1.2:</strong> corrige CA raiz compartilhada no AI Proxy e Windows Servers classificados como Computer genérico. Vale priorizar o upgrade." },
+        { tag: "Discovery", module: "secops", html: "<strong>Visibility Content 6.35.1:</strong> fim do serial number que mudava a cada scan em Linux Server e gerava CIs duplicados; pools do F5 BIG-IP GTM." },
+        { tag: "IA", module: "secops", html: "<strong>AI Agent Topology Mapping 2.2.0:</strong> descobre agentes do Microsoft Foundry (new) e assistentes do Foundry Hub, com modelos e prompts." }
+      ],
+      items: [
+        {
+          module: "secops", subs: ["Discovery", "Service Mapping"],
+          kicker: "Discovery and Service Mapping Patterns · versão 1.35.2 (Store, nov/2026; release notes Brazil atualizadas em 8/12)",
+          title: "Patterns 1.35.2 traz 24 padrões novos e Kubernetes com MID Server cluster",
+          rows: [
+            ["O que mudou", "<ul><li><strong>Novos padrões:</strong> IBM FlashSystem (servidores, pools, volumes, adaptadores, portas Fibre Channel e controladoras), produtos do AWS Marketplace (AMI e SaaS), AWS Linux e Windows Server (cloud discovery), shapes do Oracle OCI, 12 aplicações Oracle (Access Manager, Coherence, Forms, HTTP Server, Reports, Siebel, TNS Listener, Unified Directory e outras) e 7 da Red Hat (389 Directory Server, JBoss EAP, Podman, Single Sign-On, WildFly).</li><li><strong>Cisco Nexus:</strong> os padrões \"Network Switch\" e \"Network Router\" descobrem instâncias de VRF.</li><li><strong>Kubernetes:</strong> discovery por MID Server cluster, para alta disponibilidade e balanceamento, pela propriedade <code>sn_itom_pattern.k8s_midserver</code>; e o padrão \"Kubernetes Cluster - Per-Namespace LP\" para clusters com payload grande.</li><li><strong>Oracle:</strong> Oracle Wallet também em Windows e suporte a contas do OCI UK Sovereign Cloud.</li></ul>"],
+            ["O que muda no comportamento", "<ul><li>O discovery de AWS passa a usar a Resource Explorer API, e não mais a Config API, para decidir se uma região está ativa ou passiva. A propriedade <code>mid.cloud.discovery.sonar.exclude_resource_types</code> exclui tipos de recurso dessa avaliação.</li><li>O padrão \"Oracle OCI - Virtual Machine (LP)\" passa a trazer o tipo de licença Windows da VM (BYOL ou License Included).</li><li>O job Populate SA and LDC IN CMDB aceita resync completo pela propriedade <code>sn_itom_pattern.populate_saldc_full_resync</code>, para corrigir service accounts e logical datacenters com valores errados.</li></ul>"],
+            ["Por que importa", "Quem tem legado Oracle e Red Hat on-premises ganha cobertura de aplicação sem padrão customizado. A mudança na detecção de regiões AWS pode alterar quais datacenters aparecem como ativos depois do upgrade."]
+          ],
+          suggestion: "Antes de atualizar, tire uma foto dos logical datacenters AWS marcados como ativos e compare depois do primeiro discovery. Em clusters Kubernetes grandes que hoje dependem de um único MID Server, teste o MID Server cluster em subprodução para eliminar esse ponto único de falha.",
+          sources: [
+            { title: "Discovery store applications release notes · Discovery and Service Mapping Patterns 1.35.2", url: RN + "discovery-store-apps-rn.html", note: "docs oficiais (Brazil, atualizada em 8/12/2026)" },
+            { title: "Discovery and Service Mapping Patterns release notes · versão 1.35.2", url: D + "store-release-notes/store-rn-itom-patterns.html", note: "Store release notes" }
+          ]
+        },
+        {
+          module: "secops", subs: ["Discovery"],
+          kicker: "Visibility Content · versão 6.35.1 (Store, nov/2026)",
+          title: "Visibility Content 6.35.1 corrige CIs duplicados de Linux e leva Oracle Wallet ao Windows",
+          rows: [
+            ["O que mudou", "<ul><li><strong>Novo:</strong> discovery de Oracle Database em Windows com Oracle Wallet, sem guardar credenciais aplicativas na instância.</li><li><strong>Alterado:</strong> o discovery do F5 BIG-IP GTM passa a trazer pools e pool members.</li><li><strong>Correções:</strong> o serial number de Linux Server não muda mais a cada execução, o que criava CIs duplicados quando outras fontes casavam pelo serial (PRB2141298, PRB2128486); Cloud Discovery deixa de gastar boa parte do tempo numa consulta ineficiente (PRB2003240); os padrões Netscaler não marcam mais o load balancer sempre como Operational (PRB2078124); o \"Linux Server\" volta a ler a versão do SUSE no campo certo e a trazer discos de Debian 12.</li></ul>"],
+            ["Por que importa", "Serial number instável quebra a identificação entre Discovery e Service Graph Connectors e infla o CMDB com duplicados. Status operacional errado em load balancers distorce o impacto de incidentes no Service Mapping."]
+          ],
+          suggestion: "Depois do upgrade, rode um relatório de Linux Servers com o mesmo nome e serial numbers diferentes criados nos últimos meses e use o fluxo de deduplicação do CMDB Workspace para limpar o que sobrou.",
+          sources: [
+            { title: "Visibility Content release notes · versão 6.35.1", url: D + "store-release-notes/store-rn-itom-visibility-content.html", note: "Store release notes" }
+          ]
+        },
+        {
+          module: "secops", subs: ["Discovery"], alert: true,
+          kicker: "Agent Client Collector Framework · versão 7.1.2 (Store, nov/2026)",
+          title: "ACC Framework 7.1.2 fecha falha de CA compartilhada no AI Proxy",
+          rows: [
+            ["O que mudou", "<ul><li><strong>Segurança:</strong> instalações com AI Proxy confiavam na mesma CA raiz embutida. Agora o agente gera uma CA única por host e a rotaciona na instalação ou no upgrade. Antes, comprometer a chave privada de uma CA permitiria se passar por TLS em outros hosts afetados.</li><li>O gem <code>rubyzip</code> embutido foi atualizado por causa de uma vulnerabilidade.</li><li>Alguns hosts Windows eram registrados como Computer genérico em vez de Windows Server porque o ACC não coletava os campos de sistema operacional.</li><li>Upgrades gerenciados em Linux falhavam na verificação GPG quando a home da conta de serviço não existia.</li></ul>"],
+            ["Contexto", "O AI Proxy entrou no ACC na versão 7.1.1 (out/2026) para interceptar e descobrir uso de IA nos hosts."],
+            ["Por que importa", "Quem habilitou o AI Proxy na 7.1.1 está exposto ao problema da CA compartilhada até atualizar. A correção de classificação também acerta a classe de servidores Windows no CMDB e nos relatórios."]
+          ],
+          suggestion: "Se o AI Proxy foi ligado em algum grupo de hosts, trate o upgrade para a 7.1.2 como correção de segurança e confira, depois, se os Windows Servers antes registrados como Computer foram reclassificados.",
+          sources: [
+            { title: "Agent Client Collector Framework release notes · versões 7.1.1 e 7.1.2", url: D + "store-release-notes/store-rn-itom-acc-framework.html", note: "Store release notes" }
+          ]
+        },
+        {
+          module: "secops", subs: ["Discovery", "IA (Otto)"],
+          kicker: "AI Agent Topology Mapping · versão 2.2.0 (Store; release notes Brazil atualizadas em 8/12)",
+          title: "AI Agent Topology Mapping passa a descobrir o novo Microsoft Foundry",
+          rows: [
+            ["O que mudou", "<ul><li><strong>Microsoft Foundry (new):</strong> descobre agentes, modelos, prompts e tags, cria Product e Asset Models com o Control Tower preenchido e relaciona Agent e Model.</li><li><strong>Microsoft Foundry Hub:</strong> descobre assistentes, prompts, modelos, hub projects e tags, com relacionamentos Assistant–Model e Assistant–Hub Project.</li><li><strong>Amazon Bedrock e Foundry (classic):</strong> Vendor preenchido nos digital assets de AI System e AI Prompt; Manufacturer vem da propriedade <code>glide.appcreator.company.friendly_name</code>, e não de valor fixo.</li></ul>"],
+            ["Por que importa", "Agentes de IA criados fora da ServiceNow entram no CMDB com dono, modelo e prompt, o que dá base para governança no AI Control Tower."]
+          ],
+          suggestion: "Se o time de dados usa Foundry, rode o discovery numa assinatura de teste e confira se os agentes aparecem ligados aos modelos certos antes de expor o inventário no AI Control Tower.",
+          sources: [
+            { title: "Discovery store applications release notes · AI Agent Topology Mapping 2.2.0", url: RN + "discovery-store-apps-rn.html", note: "docs oficiais (Brazil)" },
+            { title: "Microsoft Foundry (new)", url: D + "it-operations-management/itom-visibility/microsoft-foundry-new-pattern.html", note: "docs oficiais" }
+          ]
+        },
+        {
+          module: "secops", subs: ["Discovery"],
+          kicker: "Oracle Wallet authentication · Patterns 1.35.2 e Visibility Content 6.35.1",
+          title: "Tutorial: ligar Oracle Wallet no discovery de Oracle Database",
+          rows: [
+            ["O que é", "Com Oracle Wallet, as credenciais do banco ficam no host do banco, e não como credencial aplicativa na instância. Em UNIX já existia; agora vale também para Windows."],
+            ["Requisitos em Windows", "Visibility Content 6.35.1, Discovery and Service Mapping Patterns 1.35.2 e, para Oracle GLAS, Data Collection for Oracle GLAS 1.13.0. O Wallet precisa estar configurado no host para o usuário do Discovery (KB3150013, Now Support)."]
+          ],
+          suggestion: "Comece por um banco de homologação, valide que o CI do Oracle Database continua sendo atualizado e só então remova a credencial aplicativa correspondente da instância.",
+          howto: [
+            { featured: true, title: "Ativar Oracle Wallet authentication para discovery de Oracle Database", release: "Patterns 1.35.2 e Visibility Content 6.35.1 (Windows); Patterns 1.31.0 e Visibility Content 6.32.0 (UNIX)",
+              basis: "Página oficial \"Enable Oracle Wallet authentication for discovery on database servers\" (Brazil, atualizada em 2/12/2026).",
+              prereqs: ["Papel <code>discovery_admin</code>.", "Oracle Wallet configurado no host do banco para o usuário do Discovery (KB3150013 para Windows, KB3059862 para UNIX).", "O usuário do Discovery alcança e autentica no host (SSH em UNIX)."],
+              path: "All &gt; filtro de navegação &gt; sys_properties.list",
+              steps: ["Selecione <strong>All</strong>.", "No filtro de navegação, digite <code>sys_properties.list</code> e pressione Enter.", "Na coluna Name, procure <code>glide.discovery.oracle_wallet_authentication</code>.", "Abra a propriedade.", "No campo Value, informe <code>true</code> (o padrão é <code>false</code>).", "Selecione <strong>Update</strong>.", "Rode o Discovery para aplicar a mudança."],
+              note: "Para voltar às credenciais aplicativas, defina a propriedade como <code>false</code>. A propriedade vale para a instância toda.",
+              docUrl: D + "it-operations-management/discovery-and-service-mapping-patterns/enable-oracle-wallet-authentication.html" }
+          ],
+          sources: [
+            { title: "Enable Oracle Wallet authentication on database servers", url: D + "it-operations-management/discovery-and-service-mapping-patterns/enable-oracle-wallet-authentication.html", note: "docs oficiais" },
+            { title: "Oracle Wallet authentication for database discovery", url: D + "it-operations-management/discovery-and-service-mapping-patterns/oracle-wallet-authentication.html", note: "docs oficiais" }
+          ]
+        }
+      ],
+      notes: "As versões desta edição são de outubro e novembro de 2026; entram agora porque a página de release notes dos apps de Discovery da Store (família Brazil) foi atualizada em 8/12. As demais páginas de release notes da Store do escopo foram republicadas em 17/12 sem versões além de novembro. As release notes da família Brazil de Discovery, Service Mapping, CMDB, Event Management, ITOM AIOps, AIOps AI Specialist e Health Log Analytics não trouxeram versões novas no período. Sem eventos oficiais novos para a agenda."
+    },
+    {
       id: 3,
       date: "2026-12-04",
       period: "20 de novembro a 4 de dezembro de 2026",
