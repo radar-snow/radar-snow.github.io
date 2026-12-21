@@ -4,6 +4,108 @@
 window.RADAR = {
   editions: [
     {
+      "id": 7,
+      "date": "2026-12-21",
+      "period": "semana de 14/12 a 21/12/2026",
+      "summary": [
+        {
+          "tag": "Segurança",
+          "module": "warn",
+          "html": "<strong>Aviso de CVEs de dezembro (KB3241765):</strong> três falhas na ServiceNow AI Platform, uma crítica (sandbox escape, CVE-2026-138442) com exploração limitada detectada antes da correção. Quem é self-hosted precisa aplicar o patch."
+        },
+        {
+          "tag": "IRM",
+          "module": "irm",
+          "html": "<strong>Project Elevate (GRC):</strong> a ServiceNow passou um trimestre só corrigindo os produtos de GRC. Cerca de 90% das melhorias chegam nas <strong>releases da Store de janeiro/2027</strong>."
+        },
+        {
+          "tag": "BCM",
+          "module": "irm",
+          "html": "<strong>BCM e Operational Resilience:</strong> estão entre as 12 áreas do Project Elevate, e o BCM ganha tópicos novos de troubleshooting e upgrade na doc. Nenhuma versão nova na Store nem nas release notes desde out/2026."
+        },
+        {
+          "tag": "Radar de erros",
+          "module": "secops",
+          "html": "<strong>VR depois do USEM:</strong> integrações de fornecedor terminam \"Complete\" sem criar nada (<code>ScopeAccessNotGrantedException</code>). Também entrou o KB oficial do <strong>Wiz</strong> sobre runs em \"timeout\"."
+        }
+      ],
+      "items": [
+        {
+          "module": "secops",
+          "subs": [
+            "Upgrades",
+            "Segurança da plataforma"
+          ],
+          "alert": true,
+          "kicker": "Security advisory · 17/12/2026",
+          "title": "Aviso de CVEs de dezembro: sandbox escape crítico na AI Platform, com exploração limitada",
+          "rows": [
+            [
+              "O que mudou",
+              "<ul><li>Em 17/12/2026 a ServiceNow publicou três CVEs da <strong>ServiceNow AI Platform</strong> (KB3241765, público).</li><li><strong>CVE-2026-138442</strong> (PRB2090664), crítica: sandbox escape que pode deixar um usuário não autenticado executar código na instância. A ServiceNow detectou <strong>exploração limitada</strong> antes da correção e avisou diretamente os clientes afetados.</li><li><strong>CVE-2026-129922</strong>, alta: cross-site scripting, em certas circunstâncias, por usuário não autenticado.</li><li><strong>CVE-2026-133518</strong>, média: controle de acesso falho que, em certas circunstâncias, permite a um usuário não autenticado criar, alterar ou apagar dados.</li><li>Versões com as três correções, segundo o KB: Zurich Patch 12 W46 ou posterior (e 12m, 12a, 13), Australia Patch 5a W46 ou posterior (e 5b, 5c, 6, 6m, 7, 8, 9) e <strong>Brazil Patch 2 W46 ou posterior</strong> (e 2m).</li></ul>"
+            ],
+            [
+              "Por que importa",
+              "É uma falha da plataforma, então vale para toda instância com SecOps ou IRM. Quem estiver numa das versões listadas não precisa fazer nada. A ServiceNow recomenda que clientes self-hosted apliquem a atualização logo."
+            ],
+            [
+              "O que não sabemos",
+              "Os FAQs (KB3241763 e KB3241764) exigem login no Now Support e não foram lidos. Notas de imprensa citam notas CVSS e datas de patch automático, mas isso não está no KB público e ficou de fora."
+            ]
+          ],
+          "suggestion": "Confira a versão das suas instâncias (produção e não-produção) contra a tabela do KB. Em SecOps, vale abrir um security incident interno para registrar a verificação: é um bom teste do próprio processo de resposta. Se a sua instância estava exposta antes do patch, pergunte ao suporte se ela está entre as notificadas (assunto sugerido pelo KB: \"December 2026 Batched CVE Release\").",
+          "sources": [
+            {
+              "title": "KB3241765 – [Security Advisory] December 2026 CVE Advisory Notification (Now Support, público, atualizado em 18/12/2026)",
+              "url": "https://support.servicenow.com/kb?id=kb_article_view&sysparm_article=KB3241765",
+              "note": "CVEs, PRBs, severidade, exploração limitada e versões corrigidas."
+            }
+          ]
+        },
+        {
+          "module": "irm",
+          "subs": [
+            "BCM",
+            "Operational Resilience",
+            "TPRM",
+            "Advanced Risk",
+            "Policy & Compliance",
+            "Upgrades"
+          ],
+          "kicker": "Community (administradora) · 14/12/2026",
+          "title": "Project Elevate: um trimestre só de correções em GRC, com entrega nas releases da Store de janeiro/2027",
+          "rows": [
+            [
+              "O que mudou",
+              "<ul><li>No 4º tri/2026 os times de produto e engenharia de GRC pararam de criar produtos novos e trabalharam só em qualidade dos produtos existentes.</li><li>Quatro temas somaram 82% do trabalho: <strong>cálculos e pontuação</strong> (24%: scores, ratings, heat maps, fórmulas, datas em fusos diferentes), <strong>workflows e aprovações</strong> (22%: policy exceptions que expiram no prazo, estados que ficam em sincronia), <strong>Workspace</strong> (22%: ações no Workspace e não só no Classic, mensagens de erro mais claras) e <strong>segurança e acesso</strong> (14%: roles de menor privilégio, domain separation no Smart Assessments).</li><li>Também: desempenho, acessibilidade e tradução, upgrades que preservam campos e configuração, e agentes de IA mais previsíveis.</li><li>São 12 áreas, incluindo <strong>Business Continuity Mgmt.</strong>, <strong>Operational Resilience</strong>, Third-party Risk Mgmt., Risk Management, Audit, Policy and Compliance, Privacy, Continuous Authorization e Smart Assessments.</li><li>Documentação: docs do Smart Assessments refeitas em 20 workflows e <strong>tópicos novos de troubleshooting e upgrade de Business Continuity</strong>.</li></ul>"
+            ],
+            [
+              "Como chega",
+              "Pelas atualizações normais da Store: instalar as <strong>releases de janeiro/2027</strong> (ou posteriores) dos apps de GRC traz cerca de 90% das melhorias. Algumas mudam o comportamento padrão, então a ServiceNow pede para ler as release notes de cada produto antes do upgrade."
+            ],
+            [
+              "O que não sabemos",
+              "Não há data exata nem lista de versões. Um usuário perguntou nos comentários (18/12) se todos os apps saem no mesmo dia e ainda não teve resposta. Os tópicos novos de troubleshooting de BCM ainda não aparecem na busca da doc."
+            ]
+          ],
+          "suggestion": "Reserve uma janela de teste em janeiro para os apps de GRC. Monte o teste de regressão em cima dos quatro temas: confira scores e heat maps de risco, policy exceptions perto do vencimento, aprovações e os fluxos de BCM (BIA, planos e exercícios). Se você tem customização em cálculo de risco ou em estados de assessment, é onde a mudança de comportamento padrão mais pode aparecer.",
+          "sources": [
+            {
+              "title": "Project Elevate: What we prioritized and where we focused in Q4 26 (Community, Mary Hain, Administrator, 14/12/2026)",
+              "url": "https://www.servicenow.com/community/grc-articles/project-elevate-what-we-prioritized-and-where-we-focused-in-q4/ta-p/3629452",
+              "note": "Temas, percentuais, áreas de produto e orientação de upgrade."
+            },
+            {
+              "title": "Business Continuity Management release notes (Brazil, atualizado em 10/09/2026)",
+              "url": "https://www.servicenow.com/docs/r/release-notes/grc-business-continuity-management-rn.dita.html",
+              "note": "Conferido em 21/12: sem atualização desde setembro."
+            }
+          ]
+        }
+      ],
+      "notes": "BCM, Crisis Management e Operational Resilience: sem versão nova. As release notes de BCM e de Operational Resilience seguem com data de 10/09/2026. Na Store, BCM Advanced, Crisis Management, Crisis Management com Everbridge e Crisis map continuam em out/2026; Business Continuity Planning (12.1.2, out/2026) teve a página republicada em 17/12 sem versão nova. A novidade de BCM da semana é o Project Elevate (BCM e Operational Resilience entre as áreas corrigidas; entrega nas releases de jan/2027). Nada muda no card do Everbridge. Store Version History: várias páginas de SecOps e IRM foram republicadas em 17/12 (VR, VR Integration Framework, Defender TVM, Configuration Compliance, TISC Advanced, TPRM, Advanced Risk), mas sem versões além das já registradas. Newsroom: nenhum comunicado de SecOps ou IRM desde 14/12; o texto de previsões para 2027 (17/12) é opinião e ficou de fora. Sem \"Como aplicar\" nesta edição: o aviso de CVEs não traz procedimento (só a tabela de versões; os FAQs exigem login) e o Project Elevate é um comunicado sem passos. Por isso não há tutorial da semana. Agenda: não achei eventos oficiais novos para janeiro/2027 (o calendário de 2027 da Community ainda não saiu). Radar de erros: a busca da Community por data trouxe o artigo sobre integrações de fornecedor depois do USEM (autor de nível Mega Guru, não funcionário) e o KB3077118 do Wiz, que ainda não estava registrado. Para Tenable, Defender, MITRE, MISP, RSS, Checkmarx e BitSight não achei relatos novos de erro. Armis e Veza: sem novidade oficial na semana."
+    },
+    {
       "id": 6,
       "date": "2026-12-14",
       "period": "semana de 07/12 a 14/12/2026",

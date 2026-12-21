@@ -357,6 +357,18 @@ window.RADAR_INT = {
       ],
       "issues": [
         {
+          "level": "oficial",
+          "status": "contorno",
+          "date": "2026-06",
+          "added": "2026-12-21",
+          "problem": "O run da Vulnerability Response Integration with Wiz termina com substate \"timeout\", mas a ingestão continua em segundo plano e os registros seguem sendo criados; a aba Performance Statistics pode não carregar",
+          "fix": "Problema conhecido (PRB2034458), sem configuração que evite; a correção virá numa release futura. Enquanto isso: (1) não trate \"timeout\" como falha, confira no run se os registros foram criados; (2) reduza o batch size de <strong>Resource Type Configuration</strong> e de <strong>Container Vulnerabilities Configuration</strong> (ex.: de 1000 para 300), revise o número de data sources e de templates (KB1157979); (3) para mais capacidade de import agendado, veja o KB0995644.",
+          "src": {
+            "title": "KB3077118 – Vulnerability Response Integration with Wiz run completes with \"timeout\" substate while data continues processing in the background (Now Support, público, jun/2026)",
+            "url": "https://support.servicenow.com/kb?id=kb_article_view&sysparm_article=KB3077118"
+          }
+        },
+        {
           "level": "comunidade",
           "status": "observação",
           "date": "2026-12",
@@ -1631,6 +1643,18 @@ window.RADAR_INT = {
         "Use \"Verify trigger conditions\" e dispare um perfil manualmente a partir de um security incident de teste."
       ],
       "issues": [
+        {
+          "level": "comunidade",
+          "status": "contorno",
+          "date": "2026-12",
+          "added": "2026-12-21",
+          "problem": "Depois de mudar para o USEM, a integração de VR do fornecedor (caso relatado: app CrowdStrike Falcon Exposure Management for VR, não o Falcon Insight do SIR) termina \"Complete / Success\" com 0 itens criados. As linhas ficam no import set com State = Ignored e o comentário \"Row transform ignored by onBefore script\"; o Import Log mostra \"ScopeAccessNotGrantedException: read access to sn_vul_nvd_entry not granted\"",
+          "fix": "Causa apontada no artigo: tabelas como <code>sn_vul_nvd_entry</code> e <code>sn_vul_cwe</code> agora pertencem ao <strong>Central Vulnerability Database</strong>, mas o cross-scope privilege do app do fornecedor ainda aponta para Vulnerability Response (mesmo com Status = Allowed, não vale). Contorno: em <code>sys_scope_privilege</code>, criar um privilégio novo por tabela citada no erro (Source Scope = app do fornecedor, Target Scope = dono atual da tabela, conferido em <code>sys_db_object</code>, Operation = Read, Status = Allowed). Depois, zerar o last-run da integração e rodar de novo, porque as execuções ignoradas já avançaram a data. Vale para qualquer integração de VR com escopo de fornecedor (x_&lt;vendor&gt;). <em>Sugestão:</em> peça ao fornecedor uma versão compatível com USEM e, após upgrade, olhe o Import Log e não só o estado do run.",
+          "src": {
+            "title": "Third-party vulnerability integration runs \"Complete\" but nothing is created after moving to USEM? (Community, artigo de usuário Mega Guru, não funcionário, dez/2026)",
+            "url": "https://www.servicenow.com/community/secops-articles/third-party-vulnerability-integration-runs-quot-complete-quot/ta-p/3629498"
+          }
+        },
         {
           "level": "comunidade",
           "status": "sem solução",
