@@ -5,6 +5,58 @@ var D = "https://www.servicenow.com/docs/r/";
 window.RADAR = {
   editions: [
     {
+      id: 2,
+      date: "2026-12-21",
+      period: "13/11 a 21/12/2026, com complemento de Otto e MCP do Contract Management Pro",
+      summary: [
+        { tag: "IA", module: "warn", html: "<strong>Otto for Cloud Cost Management 1.2.0:</strong> em instalações novas, as AI skills vêm desativadas. Um admin precisa ativar antes do uso. Upgrades mantêm o que já estava ativo." },
+        { tag: "contratos", module: "secops", html: "<strong>Otto for Contract Management Pro 2.5.2:</strong> a busca conversacional em documentos traz todos os resultados (antes, 10) e permite buscar dentro do documento depois da busca por metadados." },
+        { tag: "MCP", module: "secops", html: "<strong>Contract Management Pro MCP Server 1.0.4:</strong> ferramentas de IA externas revisam e fazem redline de contratos usando o playbook aprovado da empresa." }
+      ],
+      items: [
+        {
+          module: "secops", subs: ["Cloud Cost", "IA (Otto)"],
+          kicker: "ServiceNow Otto for Cloud Cost Management · versão 1.2.0",
+          title: "AI skills desativadas por padrão em instalações novas",
+          rows: [
+            ["O que mudou", "A partir da 1.2.0, todas as AI skills, AI agents e AI workflows do Otto for Cloud Cost Management vêm <strong>desativados</strong> em instalações novas. Um administrador ativa só o que for usar. Quem faz upgrade de uma versão anterior mantém as ativações que já tinha."],
+            ["Por que importa", "Quem instalar o app agora não vai ver o botão <strong>Summarize</strong> funcionando até ativar a skill. Vale avisar o time de FinOps para não abrir chamado achando que é defeito."]
+          ],
+          suggestion: "Inclua a ativação das skills no checklist de instalação do app. Ative primeiro o resumo de gastos e deixe o resto para quando houver um caso de uso claro.",
+          howto: [
+            { featured: true, title: "ativar uma AI skill no AI Admin Hub", release: "Brazil (procedimento geral de AI skills)",
+              basis: "Procedimento \"Activate an AI skill\" da documentação oficial, citado pelas release notes do Otto for CCM 1.2.0.",
+              prereqs: ["Role <code>sn_generative_ai.nsa_admin</code>.", "Otto for Cloud Cost Management (<code>com.sn_now_assist_ccm</code>) instalado pela Store."],
+              path: "All &gt; AI Admin Hub &gt; Skills",
+              steps: ["Abra <strong>AI Admin Hub &gt; Skills</strong> (ou a aba <strong>AI Skills</strong>, se já estiver no AI Admin Hub).", "No painel de navegação, escolha o workflow em que a skill está classificada. A lista de classificações está em Generative AI skills.", "No card da skill, selecione <strong>Activate Skill</strong> (ou <strong>Turn on</strong>, conforme o workflow).", "Ativação em um passo: ligue os locais onde a skill deve aparecer e selecione <strong>Activate</strong>.", "Se precisar de configuração detalhada, use <strong>Advanced setup</strong>: entradas, disponibilidade, acesso (ACLs e roles), local de exibição e revisão final."],
+              note: "A ativação em um passo vale a partir do Brazil Patch 1 e não está disponível para skills copiadas ou customizadas. Para AI agents e AI workflows há procedimentos próprios (Activate an AI agent, Activate an AI workflow).",
+              docUrl: D + "intelligent-experiences/configure-a-now-assist-skill.html" }
+          ],
+          sources: [
+            { title: "ServiceNow Otto for Cloud Cost Management release notes", url: RN + "servicenow-otto-ccm-rn-static.html", note: "docs oficiais, versão 1.2.0" },
+            { title: "Activate an AI skill", url: D + "intelligent-experiences/configure-a-now-assist-skill.html", note: "docs oficiais" }
+          ]
+        },
+        {
+          module: "secops", subs: ["Contratos", "IA (Otto)"],
+          kicker: "Otto for Contract Management Pro 2.5.2 · Contract Management Pro MCP Server 1.0.4",
+          title: "Busca conversacional completa e revisão de contratos em ferramentas de IA externas",
+          rows: [
+            ["Otto for Contract Management Pro", "<ul><li>Busca conversacional em documentos de contrato passa a trazer <strong>todos</strong> os resultados, não só 10. O botão <strong>Show more</strong> carrega o restante.</li><li>Depois da busca por metadados, dá para fazer uma busca dentro do documento.</li><li>Na Store, o Contract Management Pro - Prime 1.0.23 (out/2026) traz essas mudanças e corrige nomes e ícones dos plugins do Otto no AI Admin Hub.</li></ul>"],
+            ["MCP Server", "O Contract Management Pro MCP Server (<code>sn_cm_mcp_server</code>, pela Store) entrega a ferramentas de IA externas o <strong>Contract Analysis Playbook</strong> aprovado: termos padrão, cláusulas aprovadas e linguagem de fallback. A ferramenta usa o playbook para sugerir mudanças e fazer redline. Há playbooks separados por tipo de contrato, escolhidos automaticamente."],
+            ["Por que importa", "O jurídico mantém o playbook num lugar só, dentro do Contract Management Pro, e quem revisa pode usar a ferramenta de IA que já usa no dia a dia sem fugir das posições da empresa."]
+          ],
+          suggestion: "Comece com um tipo de contrato de alto volume (NDA, por exemplo): escreva o playbook com as posições por cláusula e compare os redlines da IA com uma revisão manual antes de liberar para o time.",
+          sources: [
+            { title: "ServiceNow Otto for Contract Management Pro release notes", url: RN + "cmpro-otto-rn.html", note: "docs oficiais, versão 2.5.2" },
+            { title: "Contract Management Pro MCP Server release notes", url: RN + "cmpro-mcp-srvr-rn.html", note: "docs oficiais, versão 1.0.4" },
+            { title: "Contract Management Pro - Prime (Store version history)", url: D + "store-release-notes/store-rn-esm-contract-mgmt-pro-prime.html", note: "docs oficiais, versão 1.0.23" }
+          ]
+        }
+      ],
+      notes: "A única novidade publicada desde a edição nº 1 foi o Otto for Cloud Cost Management 1.2.0. Os itens de Otto e MCP Server do Contract Management Pro são da release Brazil e ficaram fora da estreia; entram aqui como complemento. Cloud Cost Management 11.0, EAM 11.0.1, Contract Management Pro 1.7.15 e DCNAM 13.0 seguem sem versões novas."
+    },
+    {
       id: 1,
       date: "2026-11-13",
       period: "release Brazil e versões da Store até nov/2026 (edição de estreia)",
