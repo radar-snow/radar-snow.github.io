@@ -10,7 +10,7 @@ var __BG_DEPREC = {
   "fix": "A doc da Brazil avisa que quem tem assinatura ativa ainda pode ativar o plugin por um <strong>plugin activation request</strong> (processo descrito no KB0867184). <em>Sugestão:</em> trate a Brazil como a última release suportada e planeje a substituição antes do próximo upgrade."
 };
 window.RADAR_INT = {
-  "reviewed": "2026-12-15",
+  "reviewed": "2026-12-22",
   "release": "Brazil",
   "tag": "HRSD",
   "items": [
@@ -87,6 +87,42 @@ window.RADAR_INT = {
       ],
       "issues": [
         {
+          "added": "2026-12-22",
+          "level": "oficial",
+          "status": "resolvido",
+          "date": "2026-12",
+          "problem": "Registros W-4 de contingent workers são descartados, mas a ação informa sucesso",
+          "fix": "Corrigido no <strong>Workday HR spoke 3.3.0</strong>. A release note cita as ações Manage Employee Skills e Get Total Benefit Enrollments by Employee ID. <em>Sugestão:</em> depois de atualizar, reprocesse os contingent workers, porque a falha não aparecia como erro.",
+          "src": {
+            "title": "Workday HR spoke release notes, v3.3.0",
+            "url": "https://www.servicenow.com/docs/r/store-release-notes/store-integrationhub-rn-workday-hr.html"
+          }
+        },
+        {
+          "added": "2026-12-22",
+          "level": "oficial",
+          "status": "resolvido",
+          "date": "2026-12",
+          "problem": "Campos de saída trocados em Look up Workers Stream, Look up Work Schedule Calendars Stream e Look up Compensation Grades Stream",
+          "fix": "Mapeamento corrigido no <strong>Workday HR spoke 3.3.0</strong>. <em>Sugestão:</em> se algum fluxo compensava o erro com script, revise-o antes de atualizar.",
+          "src": {
+            "title": "Workday HR spoke release notes, v3.3.0",
+            "url": "https://www.servicenow.com/docs/r/store-release-notes/store-integrationhub-rn-workday-hr.html"
+          }
+        },
+        {
+          "added": "2026-12-22",
+          "level": "oficial",
+          "status": "mudança",
+          "date": "2026-12",
+          "problem": "AI agents do Workday HR spoke passam a vir inativos por padrão",
+          "fix": "Mudança da versão <strong>3.3.0</strong>. <em>Sugestão:</em> se algum fluxo usa esses agentes, confira se seguem ativos depois de atualizar.",
+          "src": {
+            "title": "Workday HR spoke release notes, v3.3.0",
+            "url": "https://www.servicenow.com/docs/r/store-release-notes/store-integrationhub-rn-workday-hr.html"
+          }
+        },
+        {
           "added": "2026-11-13", "level": "oficial", "status": "limitação", "date": "2026-09",
           "problem": "Dados que o sync de perfis não traz ou não atualiza",
           "fix": "Segundo a doc: carga parcial não vale para Department e Location; desativar uma organização, local ou job profile no Workday não desativa o registro na ServiceNow (as tabelas não têm campo Active); e alguns campos não são mapeados, como Leave status, Location type, Notice period, Probation end date, Probation period, Social Security number e Business, além de Location type e Work email em Jobs.",
@@ -109,7 +145,7 @@ window.RADAR_INT = {
       "compat": [
         "Ativar o app ativa o Enterprise Service Management Integrations Framework e o SuccessFactors spoke.",
         "A doc do app exige o SuccessFactors spoke <strong>3.1.2 ou superior</strong>.",
-        "<strong>Atenção:</strong> a doc do spoke avisa que a SAP vai descontinuar a basic authentication até novembro de 2026. Instalações novas devem usar o <strong>spoke v4.12.0</strong> com OAuth SAML, e quem está em versão anterior deve migrar."
+        "<strong>Atenção:</strong> a SAP vai remover a basic authentication das APIs em <strong>12/11/2027</strong> e desligá-la por padrão já no 1º semestre de 2027. A doc do spoke ainda cita novembro de 2026. Instalações novas devem usar o spoke v4.x com OAuth SAML (a doc cita a <strong>v4.12.0</strong>; a Store já tem a <strong>v4.13.1</strong>), e quem está em versão anterior deve migrar."
       ],
       "vendorSide": [
         "Usuário com permissão de OData API no SuccessFactors, no formato <code>&lt;usuário&gt;@&lt;Company ID&gt;</code>.",
@@ -153,9 +189,103 @@ window.RADAR_INT = {
       ],
       "issues": [
         {
+          "added": "2026-12-22",
+          "level": "oficial",
+          "status": "resolvido",
+          "date": "2026-12",
+          "problem": "Consultas com mais de uma página falham: da página 2 em diante o ID da sessão vai como \"undefined\"",
+          "fix": "Corrigido no <strong>SuccessFactors spoke 4.13.1</strong>. <em>Sugestão:</em> após atualizar, compare o total de registros da carga com o do SuccessFactors.",
+          "src": {
+            "title": "SuccessFactors spoke release notes, v4.13.1",
+            "url": "https://www.servicenow.com/docs/r/store-release-notes/store-integrationhub-rn-successfactors.html"
+          }
+        },
+        {
+          "added": "2026-12-22",
+          "level": "oficial",
+          "status": "resolvido",
+          "date": "2026-12",
+          "problem": "Look up Todos Stream com filtro customizado ignora a exclusão da categoria 57 e a condição de data de modificação",
+          "fix": "Corrigido no <strong>SuccessFactors spoke 4.13.1</strong>. Afeta quem customizou o filtro de to-dos.",
+          "src": {
+            "title": "SuccessFactors spoke release notes, v4.13.1",
+            "url": "https://www.servicenow.com/docs/r/store-release-notes/store-integrationhub-rn-successfactors.html"
+          }
+        },
+        {
+          "added": "2026-12-22",
+          "level": "oficial",
+          "status": "resolvido",
+          "date": "2026-12",
+          "problem": "Ações com campos Date/Time não são compatíveis com a Brazil",
+          "fix": "Corrigido no <strong>SuccessFactors spoke 4.13.1</strong>. <em>Sugestão:</em> inclua o spoke no pacote de apps do upgrade para a Brazil.",
+          "src": {
+            "title": "SuccessFactors spoke release notes, v4.13.1",
+            "url": "https://www.servicenow.com/docs/r/store-release-notes/store-integrationhub-rn-successfactors.html"
+          }
+        },
+        {
+          "added": "2026-12-22",
+          "level": "oficial",
+          "status": "resolvido",
+          "date": "2026-12",
+          "problem": "Dados errados de gestor, endereço e datas em Look up Worker Profiles Stream e Look up Users",
+          "fix": "A versão <strong>4.13.1</strong> corrige o mapeamento do employment ID do gestor e do endereço principal, o valor de Is-Manager e as datas. Também trata a busca de usuário sem data de admissão ou de nascimento.",
+          "src": {
+            "title": "SuccessFactors spoke release notes, v4.13.1",
+            "url": "https://www.servicenow.com/docs/r/store-release-notes/store-integrationhub-rn-successfactors.html"
+          }
+        },
+        {
+          "added": "2026-12-22",
+          "level": "oficial",
+          "status": "limitação",
+          "date": "2026-12",
+          "problem": "Campo \"Modified From\" da ação SOAP e do subflow não deve passar de 3 meses",
+          "fix": "A versão <strong>4.13.1</strong> incluiu essa nota no spoke. <em>Sugestão:</em> para períodos maiores, planeje uma carga completa em vez da incremental.",
+          "src": {
+            "title": "SuccessFactors spoke release notes, v4.13.1",
+            "url": "https://www.servicenow.com/docs/r/store-release-notes/store-integrationhub-rn-successfactors.html"
+          }
+        },
+        {
+          "added": "2026-12-22",
+          "level": "oficial",
+          "status": "mudança",
+          "date": "2026-12",
+          "problem": "AI agents do SuccessFactors spoke passam a vir inativos por padrão",
+          "fix": "Mudança da versão <strong>4.13.1</strong>. <em>Sugestão:</em> se algum fluxo usa esses agentes, confira se seguem ativos depois de atualizar.",
+          "src": {
+            "title": "SuccessFactors spoke release notes, v4.13.1",
+            "url": "https://www.servicenow.com/docs/r/store-release-notes/store-integrationhub-rn-successfactors.html"
+          }
+        },
+        {
+          "added": "2026-12-22",
+          "level": "oficial",
+          "status": "contorno",
+          "problem": "Create Record falha com \"Unable to load dynamic inputs (sn_successfactors.get_entities__creatable)\"",
+          "fix": "Causa: falta a propriedade <code>com.glide.attachment.max_get_size</code>. O KB manda criá-la no escopo Global com o valor <code>20000000</code>. Vale para Vancouver e posteriores.",
+          "src": {
+            "title": "KB2239511 (ServiceNow Support)",
+            "url": "https://support.servicenow.com/kb?id=kb_article_view&sysparm_article=KB2239511"
+          }
+        },
+        {
+          "added": "2026-12-22",
+          "level": "oficial",
+          "status": "contorno",
+          "problem": "Spoke v4.x: \"OAuth flow failed… Missing parameters: access_token\"",
+          "fix": "A instância não consegue assinar o SAML assertion. O KB orienta não usar o arquivo PEM gerado pelo SuccessFactors, gerar um certificado JKS novo, conferir alias e senha do keystore e verificar se a API key do assertion é igual ao client ID.",
+          "src": {
+            "title": "KB1639183 (ServiceNow Support)",
+            "url": "https://support.servicenow.com/kb?id=kb_article_view&sysparm_article=KB1639183"
+          }
+        },
+        {
           "added": "2026-11-13", "level": "oficial", "status": "mudança", "date": "2026-03",
-          "problem": "SuccessFactors vai descontinuar a basic authentication até novembro de 2026",
-          "fix": "A doc do spoke orienta instalar o <strong>SuccessFactors spoke v4.12.0</strong>, que usa OAuth SAML, ou migrar para ele quem usa versão anterior (página \"Migrate to SuccessFactors spoke v4.12.0\"). <em>Sugestão:</em> como o prazo é este mês, confirme já qual versão do spoke está instalada.",
+          "problem": "SuccessFactors vai descontinuar a basic authentication nas APIs: prazo adiado para 12/11/2027",
+          "fix": "A doc do spoke orienta instalar o <strong>SuccessFactors spoke v4.12.0</strong>, que usa OAuth SAML, ou migrar para ele quem usa versão anterior (página \"Migrate to SuccessFactors spoke v4.12.0\"). A doc ainda cita novembro de 2026, mas a <a href=\"https://help.sap.com/docs/successfactors-release-information/8e0d540f96474717bbf18df51e54e522/fcc05a902b4140e585d968c2fe4a96bc.html\" target=\"_blank\" rel=\"noopener\">página da SAP</a> traz a remoção em 12/11/2027, com o método desligado por padrão no 1º semestre de 2027 (há opt-in para migração). <em>Sugestão:</em> planeje a migração para antes do desligamento padrão, não para a data final.",
           "src": { "title": "Set up the SuccessFactors spoke v3.x.x (docs oficiais, atualizado em 12/03/2026)", "url": __IH + "setup-successfactors-v3.html" }
         }
       ],
@@ -374,7 +504,7 @@ window.RADAR_INT = {
       "app": "Adobe Sign Spoke (Integration Hub) · Document Templates do HR Service Delivery",
       "builtBy": "ServiceNow (spoke da Integration Hub)",
       "compat": [
-        "Exige assinatura da <strong>Integration Hub</strong>. A versão mais recente do spoke é a <strong>v2.11.0</strong>.",
+        "Exige assinatura da <strong>Integration Hub</strong>. A versão mais recente do spoke na Store é a <strong>v2.11.2</strong> (dez/2026).",
         "Dependências: ServiceNow IntegrationHub Action Step - REST (<code>com.glide.hub.action_step.rest</code>) e ServiceNow IntegrationHub Runtime (<code>com.glide.hub.integration.runtime</code>).",
         "O spoke também tem catálogo de itens e sincronização de grupo do Adobe Sign."
       ],
@@ -408,7 +538,20 @@ window.RADAR_INT = {
       "validate": [
         "Quem recebe a tarefa de documento consegue assinar pelo Adobe Sign."
       ],
-      "issues": [],
+      "issues": [
+        {
+          "added": "2026-12-22",
+          "level": "oficial",
+          "status": "resolvido",
+          "date": "2026-12",
+          "problem": "Falhas em Check Agreement Status, Create Draft Agreement, Create Webhook e outras ações",
+          "fix": "A versão <strong>2.11.2</strong> corrige sete ações, sem detalhar cada defeito. As demais são Activate a User, Deactivate a User, Create Draft MegaSigns e Look up Form Field Value from an Agreement.",
+          "src": {
+            "title": "Adobe Acrobat Sign spoke release notes, v2.11.2",
+            "url": "https://www.servicenow.com/docs/r/store-release-notes/store-integrationhub-rn-adobe-sign.html"
+          }
+        }
+      ],
       "docs": [
         { "title": "Adobe Sign Spoke", "url": __IH + "adobe-sign-spoke.html" },
         { "title": "Configure document templates for Adobe Sign", "url": __HR + "sign-adobe-doc.html" }
@@ -458,7 +601,32 @@ window.RADAR_INT = {
       "validate": [
         "Uma ação do spoke de teste no Flow Designer lista arquivos do OneDrive sem erro de autorização."
       ],
-      "issues": [],
+      "issues": [
+        {
+          "added": "2026-12-22",
+          "level": "oficial",
+          "status": "resolvido",
+          "date": "2026-12",
+          "problem": "Falhas em busca, envio, substituição e sincronização de arquivos",
+          "fix": "A versão <strong>2.9.2</strong> corrige as ações Search Files or Folders Items, Create Upload Session, Sync Changes e Upload and Replace File, além dos subflows Sync Changes e Download New OneDrive File to ServiceNow. A release note não detalha cada defeito.",
+          "src": {
+            "title": "Microsoft OneDrive spoke release notes, v2.9.2",
+            "url": "https://www.servicenow.com/docs/r/store-release-notes/store-integrationhub-rn-onedrive-spoke.html"
+          }
+        },
+        {
+          "added": "2026-12-22",
+          "level": "oficial",
+          "status": "mudança",
+          "date": "2026-12",
+          "problem": "AI agents do OneDrive spoke passam a vir inativos por padrão",
+          "fix": "Mudança da versão <strong>2.9.2</strong>. <em>Sugestão:</em> se algum fluxo usa esses agentes, confira se seguem ativos depois de atualizar.",
+          "src": {
+            "title": "Microsoft OneDrive spoke release notes, v2.9.2",
+            "url": "https://www.servicenow.com/docs/r/store-release-notes/store-integrationhub-rn-onedrive-spoke.html"
+          }
+        }
+      ],
       "docs": [
         { "title": "Microsoft OneDrive Spoke", "url": __IH + "onedrive-spoke.html" },
         { "title": "Set up Microsoft OneDrive spoke", "url": __IH + "setup-msonedrive.html" }
@@ -542,7 +710,44 @@ window.RADAR_INT = {
       "validate": [
         "Uma ação de leitura do spoke no Flow Designer (por exemplo, buscar um usuário) responde sem erro de autorização."
       ],
-      "issues": [],
+      "issues": [
+        {
+          "added": "2026-12-22",
+          "level": "oficial",
+          "status": "resolvido",
+          "date": "2026-12",
+          "problem": "Erro HTTP 504 ao listar aplicações pode levar à exclusão acidental de apps SSO baixados do Entra ID no SAM SaaS License Management",
+          "fix": "A versão <strong>4.8.5</strong> adiciona nova tentativa para o 504 nas ações que listam aplicações e service principals. <em>Sugestão:</em> quem usa SAM SaaS com o mesmo spoke deve priorizar a atualização.",
+          "src": {
+            "title": "Microsoft Entra ID Spoke release notes, v4.8.5",
+            "url": "https://www.servicenow.com/docs/r/store-release-notes/store-integrationhub-rn-ms-azure-ad-spoke.html"
+          }
+        },
+        {
+          "added": "2026-12-22",
+          "level": "oficial",
+          "status": "resolvido",
+          "date": "2026-12",
+          "problem": "Aspas simples em valores não eram tratadas nas consultas OData",
+          "fix": "A versão <strong>4.8.5</strong> passa a escapar aspas simples nas ações relacionadas. <em>Sugestão:</em> teste nomes com apóstrofo, como D'Ávila.",
+          "src": {
+            "title": "Microsoft Entra ID Spoke release notes, v4.8.5",
+            "url": "https://www.servicenow.com/docs/r/store-release-notes/store-integrationhub-rn-ms-azure-ad-spoke.html"
+          }
+        },
+        {
+          "added": "2026-12-22",
+          "level": "oficial",
+          "status": "mudança",
+          "date": "2026-12",
+          "problem": "AI agents do Entra ID spoke passam a vir inativos por padrão",
+          "fix": "Mudança da versão <strong>4.8.5</strong>. <em>Sugestão:</em> se algum fluxo usa esses agentes, confira se seguem ativos depois de atualizar.",
+          "src": {
+            "title": "Microsoft Entra ID Spoke release notes, v4.8.5",
+            "url": "https://www.servicenow.com/docs/r/store-release-notes/store-integrationhub-rn-ms-azure-ad-spoke.html"
+          }
+        }
+      ],
       "docs": [
         { "title": "Microsoft Entra ID Spoke", "url": __IH + "microsoft-azure-ad-spoke.html" },
         { "title": "Set up Microsoft Entra ID spoke", "url": __IH + "set-up-azure.html" }
