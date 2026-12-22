@@ -7,7 +7,7 @@ var __EXP = __D + "employee-service-management/employee-experience-foundation/";
 var __KB = "https://support.servicenow.com/kb?id=kb_article_view&sysparm_article=";
 var __IBM = "https://ibmresilient.github.io/resilient-community-apps/fn_service_now/docs/install_guide/README.html";
 window.RADAR_INT = {
-  "reviewed": "2026-12-15",
+  "reviewed": "2026-12-22",
   "release": "Brazil",
   "tag": "ITSM",
   "items": [
@@ -61,6 +61,15 @@ window.RADAR_INT = {
       ],
       "issues": [
         {
+          "added": "2026-12-22",
+          "level": "oficial",
+          "status": "resolvido",
+          "date": "2026-12",
+          "problem": "Com a restrição de Basic Auth ligada, chamadas de API com a senha correta de um usuário interativo contam como senha inválida e bloqueiam a conta (<code>locked_out</code>), inclusive para a tela",
+          "fix": "Corrigido no Brazil Patch 3 (PRB2108746). A falha atinge usuários interativos (Normal/LDAP) usados em integração. <em>Sugestão:</em> se o <code>sn_username</code> do SOAR é uma conta de pessoa, troque por <code>sn_api_key</code> ou por um usuário só de integração antes de ligar a restrição.",
+          "src": { "title": "Brazil Patch 3 release notes (PRB2108746)", "url": __D + "release-notes/brazil-patch-3.html" }
+        },
+        {
           "added": "2026-11-13",
           "level": "oficial",
           "status": "mudança",
@@ -109,6 +118,33 @@ window.RADAR_INT = {
         "Comentários e fechamento voltam para o Defender."
       ],
       "issues": [
+        {
+          "added": "2026-12-22",
+          "level": "oficial",
+          "status": "resolvido",
+          "date": "2026-12",
+          "problem": "Client secret do OAuth e access tokens gravados em texto puro no log do sistema, com debug ligado ou quando falhava a busca de incidentes de exemplo",
+          "fix": "Corrigido na versão 4.1.2 (dez/2026). <em>Sugestão:</em> depois de atualizar, procure segredos em logs antigos e, se o debug já esteve ligado, gere um novo client secret no Entra ID.",
+          "src": { "title": "Defender Incident ingestion: histórico de versões da Store (4.1.2)", "url": __D + "store-release-notes/store-secops-rn-sir-ms-defender-incident-ingestion-int-sec-ops.html" }
+        },
+        {
+          "added": "2026-12-22",
+          "level": "oficial",
+          "status": "mudança",
+          "date": "2026-12",
+          "problem": "Perfil do Defender não salva quando o fechamento usa o mapeamento Incident classification-SIR close code e falta código em alguma classificação",
+          "fix": "Desde a 4.1.2, cada Classification Code precisa de ao menos um SIR close code. Perfis existentes com mapeamento incompleto continuam ingerindo, mas é preciso completar o mapeamento antes de editar ou copiar o perfil.",
+          "src": { "title": "Defender Incident ingestion: histórico de versões da Store (4.1.2)", "url": __D + "store-release-notes/store-secops-rn-sir-ms-defender-incident-ingestion-int-sec-ops.html" }
+        },
+        {
+          "added": "2026-12-22",
+          "level": "oficial",
+          "status": "resolvido",
+          "date": "2026-12",
+          "problem": "Sincronização de fechamento com o Defender para no meio quando ele não consegue processar uma atualização; com agregação ligada, o limite diário de security incidents é atingido cedo demais",
+          "fix": "Corrigido na versão 4.1.2: o job registra o problema e segue com as demais atualizações, e só incidentes do Defender que criam um novo security incident contam no limite diário.",
+          "src": { "title": "Defender Incident ingestion: histórico de versões da Store (4.1.2)", "url": __D + "store-release-notes/store-secops-rn-sir-ms-defender-incident-ingestion-int-sec-ops.html" }
+        },
         {
           "added": "2026-12-01",
           "level": "servicenow",

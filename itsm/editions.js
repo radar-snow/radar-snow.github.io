@@ -3,6 +3,307 @@ var RN = "https://www.servicenow.com/docs/r/release-notes/";
 window.RADAR = {
   "editions": [
     {
+      "id": 5,
+      "date": "2026-12-22",
+      "period": "16 a 22/12/2026 (versões da Store de dezembro e Brazil Patch 3m)",
+      "summary": [
+        {
+          "tag": "ia",
+          "module": "warn",
+          "html": "<strong>IA de ITSM passa a vir desligada:</strong> nas versões de dezembro, agentes, agentic workflows e skills chegam inativos em instalações novas. Segundo a doc, o que você já usa ativamente continua ligado depois do upgrade."
+        },
+        {
+          "tag": "on-call",
+          "module": "warn",
+          "html": "<strong>On-Call muda no Brazil Patch 4 e no Australia Patch 10:</strong> o escalonamento só sai depois que o registro é salvo. Business rules com <code>setUseEngines(false)</code> em certas posições podem fazer o escalonamento ser pulado."
+        },
+        {
+          "tag": "release",
+          "module": "secops",
+          "html": "<strong>Brazil Patch 3m saiu hoje (22/12):</strong> traz as correções do Patch 3 e mais algumas de catálogo, portal e flow. As apps de ITSM incluídas são as de novembro, não as de 17/12."
+        },
+        {
+          "tag": "mcp",
+          "module": "secops",
+          "html": "<strong>ITSM MCP Server 3.5.0:</strong> nova tool que cria incidente em uma única chamada (desligada por padrão) e remoção definitiva da tool de escalar incidente."
+        },
+        {
+          "tag": "ai specialist",
+          "module": "secops",
+          "html": "<strong>AI Specialist 1.4.0:</strong> campos próprios na predição, nova tela de Settings, página de diagnóstico e correções para incidentes que ficavam presos com o agente."
+        }
+      ],
+      "items": [
+        {
+          "module": "secops",
+          "subs": [
+            "IA (Otto)",
+            "Upgrade e segurança"
+          ],
+          "kicker": "Store 17/12/2026 · Otto for ITSM 19.0.2 · Foundation, Advanced e Prime 2.4.7",
+          "title": "Otto for ITSM: skills, agentes e workflows passam a vir desligados",
+          "rows": [
+            [
+              "O que mudou",
+              "Em instalações novas, AI agents, agentic workflows e skills chegam <strong>inativos</strong>. As release notes da Brazil dizem que, a partir da versão de dezembro, muitos ativos de IA (inclusive AI specialists) ficam OFF por padrão, e que os usados ativamente continuam ON depois do upgrade."
+            ],
+            [
+              "Onde ligar",
+              "Skills de IA generativa: AI Admin Hub. AI agents, agentic workflows e AI specialists: AI Agent Studio."
+            ],
+            [
+              "Também mudou",
+              "O workflow Wrap-up and resolve incident pergunta qual knowledge base usar antes de criar o artigo. O Problem summarization ganhou configurações padrão para Gemma 4, Claude Sonnet 4.6 e Gemini 3.5 Flash. O resumo de chat funciona em qualquer idioma da sessão."
+            ],
+            [
+              "Correções",
+              "Agentes do service desk sem o role <code>itil</code> conseguem rodar o Triage and categorize, e o upgrade não o tira mais do painel. Um número de incidente duplicado inválido não encerra mais o Wrap-up descartando as notas já aprovadas. O Investigate and resolve volta a iniciar no workspace em instâncias atualizadas. O Incident assist não mistura mais idiomas na resposta."
+            ]
+          ],
+          "suggestion": "Antes de atualizar, anote quais skills, agentes e workflows estão ativos em produção e compare depois do upgrade em subprod. Em projeto novo, inclua a ativação de cada um no plano de implantação: instalar o app não basta para o time ver a IA funcionando.",
+          "howto": [
+            {
+              "featured": true,
+              "title": "ativar um agentic workflow que vem desligado",
+              "release": "Brazil",
+              "basis": "Procedimento \"Activate an agentic workflow template\" da documentação oficial.",
+              "prereqs": [
+                "Role <code>sn_aia.admin</code>.",
+                "App de IA que traz o workflow já instalado (por exemplo, o Otto for ITSM)."
+              ],
+              "path": "All &gt; AI Agent Studio &gt; Create and manage &gt; Agentic workflows",
+              "steps": [
+                "Vá em All &gt; AI Agent Studio &gt; Create and manage &gt; Agentic workflows.",
+                "Selecione o workflow que quer configurar e depois <strong>Define trigger</strong>.",
+                "Em <strong>Existing triggers</strong>, selecione o nome de um trigger inativo para abrir o formulário.",
+                "Ligue o controle <strong>Active</strong> e selecione <strong>Save</strong>. Repita para cada trigger que quiser ativar.",
+                "Selecione <strong>Save and continue</strong>.",
+                "Ligue a exibição no painel do ServiceNow Otto e/ou como UI action.",
+                "Selecione <strong>Save and test</strong>."
+              ],
+              "note": "Se a opção do painel não aparecer, é preciso ativar antes o painel do ServiceNow Otto. Depois de salvar, você é levado ao teste do workflow. A doc também permite duplicar o workflow e usá-lo como modelo. <em>Sugestão:</em> comece por um workflow e um grupo piloto em subprod.",
+              "docUrl": "https://www.servicenow.com/docs/r/intelligent-experiences/activate-aia-use-case.html"
+            }
+          ],
+          "sources": [
+            {
+              "title": "Otto for ITSM: histórico de versões da Store",
+              "url": "https://www.servicenow.com/docs/r/store-release-notes/store-rn-itsm-now-assist.html",
+              "note": "docs oficiais"
+            },
+            {
+              "title": "ITSM - Foundation: histórico de versões da Store",
+              "url": "https://www.servicenow.com/docs/r/store-release-notes/store-rn-itsm-foundation.html",
+              "note": "docs oficiais"
+            },
+            {
+              "title": "ServiceNow Otto for ITSM release notes (Brazil)",
+              "url": "https://www.servicenow.com/docs/r/release-notes/now-assist-for-itsm-rn.html",
+              "note": "docs oficiais"
+            }
+          ]
+        },
+        {
+          "module": "secops",
+          "subs": [
+            "Incident",
+            "Upgrade e segurança"
+          ],
+          "kicker": "On-Call Scheduling · Brazil Patch 4, Australia Patch 10 e Canada · KB3235156",
+          "title": "On-Call: escalonamento só é enviado depois que o registro é salvo",
+          "rows": [
+            [
+              "O que mudou",
+              "A trigger rule continua decidindo quem acionar durante o salvamento, mas o escalonamento só é enviado depois que o registro foi salvo. Se o salvamento for cancelado, nada é enviado. A mudança vem ligada automaticamente."
+            ],
+            [
+              "O problema que resolve",
+              "Em algumas instâncias, de forma intermitente, o incidente não era escalado, o aviso ia para o grupo anterior depois de uma reatribuição, ou saía escalonamento de um registro cujo salvamento foi cancelado."
+            ],
+            [
+              "Quem precisa agir",
+              "Quem usa trigger rules numa tabela que tem (nela ou na tabela pai, como <code>task</code>) uma business rule de insert ou update que chama <code>current.setUseEngines(false)</code>, sendo ela <em>before</em> com order 1000 ou maior, ou <em>after</em> com order menor que 1000. Nesse caso, o escalonamento daquele salvamento é pulado."
+            ],
+            [
+              "O que fazer",
+              "A ServiceNow recomenda mover a regra para depois do envio, por exemplo <em>after</em> com order 1000 ou maior, testando em subprod. A alternativa é pôr <code>com.snc.on_call_rotation.trigger_rule.safe_event_dispatch</code> em <code>false</code>, o que traz de volta o problema de tempo."
+            ]
+          ],
+          "suggestion": "Faça já a busca: business rules ativas nas tabelas com trigger rules e nas tabelas pai, com script contendo <code>setUseEngines</code>. É uma checagem rápida, e o risco é silencioso: um incidente crítico sem ninguém acionado. O Brazil Patch 4 ainda não aparece na lista de versões disponíveis, então há tempo para ajustar.",
+          "sources": [
+            {
+              "title": "On-Call escalations now sent after the record is saved",
+              "url": "https://www.servicenow.com/community/itsm-articles/on-call-escalations-now-sent-after-the-record-is-saved-impact-on/ta-p/3629803",
+              "note": "Community, autor funcionário da ServiceNow"
+            },
+            {
+              "title": "KB3235156",
+              "url": "https://support.servicenow.com/kb?id=kb_article_view&sysparm_article=KB3235156",
+              "note": "KB oficial citado no artigo; não lido"
+            }
+          ]
+        },
+        {
+          "module": "secops",
+          "subs": [
+            "Upgrade e segurança",
+            "Service Catalog"
+          ],
+          "kicker": "Brazil Patch 3m · 22/12/2026 · hotfixes W51",
+          "title": "Brazil Patch 3m e novos alvos do 4º trimestre",
+          "rows": [
+            [
+              "O que saiu",
+              "Brazil Patch 3m em 22/12 (segurança no KB3242980). No mesmo dia, o Patch 3 Hotfix 1 (KB3241350). Em 17/12, os hotfixes W51 para Patch 3 (KB3241719), Patch 2m (KB3241725) e Patch 2 (KB3241721). Os W50 e o próprio Patch 2m base aparecem como indisponíveis."
+            ],
+            [
+              "Alvos do programa",
+              "Australia Patch 5c W51 (KB3241736) e Zurich Patch 12b W51 (KB3241324) substituem os W50 citados na edição nº 4."
+            ],
+            [
+              "Correções além do Patch 3",
+              "<strong>Catálogo:</strong> com a preferência de acessibilidade ligada, <code>g_form.clearValue()</code> e <code>setValue()</code> não funcionavam em campos de data (PRB2127903). <strong>Employee Center:</strong> o script \"Create UC for SP items with roles\" tirava o menu de navegação de usuários só com <code>snc_internal</code> depois do upgrade para Brazil (PRB2138662). <strong>Flow:</strong> um REST step que devolve erro tolerado dentro de loops aninhados derrubava o flow inteiro (PRB2121357, KB3239831)."
+            ],
+            [
+              "Atenção às versões",
+              "O 3m inclui Foundation, Advanced e Prime 2.4.4, Otto for ITSM 18.1.1, Autonomous Workforce 1.3.3 e ITSM MCP Server 3.3.4. Para as versões de 17/12, é preciso atualizar pela Store."
+            ]
+          ],
+          "suggestion": "Se usuários perderam o menu do Employee Center depois de ir para Brazil, o PRB2138662 é o primeiro suspeito. Quem agendou upgrade para um hotfix W50 deve conferir o alvo, já que ele não está mais disponível.",
+          "sources": [
+            {
+              "title": "Brazil Patch 3m release notes",
+              "url": "https://www.servicenow.com/docs/r/release-notes/bp3m-release-notes.html",
+              "note": "docs oficiais"
+            },
+            {
+              "title": "Available patches and hotfixes",
+              "url": "https://www.servicenow.com/docs/r/release-notes/available-versions.html",
+              "note": "docs oficiais"
+            }
+          ]
+        },
+        {
+          "module": "secops",
+          "subs": [
+            "IA (Otto)",
+            "Incident",
+            "Change",
+            "Deprecações"
+          ],
+          "kicker": "ITSM MCP Server 3.5.0 · dezembro/2026",
+          "title": "ITSM MCP Server: criar incidente em uma chamada e fim da tool de escalar",
+          "rows": [
+            [
+              "Nova tool",
+              "<code>incident.create_incident</code> cria o incidente pela REST API, sem passar por um AI agent. Descrição e urgência são obrigatórias. Se a mesma short description foi enviada nos últimos 5 minutos, devolve o incidente existente em vez de duplicar."
+            ],
+            [
+              "Vem desligada",
+              "A tool precisa ser habilitada no MCP server. A doc pede para desligar antes a <code>incident.create</code>, que usa o Create incident AI agent, com checagem de knowledge, catálogo e duplicados."
+            ],
+            [
+              "Removida",
+              "A tool de escalar incidente, já descontinuada, foi removida também das instâncias atualizadas. Para escalar, use <code>incident.modify</code>."
+            ],
+            [
+              "Roles e correções",
+              "<code>change.query</code> e <code>change.relation</code> passam a pedir também o role <code>itil</code>. Quem é o responsável pelo registro já consegue comentar, e a tool de ciclo de vida da change atualiza estado e atribuição corretamente."
+            ]
+          ],
+          "suggestion": "Revise prompts e clientes MCP (Claude, Copilot e outros) que ainda chamam a tool de escalar: ela deixa de existir. Confira também se os usuários de consulta de change têm <code>itil</code>. A tool direta serve para automações que já trazem os dados prontos; para o usuário final, a versão guiada ainda ajuda a evitar chamados desnecessários.",
+          "sources": [
+            {
+              "title": "ITSM MCP Server: histórico de versões da Store",
+              "url": "https://www.servicenow.com/docs/r/store-release-notes/store-rn-itsm-mcp-server.html",
+              "note": "docs oficiais"
+            },
+            {
+              "title": "ITSM MCP Server tools reference",
+              "url": "https://www.servicenow.com/docs/r/it-service-management/itsm-mcp-server-tools-reference.html",
+              "note": "docs oficiais"
+            },
+            {
+              "title": "ITSM MCP Server release notes (Brazil)",
+              "url": "https://www.servicenow.com/docs/r/release-notes/itsm-mcp-server-rn.html",
+              "note": "docs oficiais"
+            }
+          ]
+        },
+        {
+          "module": "secops",
+          "subs": [
+            "IA (Otto)",
+            "Incident"
+          ],
+          "kicker": "ITSM Autonomous Workforce 1.4.0 · dezembro/2026",
+          "title": "L1 IT Service Desk AI Specialist 1.4: campos próprios, nova configuração e incidentes presos",
+          "rows": [
+            [
+              "Novidades",
+              "O admin pode incluir campos próprios de choice e referência na predição do incidente. O solicitante recebe o link de um rascunho do pedido de catálogo já preenchido e confirma antes do envio. Há uma página de diagnóstico no novo menu IT Service Desk AI Specialist."
+            ],
+            [
+              "Configuração",
+              "A aba Tasks virou <strong>Settings</strong>, com grupos Data sources, Skills, Fallback, Communication style e Advanced. A reatribuição entre grupos agora é Off, Supervised ou Autonomous. Os agentes vêm inativos e são ligados pelo worker. O worker template de fábrica não é mais editável."
+            ],
+            [
+              "Correções no atendimento",
+              "Incidentes repassados podiam ficar In Progress ou com o AI Specialist, e o Advanced Work Assignment não os oferecia aos agentes. Números de incidente com oito ou mais dígitos ou prefixo próprio paravam o AI Specialist. Uma resposta positiva num incidente cancelado ou fechado o encerrava como resolvido pelo agente."
+            ],
+            [
+              "Correções de acesso e métricas",
+              "O Catalog Agent podia agir em itens que o solicitante não acessa. O dashboard contava como reabertos alguns incidentes resolvidos e incluía incidentes on-hold e cancelados no Mean time to resolution."
+            ]
+          ],
+          "suggestion": "Quem já usa o AI Specialist deve procurar incidentes parados em In Progress e atribuídos a ele: podem ser repasses que nunca chegaram a um humano. Depois de atualizar, refaça a linha de base do dashboard, porque o cálculo de reabertos e de tempo médio mudou.",
+          "sources": [
+            {
+              "title": "ITSM Autonomous Workforce: histórico de versões da Store",
+              "url": "https://www.servicenow.com/docs/r/store-release-notes/store-rn-itsm-autonomous-workforce.html",
+              "note": "docs oficiais"
+            },
+            {
+              "title": "L1 IT Service Desk AI Specialist release notes",
+              "url": "https://www.servicenow.com/docs/r/release-notes/l1-it-service-desk-ai-specialist-rn.html",
+              "note": "docs oficiais"
+            }
+          ]
+        },
+        {
+          "module": "secops",
+          "subs": [
+            "IA (Otto)"
+          ],
+          "kicker": "Otto for Virtual Agent · dezembro/2026",
+          "title": "Virtual Agent: tópicos de live agent próprios passam pelo topic discovery",
+          "rows": [
+            [
+              "O que mudou",
+              "No standard chat e no enhanced chat, o Virtual Agent usa o topic discovery para decidir se o pedido aciona o tópico de live agent. O Premium Chat não muda."
+            ],
+            [
+              "Impacto",
+              "Com o tópico de fábrica, nada muda. Com o live agent desligado, o assistente não encaminha mais para humanos. Com tópico próprio, o acionamento depende do título e da descrição."
+            ],
+            [
+              "Disambiguation",
+              "No Premium Chat, passa a ser configurada por assistente (atributo <code>disambiguation_enabled</code>), ligada por padrão para clientes novos. No enhanced e no standard chat, a propriedade <code>sn_aia.type_2_disamb</code> vem como <code>high</code> para clientes novos ou quando o plugin ServiceNow Otto AI Agents é reinstalado."
+            ]
+          ],
+          "suggestion": "Se o service desk usa tópico próprio para falar com atendente, revise nome e descrição (\"falar com um atendente do service desk quando...\") e teste com frases reais em português antes de levar para produção.",
+          "sources": [
+            {
+              "title": "ServiceNow Otto for Virtual Agent release notes (December 2026)",
+              "url": "https://www.servicenow.com/docs/r/release-notes/virtual-agent-rn.html",
+              "note": "docs oficiais"
+            }
+          ]
+        }
+      ],
+      "notes": "As versões das apps não batem entre as fontes: a Store lista o Otto for ITSM de dezembro como 19.0.2, e as release notes da Brazil falam em \"Patch 4 and Version 21.0\". Esta edição usa os números da Store. O Brazil Patch 4 é citado na doc e na Community, mas ainda não está na lista de versões disponíveis. O Task Intelligence for ITSM 8.2.3 só corrige uma métrica de dashboard. As release notes da Brazil para Change, Incident, Request, Service Catalog e SOW seguem de setembro. A newsroom não trouxe anúncio de ITSM no período. Os KBs citados não foram lidos."
+    },
+    {
       "id": 4,
       "date": "2026-12-15",
       "period": "02/12 a 15/12/2026 (Brazil Patch 3 e hotfixes W49/W50)",
