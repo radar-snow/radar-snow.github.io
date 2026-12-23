@@ -3,6 +3,191 @@ var RN = "https://www.servicenow.com/docs/r/release-notes/";
 window.RADAR = {
   "editions": [
     {
+      "id": 3,
+      "date": "2026-12-23",
+      "period": "27 de novembro a 23 de dezembro de 2026",
+      "summary": [
+        {
+          "tag": "integração",
+          "module": "secops",
+          "html": "<strong>HAM 16.1.0 + Apple Business:</strong> garantia e número de modelo dos equipamentos Apple passam a ser atualizados toda semana, sem consulta manual."
+        },
+        {
+          "tag": "IA",
+          "module": "warn",
+          "html": "<strong>IA de HAM passa a vir desligada:</strong> skills, AI agents e agentic workflows chegam inativos. Segundo a doc, o que você já usa ativamente continua ligado depois do upgrade."
+        },
+        {
+          "tag": "correções",
+          "module": "secops",
+          "html": "<strong>HAM 16.1.0</strong> corrige ativos duplicados quando a propriedade do IRE está desativada, nomes de modelo cortados na importação e a data do pedido no import de ASN."
+        },
+        {
+          "tag": "EAM",
+          "module": "secops",
+          "html": "<strong>Enterprise Asset Management 11.0.2</strong> segue a mesma regra: muitos recursos de IA passam a vir desligados por padrão."
+        }
+      ],
+      "items": [
+        {
+          "module": "secops",
+          "subs": [
+            "Integrações",
+            "Inventário"
+          ],
+          "kicker": "Hardware Asset Management · versão 16.1.0 (dezembro de 2026)",
+          "title": "HAM integrado ao Apple Business: garantia e modelo atualizados toda semana",
+          "rows": [
+            [
+              "O que mudou",
+              "<ul><li><strong>Garantia:</strong> cada ativo Apple registrado na sua conta Apple Business ganha registros de garantia com cobertura e vencimento, visíveis na aba <strong>Asset Warranties</strong> do Hardware Asset Workspace.</li><li><strong>Modelo:</strong> modelos Apple sem número recebem o part number informado pela Apple.</li><li><strong>Frequência:</strong> dois scheduled jobs semanais, que também podem ser rodados manualmente.</li></ul>"
+            ],
+            [
+              "Por que importa",
+              "Garantia vencida ou desconhecida distorce decisões de reparo e refresh. Com a data vindo da própria Apple, some a consulta de número de série um a um."
+            ],
+            [
+              "O que ela não faz",
+              "<ul><li>Não sobrescreve o campo <strong>Warranty expiration</strong> preenchido por outra origem (digitação, importação ou contrato), mesmo que a Apple tenha uma data posterior.</li><li>Não apaga registros de garantia nem cria modelos novos.</li><li>Ignora ativos com status Retired ou Missing, sem número de série ou excluídos pelo licenciamento de HAM.</li></ul>"
+            ],
+            [
+              "Atenção com o Discovery",
+              "A doc avisa: se o Discovery rodar e não encontrar o número de modelo preenchido pela integração, ele cria um registro de modelo duplicado."
+            ],
+            [
+              "Requisitos",
+              "Zurich Patch 13, Australia Patch 7 ou versões posteriores, e um destes apps: HAM - Advanced 1.2.0+, HAM - Prime 1.2.0+ ou Otto for HAM 5.3.0+. O Apple Business Spoke (<code>sn_apple_biz_spoke</code>) é instalado junto."
+            ]
+          ],
+          "suggestion": "Antes de ligar a integração, liste os ativos Apple que já têm Warranty expiration preenchido à mão ou por importação: essas datas não serão corrigidas. Decida com o time se vale limpar o campo nos casos duvidosos para a Apple passar a ser a fonte. Depois da primeira execução, olhe a contagem \"not found\" no log: ela mostra quais números de série não estão registrados no Apple Business, um bom ponto de partida para reconciliar compras.",
+          "howto": [
+            {
+              "featured": true,
+              "title": "conectar o HAM ao Apple Business",
+              "release": "HAM 16.1.0 · Zurich Patch 13, Australia Patch 7 ou posterior",
+              "basis": "Procedimentos de \"Set up the Apple Business connection\" da documentação oficial (quatro tarefas, nesta ordem).",
+              "prereqs": [
+                "Um dos apps: HAM - Advanced 1.2.0+, HAM - Prime 1.2.0+ ou Otto for HAM 5.3.0+.",
+                "Papel de administrador no Apple Business.",
+                "Na instância, roles <code>admin</code> e <code>sn_kmf.cryptographic_manager</code>.",
+                "Um computador com OpenSSL."
+              ],
+              "path": "All &gt; Key Management &gt; Cryptographic Modules &gt; All (chave) e All &gt; Connections &amp; Credentials &gt; Connection &amp; Credential Aliases (conexão)",
+              "steps": [
+                "No Apple Business, em <strong>Preferences &gt; API</strong>, crie uma conta de API para a ServiceNow. Baixe a chave privada (<code>.pem</code>, gerada uma única vez) e anote o <strong>Client ID</strong> e o <strong>Key ID</strong>.",
+                "No computador, gere um certificado autoassinado: <code>openssl req -new -x509 -key AuthKey_XXXXXXXXXX.pem -subj \"/CN=Apple Business API key\" -days 3650 -sha256 -out apple-business-cert.pem</code> (troque pelo nome do seu arquivo).",
+                "Empacote chave e certificado: <code>openssl pkcs12 -export -inkey AuthKey_XXXXXXXXXX.pem -in apple-business-cert.pem -name apple-business -keypbe PBE-SHA1-3DES -certpbe PBE-SHA1-3DES -macalg sha1 -out apple-business-key.p12</code>. Guarde a senha escolhida.",
+                "Na instância, mude o application scope para <strong>Apple Business Spoke</strong>. Em <strong>Cryptographic Modules</strong>, abra <code>sn_apple_biz_spoke.apple_business</code> e, na lista Crypto Specifications, selecione o key alias <strong>apple-business</strong>.",
+                "Selecione <strong>Import Key</strong>, informe a senha, escolha o arquivo <code>apple-business-key.p12</code> e selecione <strong>OK</strong>.",
+                "Ainda no mesmo scope, em <strong>Connection &amp; Credential Aliases</strong>, abra o alias <code>apple_business</code> e selecione <strong>Create New Connection &amp; Credential</strong>.",
+                "Preencha <strong>Connection Name</strong>, <strong>Key ID</strong>, <strong>Key store</strong> e <strong>Client ID</strong> e selecione <strong>Create and Get OAuth Token</strong>."
+              ],
+              "note": "O nome <code>apple-business</code> e o formato 3DES/SHA-1 são obrigatórios: com o formato AES padrão do OpenSSL 3, a importação falha com erro de senha mesmo com a senha certa. Depois de importar, apague o arquivo <code>.pem</code>. Os jobs já vêm ativos; acompanhe os resultados na tabela Asset Job Log (<code>asset_job_log</code>).",
+              "docUrl": "https://www.servicenow.com/docs/r/it-asset-management/hardware-asset-management/apple-business-connection-setup.html"
+            }
+          ],
+          "sources": [
+            {
+              "title": "Hardware Asset Management release notes · Brazil",
+              "url": "https://www.servicenow.com/docs/r/release-notes/hardware-asset-management-rn.html",
+              "note": "seção da versão 16.1.0"
+            },
+            {
+              "title": "Apple Business integration for Hardware Asset Management",
+              "url": "https://www.servicenow.com/docs/r/it-asset-management/hardware-asset-management/ham-with-apple-business.html",
+              "note": "docs oficiais, atualizado em 02/12/2026"
+            },
+            {
+              "title": "Troubleshooting Apple Business scheduled jobs",
+              "url": "https://www.servicenow.com/docs/r/it-asset-management/hardware-asset-management/apple-business-job-log-reference.html",
+              "note": "docs oficiais, atualizado em 11/12/2026"
+            }
+          ]
+        },
+        {
+          "module": "secops",
+          "subs": [
+            "IA (Otto)"
+          ],
+          "kicker": "Otto for HAM 5.3.0 · HAM Prime e Advanced 1.2.0 · EAM 11.0.2 (dezembro de 2026)",
+          "title": "Skills, agentes e workflows de HAM passam a vir desligados",
+          "rows": [
+            [
+              "O que mudou",
+              "<ul><li><strong>HAM:</strong> skills de IA generativa, AI agents, agentic workflows e seus triggers agora vêm <strong>inativos por padrão</strong>. É preciso ativá-los antes de usar.</li><li><strong>EAM 11.0.2:</strong> a mesma regra vale para muitos dos recursos de IA, incluindo AI specialists.</li></ul>"
+            ],
+            [
+              "E no upgrade?",
+              "Segundo as release notes, os recursos de IA que você já usa ativamente continuam ligados. Para HAM Prime e Advanced, a Store diz que as configurações de ativação existentes não mudam."
+            ],
+            [
+              "Onde ativar",
+              "Skills: <strong>AI Admin Hub</strong>. AI agents e agentic workflows: <strong>AI Agent Studio</strong>. No Otto for HAM, a ativação exige a role de administrador do sistema ou <code>sn_aia.admin</code>."
+            ],
+            [
+              "Por que importa",
+              "Uma instalação nova não mostra nenhum recurso de IA até alguém ativá-lo. Quem não souber disso pode tratar a ausência como defeito ou falta de licença."
+            ]
+          ],
+          "suggestion": "Inclua a ativação de IA no roteiro de implantação de HAM, com responsável e lista do que será ligado. Em instâncias existentes, registre antes do upgrade quais skills, agentes e triggers estão ativos e compare depois, começando pelos fluxos de sourcing e reparo.",
+          "sources": [
+            {
+              "title": "ServiceNow Otto for HAM release notes · Brazil",
+              "url": "https://www.servicenow.com/docs/r/release-notes/servicenow-otto-for-ham-rn.html",
+              "note": "seção da versão 5.3.0"
+            },
+            {
+              "title": "Hardware Asset Management - Prime release notes",
+              "url": "https://www.servicenow.com/docs/r/store-release-notes/store-rn-itam-hardware-asset-mgmt-prime.html",
+              "note": "Store Version History, versão 1.2.0, atualizado em 17/12/2026"
+            },
+            {
+              "title": "Hardware Asset Management - Advanced release notes",
+              "url": "https://www.servicenow.com/docs/r/store-release-notes/store-rn-itam-hardware-asset-mgmt-advanced.html",
+              "note": "Store Version History, versão 1.2.0, atualizado em 17/12/2026"
+            },
+            {
+              "title": "Enterprise Asset Management release notes · Brazil",
+              "url": "https://www.servicenow.com/docs/r/release-notes/enterprise-asset-management-rn.html",
+              "note": "seção da versão 11.0.2"
+            }
+          ]
+        },
+        {
+          "module": "secops",
+          "subs": [
+            "Inventário",
+            "Correções"
+          ],
+          "kicker": "Hardware Asset Management · versão 16.1.0 (Store, dezembro de 2026)",
+          "title": "HAM 16.1.0 corrige importação, duplicidade e refresh de ativos",
+          "rows": [
+            [
+              "Importação e cadastro",
+              "<ul><li>Não cria mais ativos duplicados quando a propriedade do IRE está desativada; o número de série é gravado corretamente.</li><li>A importação em massa não corta mais nomes de modelo.</li><li>O import de ASN preenche a data do pedido no ativo quando existe um pedido de compra.</li><li>Dá para criar um modelo customizado mesmo que exista um inativo com o mesmo número na Content Library.</li></ul>"
+            ],
+            [
+              "Operação",
+              "<ul><li>Resolvidos os problemas ao criar transportadoras (shipping carriers) no Hardware Asset Workspace.</li><li>Os utilitários de refresh consideram o status da migração para o CSDM Lifecycle ao definir o modelo substituto.</li><li>Pedidos são processados mesmo que a data de início passe sem alocação.</li></ul>"
+            ],
+            [
+              "Por que importa",
+              "Vários desses defeitos afetam a qualidade do inventário na entrada dos dados, onde o erro custa mais para corrigir depois."
+            ]
+          ],
+          "suggestion": "Se a sua instância roda com a propriedade do IRE desativada ou importa ativos por planilha, procure números de série repetidos e nomes de modelo cortados. A release note descreve a correção do comportamento, mas não menciona limpeza dos registros que já foram criados errados.",
+          "sources": [
+            {
+              "title": "Hardware Asset Management release notes (Store)",
+              "url": "https://www.servicenow.com/docs/r/store-release-notes/store-rn-hardware-mgnt.html",
+              "note": "Store Version History, versão 16.1.0, atualizado em 17/12/2026"
+            }
+          ]
+        }
+      ],
+      "notes": "Conferidas as release notes da família Brazil (HAM, Otto for HAM, ITAM, EAM e DCNAM), o Store Version History dos apps de HAM e EAM e os blogs e eventos de HAM na Community. A release note da família cita o Otto for HAM 5.3.0; a página da Store lista a versão de dezembro como 5.2.101, com a mesma mudança. Confira o número na sua instância. A lista \"New\" da 16.1.0 na Store repete a da 16.0.1 (setembro) e por isso não foi tratada como novidade. O Data Center Network Asset Management 7.1.1 só atualizou uma dependência."
+    },
+    {
       "id": 2,
       "date": "2026-11-26",
       "period": "13 a 26 de novembro de 2026",
@@ -229,5 +414,13 @@ window.RADAR = {
       "notes": "Edição de estreia montada a partir das release notes oficiais da família Brazil. O guia de integrações deste módulo entra numa próxima versão."
     }
   ],
-  "events": []
+  "events": [
+    {
+      "date": "2027-05-04",
+      "module": "secops",
+      "title": "Knowledge 2027 (Las Vegas)",
+      "detail": "Conferência anual da ServiceNow, de 4 a 6 de maio de 2027. A chamada de palestrantes incluiu histórias de Asset Management.",
+      "url": "https://www.servicenow.com/community/ham-blog/knowledge-2027-call-for-speakers-is-live-closes-oct-30th/ba-p/3605661"
+    }
+  ]
 };
