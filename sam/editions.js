@@ -3,6 +3,217 @@ var RN = "https://www.servicenow.com/docs/r/release-notes/";
 window.RADAR = {
   "editions": [
     {
+      "id": 4,
+      "date": "2026-12-23",
+      "period": "Store de dezembro/2026, notas atualizadas em 17/12/2026 (Software Asset Management 5.2.2 e 4.1.9, Software Asset Workspace 12.1.1 e 10.1.2, Otto for SAM 14.0.0) · Brazil Patch 4 (22/12/2026)",
+      "summary": [
+        {
+          "tag": "mudança",
+          "module": "warn",
+          "html": "<strong>Software component models:</strong> um job diário substitui o business rule e a propriedade de versão mudou de nome. Com o valor <strong>None</strong>, nada é gerado e a referência nos discovery models é limpa."
+        },
+        {
+          "tag": "correção",
+          "module": "secops",
+          "html": "<strong>VMware Per Core (4.1.9, Australia):</strong> host ESX que pertence a mais de um cluster do vCenter passa a ser contado uma vez só."
+        },
+        {
+          "tag": "IA",
+          "module": "secops",
+          "html": "<strong>Otto for SAM 14.0.0:</strong> em instalações novas, skills, agentes e workflows de IA vêm desativados. Quem já usa mantém a configuração atual."
+        },
+        {
+          "tag": "store",
+          "module": "secops",
+          "html": "<strong>Software Asset Workspace 12.1.1:</strong> campos de tabelas relacionadas nas listas de License operations e reforço de segurança nas consultas. A 10.1.2 leva o reforço para a Zurich."
+        }
+      ],
+      "items": [
+        {
+          "module": "secops",
+          "subs": [
+            "Implantação"
+          ],
+          "kicker": "Software Asset Management 5.2.2 · Brazil · dezembro/2026",
+          "title": "Discovery model passa a apontar para o software component model",
+          "rows": [
+            [
+              "O que mudou",
+              "Na versão 5.2.2, o discovery model guarda uma referência ao seu <strong>Software Component Model</strong>. Dá para fazer dot-walk até as instalações em relatórios e filtros. O formulário do component model mostra só os produtos relevantes no campo Product."
+            ],
+            [
+              "Como funciona agora",
+              "Segundo a doc da Brazil atualizada em 09/12/2026, o job diário <strong>SAM - Generate software component model</strong> cria os registros e preenche a referência. O business rule <strong>Create software component model</strong> foi removido, então um discovery model recém-normalizado pode ficar sem component model até a próxima execução."
+            ],
+            [
+              "Atenção no upgrade",
+              "A propriedade <code>com.snc.sam.software_component.choice.version_level</code> deixou de ser usada. O valor é copiado para <code>sn_itam_samp.software_component.choice.version_level</code>: Full, Major e None são mantidos, <strong>Both vira Full</strong> e qualquer outro valor vira None. O padrão é None, que não gera nada; <code>admin</code> ou <code>sam_admin</code> pode mudar para Full ou Major. Os fix scripts também apagam component models de origem Discovery model sem fabricante ou produto."
+            ],
+            [
+              "Correções de dados",
+              "A 5.2.2 também corrige inconsistências em Normalized Publisher, Normalized Product e normalized product type, e preserva configurações existentes do cliente no upgrade."
+            ]
+          ],
+          "suggestion": "Antes do upgrade, anote o valor da propriedade antiga e exporte a contagem de component models. Depois, confira o valor da nova e a execução do job. Revise relatórios e integrações que dependiam do registro criado na hora da normalização. Como a correção de dados mexe em publisher e produto normalizados, compare a posição de licença antes e depois da reconciliação.",
+          "sources": [
+            {
+              "title": "Software Asset Management release notes (Store)",
+              "url": "https://www.servicenow.com/docs/r/store-release-notes/store-rn-itam-software-asset-mgmt.html",
+              "note": "versão 5.2.2, dezembro/2026 (Brazil)"
+            },
+            {
+              "title": "Software Component Model table",
+              "url": "https://www.servicenow.com/docs/r/it-asset-management/software-asset-management/software-component-model-table.html",
+              "note": "docs oficiais, Brazil, atualizada em 09/12/2026"
+            }
+          ]
+        },
+        {
+          "module": "secops",
+          "subs": [
+            "Publishers",
+            "SaaS"
+          ],
+          "kicker": "Software Asset Management 4.1.9 · Australia · dezembro/2026",
+          "title": "VMware Per Core sem contagem dupla e jobs de SaaS mais rápidos",
+          "rows": [
+            [
+              "O que mudou",
+              "A contagem de hosts na métrica <strong>VMware Per Core</strong> foi corrigida quando o host pertence a mais de um cluster do vCenter: cada host ESX conta uma vez."
+            ],
+            [
+              "Jobs",
+              "Um business rule lento foi otimizado e deixa de atrasar os jobs de SaaS. As tarefas de deduplicação com timeout são marcadas em uma única atualização em lote."
+            ],
+            [
+              "Motivos sem licença",
+              "<strong>Install Conditions Not Met</strong> agora leva à página certa e aparece uma vez só quando vem junto de <strong>No applicable entitlement</strong>."
+            ],
+            [
+              "Relatórios e modelos",
+              "O Software Lifecycle Report compara edições sem diferenciar maiúsculas de minúsculas. O gerador de component models só cria registro com Manufacturer, Product e Name preenchidos."
+            ],
+            [
+              "Por que importa",
+              "Host contado em dobro infla a necessidade de licença de VMware. A nota lista essas correções só na versão da Australia."
+            ]
+          ],
+          "suggestion": "Se você está na Australia, liste os hosts ESX ligados a mais de um cluster e guarde o resultado atual da reconciliação de VMware. Atualize em subprodução, reconcilie e compare. Uma queda na quantidade exigida pode ser só a correção, então documente a diferença antes de negociar com o fornecedor.",
+          "sources": [
+            {
+              "title": "Software Asset Management release notes (Store)",
+              "url": "https://www.servicenow.com/docs/r/store-release-notes/store-rn-itam-software-asset-mgmt.html",
+              "note": "versão 4.1.9, dezembro/2026 (Australia)"
+            }
+          ]
+        },
+        {
+          "module": "secops",
+          "subs": [
+            "IA (Otto)",
+            "Implantação"
+          ],
+          "kicker": "Otto for SAM 14.0.0 · SAM AI Advanced e AI Prime 3.0.0 · dezembro/2026",
+          "title": "IA do SAM vem desativada em instalações novas",
+          "rows": [
+            [
+              "O que mudou",
+              "Em instalações novas do <strong>ServiceNow Otto for SAM</strong> 14.0.0, do <strong>SAM AI Advanced</strong> 3.0.0 e do <strong>SAM AI Prime</strong> 3.0.0, o administrador precisa ativar todas as skills, agentes e workflows de IA antes do uso."
+            ],
+            [
+              "Quem já usa",
+              "Clientes existentes mantêm as ativações atuais."
+            ],
+            [
+              "Doc ainda diverge",
+              "A página de configuração das skills, atualizada em 10/09/2026, ainda diz que elas são ativadas por padrão desde o Zurich Patch 4. Para instalação nova, a nota da Store de dezembro é a mais recente."
+            ],
+            [
+              "Por que importa",
+              "Um projeto novo que conta com a IA ligada de fábrica pode parecer com defeito. Em troca, a governança decide o que entra em produção."
+            ]
+          ],
+          "suggestion": "Inclua a ativação no checklist de implantação: quais skills, quais papéis e quem aprova. Comece por um caso de uso, como a avaliação de candidatos de reclamation, e ligue os demais depois de validar.",
+          "howto": [
+            {
+              "featured": true,
+            "title": "ativar uma skill do Otto for SAM",
+              "release": "Brazil · ServiceNow Otto for SAM",
+              "basis": "Procedimento \"Configuring ServiceNow Otto for Software Asset Management (SAM) skills\" da documentação oficial.",
+              "prereqs": [
+                "Papel <code>admin</code>.",
+                "Plugin ServiceNow Otto for Software Asset Management (<code>sn_now_assist_sam</code>) instalado."
+              ],
+              "path": "All &gt; Now Assist Admin &gt; Skills",
+              "steps": [
+                "Vá em <strong>All &gt; Now Assist Admin &gt; Skills</strong> para abrir a aba de skills do AI Admin Hub.",
+                "Selecione <strong>SAM</strong> no grupo de workflow Technology.",
+                "Na skill desejada, selecione <strong>Activate skill</strong>.",
+                "Em General details, selecione <strong>Save and continue</strong>.",
+                "Em Select display, selecione <strong>Display</strong>, ajuste os papéis se precisar e selecione <strong>Save and continue</strong>.",
+                "Em Review and activate, revise e selecione <strong>Activate</strong>."
+              ],
+              "note": "O papel padrão para ver a skill é <code>sam_user</code>. Este procedimento cobre as skills, não os agentes nem os workflows.",
+              "docUrl": "https://www.servicenow.com/docs/r/it-asset-management/software-asset-management/configure-now-assist-sam.html"
+            }
+          ],
+          "sources": [
+            {
+              "title": "ServiceNow Otto for Software Asset Management (SAM) release notes (Store)",
+              "url": "https://www.servicenow.com/docs/r/store-release-notes/store-rn-itam-now-assist-sam.html",
+              "note": "versão 14.0.0, dezembro/2026"
+            },
+            {
+              "title": "Software Asset Management AI Advanced release notes (Store)",
+              "url": "https://www.servicenow.com/docs/r/store-release-notes/store-rn-itam-sam-ai-advanced.html",
+              "note": "versão 3.0.0"
+            },
+            {
+              "title": "Software Asset Management AI Prime release notes (Store)",
+              "url": "https://www.servicenow.com/docs/r/store-release-notes/store-rn-itam-sam-ai-prime.html",
+              "note": "versão 3.0.0"
+            },
+            {
+              "title": "Configuring ServiceNow Otto for SAM skills",
+              "url": "https://www.servicenow.com/docs/r/it-asset-management/software-asset-management/configure-now-assist-sam.html",
+              "note": "docs oficiais, Brazil"
+            }
+          ]
+        },
+        {
+          "module": "secops",
+          "subs": [
+            "Workspace"
+          ],
+          "kicker": "Software Asset Workspace 12.1.1 e 10.1.2 · dezembro/2026",
+          "title": "Workspace com listas mais flexíveis e consultas mais seguras",
+          "rows": [
+            [
+              "O que mudou",
+              "Em <strong>License operations</strong>, já dá para incluir campos de tabelas relacionadas no layout das listas. O job do software estate, da página Discovered Inventory, ficou mais confiável."
+            ],
+            [
+              "Segurança",
+              "A 12.1.1 reforça as consultas de filtro do workspace e o controle de acesso por papel aos dados de atividade de IA no Activity center. A <strong>10.1.2 (Zurich)</strong> traz o reforço das consultas de filtro e das checagens de acesso."
+            ],
+            [
+              "Usabilidade",
+              "Cada série do widget <strong>License usage over time</strong> tem cor própria no Engineering license overview. Os links do AI activity log abrem em nova aba e podem ser copiados. A tradução dos textos do workspace melhorou."
+            ]
+          ],
+          "suggestion": "Teste com os papéis reais da equipe de SAM, não só com admin: o controle de acesso mudou. Aproveite para levar às listas de License operations campos que hoje exigem exportar para planilha.",
+          "sources": [
+            {
+              "title": "Software Asset Workspace release notes (Store)",
+              "url": "https://www.servicenow.com/docs/r/store-release-notes/store-rn-itam-software-asset-ws.html",
+              "note": "versões 12.1.1 e 10.1.2 (Zurich), dezembro/2026"
+            }
+          ]
+        }
+      ],
+      "notes": "As notas da Store não descrevem as falhas de segurança por trás dos reforços do workspace. A nota da 12.1.1 não informa a família compatível: confira na ficha do app na Store. O SaaS License Management segue na 18.1.1 (Brazil, outubro/2026). O Brazil Patch 4 saiu em 22/12/2026 com 461 correções, e a busca nas notas não achou nenhuma específica de SAM. Os fóruns e o blog de SAM na Community não abriram nesta revisão (página não encontrada), então posts recentes de lá não foram conferidos."
+    },
+    {
       "id": 3,
       "date": "2026-12-09",
       "period": "Brazil Patch 3 (build de 03/12/2026, notas publicadas em 08/12/2026) · Store sem versões novas de SAM desde 05/11/2026",
@@ -379,5 +590,13 @@ window.RADAR = {
       "notes": "Edição de estreia montada a partir das release notes oficiais. O guia de integrações deste módulo entra numa próxima versão."
     }
   ],
-  "events": []
+  "events": [
+    {
+      "date": "2027-05-04",
+      "module": "secops",
+      "title": "Knowledge 2027 (Las Vegas)",
+      "detail": "Conferência anual da ServiceNow, de 4 a 6 de maio de 2027. Inscrição até 8 de janeiro de 2027 tem desconto de até US$ 400.",
+      "url": "https://www.servicenow.com/events/knowledge.html"
+    }
+  ]
 };

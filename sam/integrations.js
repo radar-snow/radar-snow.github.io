@@ -6,7 +6,7 @@ var __SL = __D + "saas-license-management/";
 var __SA = __D + "software-asset-management/";
 var __PROFILE_PATH = "Core UI: All &gt; Software Asset &gt; SaaS License &gt; Direct Integration Profiles · Workspace: License operations &gt; User subscriptions &gt; Direct integration profiles";
 window.RADAR_INT = {
-  "reviewed": "2026-12-16",
+  "reviewed": "2026-12-23",
   "release": "Brazil",
   "tag": "SAM",
   "items": [
@@ -66,6 +66,42 @@ window.RADAR_INT = {
       ],
       "issues": [
         {
+          "added": "2026-12-23",
+          "level": "oficial",
+          "status": "ver KB",
+          "date": "2026-05",
+          "problem": "Com <strong>Download Activity</strong> marcado, a validação da conexão do Microsoft 365 falha quando a API do Power BI responde com erro (por exemplo, 401), mesmo sem Power BI configurado. Os jobs de atividade ficam bloqueados (PRB1911342)",
+          "fix": "A KB diz que o Power BI deveria ser opcional e que esse comportamento, visto desde a Yokohama, não é o pretendido. Ela manda repetir o Validate connection até dar sucesso e remete às KB2343420 e KB2270532 (a KB2270532 exige login; nenhuma das duas foi lida aqui). Para o 401 <code>ServicePrincipalIsNotAllowedByTenantAdminSwitch</code>, a correção é habilitar no Power BI <strong>Allow service principals to use Power BI APIs</strong> ou pôr o service principal em um grupo permitido. <em>Sugestão:</em> veja o status no <code>sys_outbound_http_log</code> e, se não usa Power BI, abra chamado citando o PRB.",
+          "src": {
+            "title": "KB2491069: Troubleshooting SAM - Import M365 User Subscriptions job",
+            "url": "https://support.servicenow.com/kb?id=kb_article_view&sysparm_article=KB2491069"
+          }
+        },
+        {
+          "added": "2026-12-23",
+          "level": "oficial",
+          "status": "resolvido",
+          "date": "2026-05",
+          "problem": "Depois do upgrade de versões anteriores à Yokohama para Yokohama ou Zurich, os jobs do Microsoft 365 e da Adobe falham pedindo para ativar o SaaS License Management, mesmo com o plugin instalado (PRB1864635)",
+          "fix": "A KB aponta validação incorreta do plugin e indica a correção no SaaS License Management <strong>15.0.17</strong>. <em>Sugestão:</em> confira a versão instalada antes de mexer no perfil.",
+          "src": {
+            "title": "KB2491069: Troubleshooting SAM - Import M365 User Subscriptions job",
+            "url": "https://support.servicenow.com/kb?id=kb_article_view&sysparm_article=KB2491069"
+          }
+        },
+        {
+          "added": "2026-12-23",
+          "level": "oficial",
+          "status": "observação",
+          "date": "2026-09",
+          "problem": "O job <strong>SAM - Import M365 User Subscriptions</strong> roda, mas nada muda; ou as assinaturas entram com o campo User vazio",
+          "fix": "Segundo a KB, o job ignora perfis sem <code>\"validate_connection\":\"success\"</code> em <code>custom_properties</code>: é preciso clicar em Validate Connection e ter sucesso. O campo User fica vazio quando o e-mail da Microsoft não bate com o do <code>sys_user</code>. Licença ausente para todos pode ser exclusion rule. <em>Sugestão:</em> confira nessa ordem: validação do perfil, <code>samp_job_log</code>, e-mails e exclusion rules.",
+          "src": {
+            "title": "KB2732924: Technical Deep Dive – SAM - Import M365 User Subscriptions",
+            "url": "https://support.servicenow.com/kb?id=kb_article_view&sysparm_article=KB2732924"
+          }
+        },
+        {
           "added": "2026-12-16",
           "level": "comunidade",
           "status": "contorno",
@@ -119,6 +155,18 @@ window.RADAR_INT = {
         "As assinaturas da Adobe aparecem no Software Asset Management e entram nos relatórios de compliance."
       ],
       "issues": [
+        {
+          "added": "2026-12-23",
+          "level": "oficial",
+          "status": "contorno",
+          "date": "2024-08",
+          "problem": "O job <strong>SAM - Import Adobe User Subscriptions</strong> falha mesmo com o token OAuth gerado; o log mostra <code>SamImportUserSubscriptionsAdobe: Failed to run job</code>",
+          "fix": "A KB identificou o Organization_ID do integration profile sem o sufixo <code>@AdobeOrg</code>. A resolução é incluir <strong>@AdobeOrg</strong> no final. <em>Sugestão:</em> copie o ID completo do lado da Adobe e valide de novo antes de recriar a credencial.",
+          "src": {
+            "title": "KB1700148: Adobe SAM - Import Adobe User Subscriptions job is failing even though the OAUTH generated successfully",
+            "url": "https://support.servicenow.com/kb?id=kb_article_view&sysparm_article=KB1700148"
+          }
+        },
         {
           "added": "2026-12-09",
           "level": "comunidade",
