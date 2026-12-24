@@ -4,6 +4,104 @@ var D = "https://www.servicenow.com/docs/r/";
 window.RADAR = {
   editions: [
     {
+      id: 3,
+      date: "2026-12-24",
+      period: "10/12 a 24/12/2026",
+      summary: [
+        { tag: "upgrade", module: "warn", html: "<strong>IA desligada por padrão:</strong> desde a versão de dezembro/2026, skills e agentes de IA dos apps de SPM vêm OFF. O que já está em uso continua ligado." },
+        { tag: "demandas", module: "secops", html: "<strong>MCP for SPM 1.8.0:</strong> criar, atualizar e consultar demandas conversando com um assistente de IA, com checagem de demandas parecidas." },
+        { tag: "CWM", module: "warn", html: "<strong>Story points de sprint:</strong> scrum tasks não entram mais na soma. Sprints antigos só são corrigidos com um job manual." },
+        { tag: "agile", module: "secops", html: "<strong>EAP:</strong> substates e limites de WIP mostram onde o trabalho está parado no Planning board." }
+      ],
+      items: [
+        {
+          module: "secops", subs: ["IA (Otto)", "Portfolio Planning", "PPM", "Recursos", "Agile"],
+          kicker: "Release de dezembro/2026 · vários apps de SPM",
+          title: "Skills de IA do SPM passam a vir desligadas por padrão",
+          rows: [
+            ["O que mudou", "As release notes dizem que, a partir da versão de dezembro/2026, muitos ativos de IA (skills de IA generativa, AI agents, agentic workflows e AI specialists) ficam <strong>OFF por padrão</strong>. Os que você usa ativamente <strong>continuam ON</strong> depois do upgrade."],
+            ["Onde vale", "<ul><li><strong>Portfolio Planning 8.20.0:</strong> skills do Next Experience for Demand Management.</li><li><strong>Strategic Planning 4.20.1:</strong> demandas, product feedback e Enterprise Agile Planning (EAP).</li><li><strong>Project Workspace 7.8.0:</strong> skills do workspace.</li><li><strong>Resource Management Workspace 15.11.10</strong> (número como está na release note; a anterior é 5.11.1): skills do Resource finder.</li><li><strong>Collaborative Work Management 11.0.2:</strong> as nove skills de IA generativa.</li></ul>"],
+            ["Onde ligar", "Skills: <strong>AI Admin Hub</strong>. AI agents, agentic workflows e AI specialists: <strong>AI Agent Studio</strong>."],
+            ["Também na 7.8.0", "A home do Project Workspace ganhou o seletor <strong>Select a layout</strong>, com as visões List e Gallery. Ele substitui os ícones de grade e lista."]
+          ],
+          suggestion: "Antes do upgrade, liste as skills de SPM ativas e quem usa cada uma. Depois, confira a lista no AI Admin Hub. Em instância nova ou em skill nunca usada, inclua a ativação no plano de implantação: sem ela, o usuário procura o recurso na tela e não encontra.",
+          howto: [
+            { featured: true, title: "ativar uma skill de IA do SPM no AI Admin Hub", release: "Brazil · Enterprise Agile Planning",
+              basis: "Procedimento \"Activate ServiceNow Otto skills for EAP\" da documentação oficial, atualizado em 14/12/2026.",
+              prereqs: ["ServiceNow Otto for Strategic Portfolio Management instalado.", "Role <code>sn_nowassist_admin.nsa_admin</code> ou <code>admin</code>."],
+              path: "Admin &gt; AI Admin Hub &gt; AI Skills &gt; Technology &gt; SPM",
+              steps: ["Vá em <strong>Admin &gt; AI Admin Hub</strong> e selecione <strong>AI Skills</strong>.", "No painel de navegação, selecione <strong>Technology &gt; SPM</strong>.", "No card da skill, selecione <strong>Activate</strong>.", "Revise os campos de entrada. Use <strong>Save and continue</strong> para avançar em cada etapa.", "Defina o gatilho: <strong>Automatic</strong> (sem ação do usuário) ou <strong>User trigger</strong>.", "Defina e revise os acessos dos usuários.", "Escolha onde a skill aparece (ex.: <strong>In-product desktop</strong>) e, ao lado do botão Display, as roles que podem usá-la.", "Revise a configuração e selecione <strong>Activate</strong>."],
+              note: "As etapas variam por skill, e algumas podem não aparecer. O agentic workflow Create stories não é uma skill: ele é ativado no AI Agent Studio.",
+              docUrl: D + "it-business-management/enterprise-agile-planning/activate-ai-skills-eap.html" }
+          ],
+          sources: [
+            { title: "Portfolio Planning release notes", url: RN + "portfolio-planning-rn.html", note: "docs oficiais, versão 8.20.0" },
+            { title: "Strategic Planning release notes", url: RN + "strategic-planning-rn.html", note: "docs oficiais, versão 4.20.1" },
+            { title: "Project Workspace release notes", url: RN + "spm-project-workspace-rn.html", note: "docs oficiais, versão 7.8.0" },
+            { title: "Resource Management Workspace release notes", url: RN + "resource-management-workspace-rn.html", note: "docs oficiais, versão 15.11.10" },
+            { title: "Collaborative Work Management (CWM) release notes", url: RN + "spm-cwm-rn.html", note: "docs oficiais, versão 11.0.2" },
+            { title: "Activate ServiceNow Otto skills for EAP", url: D + "it-business-management/enterprise-agile-planning/activate-ai-skills-eap.html", note: "docs oficiais, atualizado em 14/12/2026" }
+          ]
+        },
+        {
+          module: "secops", subs: ["Demandas", "IA (Otto)"],
+          kicker: "MCP for Strategic Portfolio Management · versão 1.8.0",
+          title: "Criar e acompanhar demandas conversando com um assistente de IA",
+          rows: [
+            ["O que mudou", "O servidor MCP de SPM ganhou ferramentas de demanda. O usuário descreve a ideia no chat ou compartilha um documento. O assistente preenche os campos, mostra uma prévia e, após a confirmação, cria a demanda em <strong>Draft</strong>, com número e link."],
+            ["Ferramentas", "<ul><li><strong>Get Demands:</strong> busca por número, texto, demandas próprias ou campos (não busca por data).</li><li><strong>Get Similar Demands:</strong> procura demandas parecidas, sem mostrar nota de similaridade.</li><li><strong>Get Demand Work Notes and Comments:</strong> lê comentários e, com acesso, work notes.</li><li><strong>Create Demand:</strong> só o título é obrigatório.</li><li><strong>Update Demand:</strong> altera campos, com prévia antes de salvar.</li></ul>"],
+            ["Acesso", "<strong>Qualquer usuário</strong> pode usar o Create Demand. As outras ferramentas de demanda exigem no mínimo <code>it_demand_user</code>. O assistente só mostra e altera demandas a que o usuário tem acesso."],
+            ["Limites", "<ul><li>A demanda não passa pelo formulário do Service Catalog: as <strong>notificações e o roteamento dele não rodam</strong>. As business rules de demanda continuam valendo.</li><li>O assistente não anexa arquivos, não muda o estado da demanda e não atualiza demandas em Rejected ou Completed.</li></ul>"]
+          ],
+          suggestion: "Serve bem para quem já escreve a ideia em um documento e desiste no formulário. Antes de liberar, resolva dois pontos: quem faz a triagem das demandas em Draft que chegam sem o roteamento do catálogo, e se o Create Demand deve mesmo ficar aberto a todos.",
+          sources: [
+            { title: "MCP for Strategic Portfolio Management release notes", url: RN + "mcp-for-spm-rn.html", note: "docs oficiais, versão 1.8.0" },
+            { title: "Conversational demand management using MCP for SPM", url: D + "it-business-management/strategic-planning/conversational-demand-creation-mcp.html", note: "docs oficiais, atualizado em 07/12/2026" },
+            { title: "Raising and tracking a demand with an AI assistant", url: D + "it-business-management/strategic-planning/raising-tracking-demand-ai-assistant.html", note: "docs oficiais, atualizado em 07/12/2026" },
+            { title: "Components installed with MCP for SPM", url: D + "it-business-management/installed-with-mcp-for-spm.html", note: "docs oficiais, roles por ferramenta" }
+          ]
+        },
+        {
+          module: "secops", subs: ["Agile"],
+          kicker: "Collaborative Work Management · job pós-upgrade",
+          title: "Sprints do CWM: scrum tasks saem da soma de story points",
+          rows: [
+            ["O que mudou", "Antes, os pontos das scrum tasks eram somados aos da story nos campos <strong>Estimated story points</strong> e <strong>Actual story points</strong> do sprint. Agora não são mais. Sprints anteriores ao upgrade mantêm o total antigo até você rodar o job <strong>Recalculate story point excluding scrum task</strong>."],
+            ["O que o job corrige", "<ul><li>Sprints em Planning: o Estimated story points.</li><li>Sprints em Current ou Completed: o Actual story points.</li><li>O estimado de sprints já iniciados ou concluídos <strong>não muda</strong>, porque o valor comprometido no início não pode ser reconstruído.</li></ul>"]
+          ],
+          suggestion: "Se os times pontuam scrum tasks, avise antes de rodar: o realizado de sprints antigos pode cair, e o estimado não. Guarde os números atuais para explicar a diferença em comparações de velocity.",
+          howto: [
+            { title: "recalcular os story points dos sprints do CWM", release: "Brazil · Collaborative Work Management",
+              basis: "Procedimento do job \"Recalculate story point excluding scrum task\" da documentação oficial, atualizado em 10/12/2026.",
+              prereqs: ["Role <code>admin</code>.", "Collaborative Work Management já atualizado."],
+              path: "All &gt; System Definition &gt; Scheduled Jobs",
+              steps: ["Vá em <strong>All &gt; System Definition &gt; Scheduled Jobs</strong>.", "Filtre pelo campo Name e abra <strong>Recalculate story point excluding scrum task</strong>.", "Na mensagem sobre o escopo da aplicação, selecione a opção para editar o registro em Collaborative Work Management.", "Marque <strong>Active</strong>.", "Selecione <strong>Execute Now</strong>. O job roda uma vez."],
+              note: "O job vem inativo e pode ser executado mais de uma vez. O system log registra quantos sprints foram processados e atualizados.",
+              docUrl: D + "it-business-management/collaborative-work-management/cwm-recalculate-sprint-story-points-job.html" }
+          ],
+          sources: [
+            { title: "Recalculate story point excluding scrum task (CWM)", url: D + "it-business-management/collaborative-work-management/cwm-recalculate-sprint-story-points-job.html", note: "docs oficiais, atualizado em 10/12/2026" }
+          ]
+        },
+        {
+          module: "secops", subs: ["Agile"],
+          kicker: "Enterprise Agile Planning · Strategic Planning 4.20.0",
+          title: "Substates e limites de WIP no Planning board",
+          rows: [
+            ["O que é", "<ul><li><strong>Substates:</strong> cada time divide um estado da story em etapas próprias (ex.: Code review dentro de Work in progress). O board mostra uma lane por substate. O estado da story continua o mesmo para todos os times.</li><li><strong>Limites de WIP:</strong> a lane mostra a contagem e o limite (ex.: 3/5). Fica âmbar no limite e vermelha acima dele. O limite nunca bloqueia a movimentação.</li></ul>"],
+            ["Quem configura", "O scrum master, em <strong>Team Settings</strong>: aba <strong>Substates</strong> e aba <strong>Kanban WIP limits</strong>. Cada time define os seus."],
+            ["Contexto", "O recurso é da versão 4.20.0, já citada na edição nº 1 pelo calendário fiscal. Entra agora porque não tinha sido coberto; a página de substates foi atualizada em 14/12."]
+          ],
+          suggestion: "Comece pela etapa em que o trabalho mais espera, em geral revisão ou homologação. Um substate e um limite de WIP já mostram a fila na daily, sem mudar os estados que alimentam os relatórios.",
+          sources: [
+            { title: "Strategic Planning release notes", url: RN + "strategic-planning-rn.html", note: "docs oficiais, versão 4.20.0" },
+            { title: "Substates in EAP", url: D + "it-business-management/enterprise-agile-planning/substates-in-eap.html", note: "docs oficiais, atualizado em 14/12/2026" }
+          ]
+        }
+      ],
+      notes: "A versão de dezembro/2026 trouxe release notes novas para Portfolio Planning, Strategic Planning, Project Workspace, Resource Management Workspace, CWM e MCP for SPM. Não havia versão de dezembro nas páginas de PPM, Goal Framework for SPM, Enterprise-Wide Deployment e Export to PowerPoint. A listagem de artigos de SPM na Community não pôde ser aberta nesta edição, então pode haver posts recentes não cobertos."
+    },
+    {
       id: 2,
       date: "2026-12-10",
       period: "14/11 a 10/12/2026",
