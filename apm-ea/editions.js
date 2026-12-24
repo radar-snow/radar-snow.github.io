@@ -4,6 +4,69 @@ var D = "https://www.servicenow.com/docs/r/";
 window.RADAR = {
   editions: [
     {
+      id: 3,
+      date: "2026-12-24",
+      period: "17 a 24 de dezembro de 2026",
+      summary: [
+        { tag: "ação", module: "warn", html: "<strong>IA desligada por padrão (Brazil Patch 4):</strong> skills, agentes e agentic workflows do ServiceNow Otto for EA passam a vir desligados. O que já está em uso ativo continua ligado após o upgrade." },
+        { tag: "Store", module: "secops", html: "<strong>ServiceNow Otto for EA 7.7.1:</strong> traz a mesma mudança pela Store. Um administrador precisa ligar cada recurso." },
+        { tag: "Store", module: "secops", html: "<strong>EA Workspace 10.1.6:</strong> corrige a aba Lifecycle Timelines da aplicação de negócio e esconde o botão Ask Otto quando o agente está inativo." },
+        { tag: "agenda", module: "secops", html: "<strong>EA Vision Series em 18 de março de 2027:</strong> roadmap, caso de cliente e perguntas ao time de produto." }
+      ],
+      items: [
+        {
+          module: "secops", subs: ["IA (Otto)", "Upgrade"], alert: true,
+          kicker: "ServiceNow Otto for EA · Brazil Patch 4 · Store 7.7.1",
+          title: "Recursos de IA do EA passam a vir desligados por padrão",
+          rows: [
+            ["O que mudou", "A partir da release de dezembro de 2026, as skills de IA generativa, os agentes de IA e os agentic workflows do Enterprise Architecture vêm desligados. O administrador escolhe o que ligar. A mudança está no Brazil Patch 4 e na versão 7.7.1 do ServiceNow Otto for EA na Store."],
+            ["O que é afetado", "<strong>Skills:</strong> ADR doc summarization, Business application insights, Refine text, Diagram change analysis e Create diagram from image. <strong>Agentes e workflows:</strong> Enterprise Architecture query agent, Enterprise architecture diagrams AI agent e o workflow Generate enterprise architecture diagram."],
+            ["Quem já usa", "Segundo as release notes, os recursos de IA em uso ativo continuam ligados depois do upgrade."],
+            ["Por que importa", "Com a skill desligada, as opções que dependem dela somem do Enterprise Architecture Workspace, como <strong>Compare versions</strong> e <strong>Import image</strong>. O usuário pode achar que é defeito. Para usar Create diagram from image, também é preciso ligar a skill ServiceNow AI Lens."],
+            ["Onde ligar", "Skills no <strong>AI Admin Hub</strong>; agentes e agentic workflows no <strong>AI Agent Studio</strong>."]
+          ],
+          suggestion: "Antes do upgrade, anote quais skills, agentes e workflows de EA estão ligados e quem usa cada um. Depois, compare com a lista e ligue só o que tem dono e caso de uso. Avise os arquitetos de que um botão ausente pode ser recurso desligado, não erro.",
+          howto: [
+            { featured: true, title: "ativar os agentes de IA e os agentic workflows do EA", release: "Brazil",
+              basis: "Procedimento \"Activate ServiceNow Otto for Enterprise Architecture (EA) AI agents and agentic workflows\" da documentação oficial.",
+              prereqs: ["Role <code>sn_aia.admin</code>.", "Plugin ServiceNow Otto for Enterprise Architecture (EA) instalado.", "Licença que inclua os agentes e workflows (a doc avisa que o acesso depende da licença)."],
+              path: "All &gt; AI Agent Studio &gt; Agentic Solutions",
+              steps: [
+                "Vá em All &gt; AI Agent Studio &gt; Agentic Solutions e abra a aba <strong>AI agents</strong>.",
+                "Filtre a lista: Field <strong>Display name</strong>, Operator <strong>contains</strong>, Value <code>Enterprise</code>. Selecione <strong>Apply</strong>.",
+                "Abra o agente <strong>Enterprise Architecture Explorer for Analysis and Queries</strong> e selecione <strong>Activate</strong>. Repita com o <strong>Enterprise architecture diagrams AI agent</strong>, se for usar diagramas.",
+                "No painel de navegação, selecione <strong>Agentic solutions</strong> e abra a aba <strong>Agentic workflows</strong>.",
+                "Filtre por Field <strong>Name</strong>, Operator <strong>contains</strong>, Value <code>Enterprise</code> e selecione <strong>Apply</strong>.",
+                "Abra o workflow <strong>Enterprise Architecture Explorer Query Agent</strong> e selecione <strong>Activate</strong>. Repita com o <strong>Generate enterprise architecture diagram</strong>, se for o caso.",
+                "Recarregue a página inicial do Enterprise Architecture Workspace e confirme que o botão <strong>Ask Otto</strong> aparece."
+              ],
+              note: "Ativar o workflow não ativa o agente: os dois precisam estar ativos. O cartão do workflow não mostra o status; se o botão Activate aparece na página dele, está inativo. As skills são ligadas em outro lugar, no AI Admin Hub.",
+              docUrl: D + "application-portfolio-management/activate-ea-ai-agents-workflows.html" }
+          ],
+          sources: [
+            { title: "Enterprise Architecture release notes · Brazil Patch 4", url: RN + "enterprise-architecture-rn.html", note: "docs oficiais" },
+            { title: "ServiceNow Otto for Enterprise Architecture (EA) release notes (Store)", url: D + "store-release-notes/store-itbm-rn-now-assist-ea.html", note: "docs oficiais" },
+            { title: "Activate AI agents and agentic workflows", url: D + "application-portfolio-management/activate-ea-ai-agents-workflows.html", note: "docs oficiais" },
+            { title: "Configure ServiceNow Otto for Enterprise Architecture (EA)", url: D + "application-portfolio-management/configure-now-assist-ea.html", note: "docs oficiais · skills" }
+          ]
+        },
+        {
+          module: "secops", subs: ["Upgrade"],
+          kicker: "Enterprise Architecture Workspace · Store 10.1.6",
+          title: "EA Workspace 10.1.6 corrige a linha do tempo da aplicação e o botão Ask Otto",
+          rows: [
+            ["O que mudou", "A versão 10.1.6 (dezembro de 2026) traz duas correções. A aba <strong>Lifecycle Timelines</strong> da aplicação de negócio não mostra mais uma grade vazia com uma única barra: agora lista a aplicação e os application services relacionados, com uma barra para cada um. E o botão <strong>Ask Otto</strong> da página inicial só aparece quando o Enterprise Architecture Explorer Query Agent está ativo."],
+            ["Por que importa", "A linha do tempo volta a servir para comparar o ciclo de vida da aplicação com o dos serviços dela. Já o sumiço do botão Ask Otto pode ser esperado: veja se o agente está ativo antes de abrir chamado."]
+          ],
+          suggestion: "Depois de atualizar, abra uma aplicação com vários application services e confira se todos aparecem na aba Lifecycle Timelines. Se faltar algum, revise as relações e as datas de ciclo de vida.",
+          sources: [
+            { title: "Enterprise Architecture Workspace release notes (Store)", url: D + "store-release-notes/store-itbm-rn-enterprise-architecture-workspace.html", note: "docs oficiais" }
+          ]
+        }
+      ],
+      notes: "Outras versões de dezembro na Store, sem função nova: Enterprise Architecture - Prime 1.0.2 e Advanced 1.0.2 (compatibilidade com versões mais novas dos apps exigidos) e Impact Value Management - APM 4.0.2 (app de coleta de dados migrado para o ServiceNow Fluent; compatível com Australia e Brazil). MCP for EA segue na 2.0.2. As release notes não informam o dia exato do Patch 4."
+    },
+    {
       id: 2,
       date: "2026-12-17",
       period: "14 de novembro a 17 de dezembro de 2026",
@@ -124,5 +187,7 @@ window.RADAR = {
       notes: "Edição de estreia montada a partir das release notes oficiais de Enterprise Architecture (antigo Application Portfolio Management) da família Brazil. O guia de integrações deste módulo entra numa próxima versão."
     }
   ],
-  events: []
+  events: [
+    { date: "2027-03-18", module: "secops", title: "2027 March EA Vision Series", detail: "Visão de produto e roadmap de Enterprise Architecture, caso de cliente e perguntas ao vivo. Sessão Americas/EMEA às 8h PT (12h de Brasília). Há sessões para ANZ e Ásia em 19 de março.", url: "https://www.servicenow.com/community/enterprise-architecture-articles/register-today-2027-march-ea-vision-series-roadmap-customer/ta-p/3626612" }
+  ]
 };
