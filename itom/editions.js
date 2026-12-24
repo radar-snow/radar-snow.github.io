@@ -4,6 +4,235 @@ var D = "https://www.servicenow.com/docs/r/";
 window.RADAR = {
   editions: [
     {
+      id: 5,
+      date: "2026-12-24",
+      period: "18 a 24 de dezembro de 2026 (inclui a leva de dezembro da Store, publicada na doc em 17/12)",
+      summary: [
+        { tag: "Discovery", module: "secops", html: "<strong>Oracle Wallet central:</strong> com Patterns 1.37.0 e Visibility Content 6.36.0, um único wallet no MID Server atende o discovery de vários bancos Oracle em Linux e UNIX." },
+        { tag: "Discovery", module: "secops", html: "<strong>Patterns 1.37.0:</strong> descobre AWS Outposts e OCI Exadata. Atenção: Oracle HTTP Server e TNS Listener mudam de tabela no CMDB." },
+        { tag: "ação", module: "warn", html: "<strong>SG-Qualys 2.2.0:</strong> o import agendado deixa de aposentar CIs que ainda estavam em operação, como Linux Servers. Vale revisar o que foi marcado como Retired." },
+        { tag: "IA", module: "secops", html: "<strong>IA desligada por padrão:</strong> desde dezembro, skills e agentes de ITOM vêm desativados para clientes novos, e o AIOps AI Specialist só atua com todos ligados." },
+        { tag: "CMDB", module: "secops", html: "<strong>CMDB Workspace 9.8.0:</strong> novo dashboard Exposure Snapshot mostra dispositivos sem agente e software com CVE explorada, por ora só em data centers comerciais dos EUA." }
+      ],
+      items: [
+        {
+          module: "secops", subs: ["Discovery"],
+          kicker: "Central Oracle Wallet · Patterns 1.37.0 e Visibility Content 6.36.0 (Store, dez/2026)",
+          title: "Tutorial: um Oracle Wallet central no MID Server para todos os bancos",
+          rows: [
+            ["O que mudou", "O Discovery pode rodar as consultas SQL no host do MID Server e autenticar em cada banco com um único Oracle Wallet. Até aqui, o wallet precisava existir em cada host de banco."],
+            ["Limites", "<ul><li>O MID Server precisa rodar em Windows; os bancos, em Linux ou UNIX.</li><li>Só um método de wallet pode ficar ligado por vez: central ou no host do banco.</li><li>Todo MID Server que possa rodar discovery de Oracle precisa do mesmo wallet, do mesmo <code>tnsnames.ora</code> e do mesmo Oracle client.</li><li>O MID Server precisa alcançar cada listener Oracle, além do SSH até o host.</li><li>Os padrões de Oracle option extension não suportam o wallet central e continuam exigindo credencial aplicativa.</li></ul>"],
+            ["Por que importa", "A troca de senha passa a exigir atualização em cada MID Server, e não em cada host de banco. As credenciais continuam fora da instância."]
+          ],
+          suggestion: "Se você ligou o wallet por host após a edição nº 4, compare o esforço antes de trocar: o central compensa com muitos bancos e poucos MID Servers. Valide antes, com o time de rede, a liberação do MID Server até os listeners.",
+          howto: [
+            {
+              featured: true,
+              title: "Ativar o Oracle Wallet central no MID Server",
+              release: "Patterns 1.37.0 e Visibility Content 6.36.0; para Oracle GLAS, Data Collection for Oracle GLAS 1.16.0",
+              basis: "Páginas oficiais \"Enable central Oracle Wallet authentication\", \"Set the central Oracle Wallet folder\" e \"Set the SQL*Plus path\" (Brazil, atualizadas em 2/12/2026).",
+              prereqs: [
+                "Papel <code>discovery_admin</code>.",
+                "Wallet central configurado no host Windows do MID Server (KB3237162, Now Support), com <code>cwallet.sso</code> e <code>tnsnames.ora</code> na pasta.",
+                "Oracle client com <code>sqlplus.exe</code> instalado no host do MID Server.",
+                "Propriedade <code>glide.discovery.oracle_wallet_authentication</code> igual a <code>false</code>."
+              ],
+              path: "All &gt; filtro de navegação &gt; sys_properties.list",
+              steps: [
+                "Selecione <strong>All</strong>, digite <code>sys_properties.list</code> no filtro de navegação e pressione Enter.",
+                "Na coluna Name, procure e abra <code>glide.discovery.central_oracle_wallet_authentication</code>.",
+                "No campo Value, informe <code>true</code> e selecione <strong>Update</strong>.",
+                "Abra <code>glide.discovery.central_oracle_wallet_location</code>, informe o caminho completo da pasta do wallet (ex.: <code>D:\\oracle\\wallet</code>) e selecione <strong>Update</strong>.",
+                "Abra <code>glide.discovery.central_oracle_sqlplus_path</code>, informe o caminho completo do <code>sqlplus.exe</code> e selecione <strong>Update</strong>.",
+                "Rode o Discovery para aplicar as mudanças."
+              ],
+              note: "Sem a pasta e o caminho do SQL*Plus definidos, o Discovery procura os arquivos em todas as unidades do host, o que pode demorar. Caminhos de rede e relativos não são aceitos. Para desligar, volte a primeira propriedade para <code>false</code>.",
+              docUrl: D + "it-operations-management/discovery-and-service-mapping-patterns/enable-central-oracle-wallet.html"
+            }
+          ],
+          sources: [
+            { title: "Oracle Wallet authentication for database discovery", url: D + "it-operations-management/discovery-and-service-mapping-patterns/oracle-wallet-authentication.html", note: "docs oficiais (Brazil, 30/11/2026)" },
+            { title: "Enable central Oracle Wallet authentication", url: D + "it-operations-management/discovery-and-service-mapping-patterns/enable-central-oracle-wallet.html", note: "docs oficiais" },
+            { title: "Set the central Oracle Wallet folder", url: D + "it-operations-management/discovery-and-service-mapping-patterns/set-central-wallet-folder.html", note: "docs oficiais" },
+            { title: "Set the SQL*Plus path", url: D + "it-operations-management/discovery-and-service-mapping-patterns/set-central-wallet-sqlplus-path.html", note: "docs oficiais" }
+          ]
+        },
+        {
+          module: "secops", subs: ["Discovery", "Service Mapping", "CMDB"],
+          kicker: "Discovery and Service Mapping Patterns 1.37.0 e CMDB CI Class Models 1.96.4 (Store, dez/2026)",
+          title: "Patterns 1.37.0 descobre AWS Outposts e OCI Exadata e muda CIs Oracle de tabela",
+          rows: [
+            ["O que mudou", "<ul><li><strong>AWS Outposts:</strong> descobre Outposts, sites e equipamentos, ligados às VMs, ao storage, às subnets e aos bancos hospedados neles.</li><li><strong>OCI Exadata:</strong> descobre infraestrutura, database servers, clusters, nós, DB homes e instâncias de banco.</li><li><strong>Class Models 1.96.4:</strong> traz as classes de CI para Outposts e Exadata, e o atributo Infrastructure Hosting Type em VM Object (Cloud, On-Prem, Hybrid ou Unknown).</li></ul>"],
+            ["O que muda no comportamento", "<ul><li>O padrão Oracle HTTP Server passa a gravar em <code>cmdb_ci_web_server</code>, e não mais em <code>cmdb_ci_appl</code>. Ele também exige permissão de leitura do executável e da versão.</li><li>O Oracle TNS Listener passa a gravar em <code>cmdb_ci_db_ora_listener</code>, e não mais em <code>cmdb_ci_appl</code>.</li><li>DB homes e bancos Exadata só vão para as classes novas com <code>sn_itom_pattern.oci_exadata_use_exadata_db_classes</code> em <code>true</code>. O padrão é <code>false</code>.</li></ul>"],
+            ["Correções de destaque", "<ul><li>O padrão \"Azure - Virtual Machine (LP)\" apagava relacionamentos válidos entre VM e interface de rede em payloads com várias páginas (PRB2083737).</li><li>O \"Oracle - HTTP Server\" criava CIs duplicados (PRB2093077).</li><li>O discovery de OCI podia causar falta de memória e reinício de nós da instância (PRB2099147).</li><li>Tags alteradas em VMs de scale sets do Azure ficavam duplicadas (PRB2079209).</li></ul>"],
+            ["Por que importa", "Relatórios, regras e grupos que filtram Application podem deixar de enxergar os CIs de Oracle HTTP Server e TNS Listener depois do upgrade."]
+          ],
+          suggestion: "Antes de atualizar, liste relatórios, business rules e service maps que consultam <code>cmdb_ci_appl</code> para produtos Oracle. No Exadata, decida cedo sobre a propriedade: a doc avisa que, ao voltar para <code>false</code>, os campos que só existem nas classes novas são removidos.",
+          howto: [
+            {
+              title: "Usar as classes dedicadas de Exadata",
+              release: "Discovery and Service Mapping Patterns 1.37.0 ou superior",
+              basis: "Página oficial \"Use dedicated Exadata classes\" (Brazil, atualizada em 18/11/2026).",
+              prereqs: ["Papel <code>discovery_admin</code>."],
+              path: "All &gt; filtro de navegação &gt; sys_properties.list",
+              steps: [
+                "Selecione <strong>All</strong>, digite <code>sys_properties.list</code> no filtro de navegação e pressione Enter.",
+                "Na coluna Name, procure e abra <code>sn_itom_pattern.oci_exadata_use_exadata_db_classes</code>.",
+                "No campo Value, informe <code>true</code>.",
+                "Selecione <strong>Update</strong>.",
+                "Rode o Discovery de novo ou espere a execução agendada."
+              ],
+              note: "O discovery seguinte leva para as classes novas tanto os CIs novos quanto os existentes.",
+              docUrl: D + "it-operations-management/discovery-and-service-mapping-patterns/set-oracle-exadata-db-classes.html"
+            }
+          ],
+          sources: [
+            { title: "Discovery and Service Mapping Patterns release notes · versão 1.37.0", url: D + "store-release-notes/store-rn-itom-patterns.html", note: "Store release notes" },
+            { title: "CMDB CI Class Models release notes · versão 1.96.4", url: D + "store-release-notes/store-rn-itom-cmdb-class-models.html", note: "Store release notes" },
+            { title: "AWS Outpost pattern-based discovery", url: D + "it-operations-management/discovery-and-service-mapping-patterns/aws-outpost-pattern.html", note: "docs oficiais" },
+            { title: "Use dedicated Exadata classes", url: D + "it-operations-management/discovery-and-service-mapping-patterns/set-oracle-exadata-db-classes.html", note: "docs oficiais" }
+          ]
+        },
+        {
+          module: "secops", subs: ["CMDB"],
+          kicker: "Service Graph Connector for Qualys · versão 2.2.0 (Store, dez/2026)",
+          title: "SG-Qualys 2.2.0 para de aposentar CIs que ainda estão em operação",
+          rows: [
+            ["O que mudou", "O import agendado SG-Qualys-Asset não roda mais o script de pós-importação. Esse script marcava como aposentados CIs ainda operacionais, como Linux Servers."],
+            ["Por que importa", "CI aposentado por engano some de relatórios, de escopos de mudança e de análises de impacto. A release note não fala em restauração automática dos CIs já afetados."]
+          ],
+          suggestion: "Atualize o conector e procure servidores com status Retired que ainda recebem dados de outra fonte, como Discovery ou ACC. Corrija o status deles e avalie se algum processo dependia da aposentadoria automática.",
+          sources: [
+            { title: "Service Graph Connector for Qualys release notes · versão 2.2.0", url: D + "store-release-notes/store-platcap-rn-service-graph-connector-qualys.html", note: "Store release notes" }
+          ]
+        },
+        {
+          module: "secops", subs: ["AIOps", "IA (Otto)"],
+          kicker: "Otto for ITOM 2.10.5, AIOps Experience 27.2.84 e AIOps LEAP 4.4.3 (Store, dez/2026)",
+          title: "IA de ITOM passa a vir desligada; AI Specialist consulta ferramentas de observabilidade",
+          rows: [
+            ["O que mudou", "<ul><li><strong>Desligado por padrão:</strong> skills e agentes de IA vêm desativados para clientes novos.</li><li><strong>AIOps LEAP:</strong> os recursos de IA só ligam com consentimento na ativação do LEAP installer. Automation Projects também pedem consentimento para iniciar a análise.</li><li><strong>Onboarding do AI Specialist:</strong> avisa quais skills estão desligadas e como pedir a ativação ao administrador. As ações ficam bloqueadas até lá.</li><li><strong>Observabilidade:</strong> o AI Specialist pode buscar impacto e causa raiz em ferramentas de terceiros durante a investigação.</li><li><strong>Alert Automation:</strong> recomendações de agrupamento proativo não são mais geradas sozinhas na instalação do plugin.</li></ul>"],
+            ["Quem já usa IA", "As release notes de Cryptographic Asset Compliance 1.1.4, também de dezembro, dizem que os recursos de IA em uso ativo continuam ligados depois do upgrade."],
+            ["Por que importa", "Em instalações novas, o AI Specialist não funciona só com o plugin instalado. A doc diz que ele exige todos os agentes e skills habilitados, e que só um system admin pode fazer isso."]
+          ],
+          suggestion: "Inclua a ativação de skills e agentes no plano de implantação, com responsável e aprovação de governança de IA. Depois do upgrade, confira no ambiente de teste quais continuam ativos.",
+          howto: [
+            {
+              title: "Habilitar os agentes e skills do AIOps AI Specialist",
+              release: "Família Brazil",
+              basis: "Página oficial \"Configure AIOps AI Specialist\" (Brazil, atualizada em 23/12/2026).",
+              prereqs: [
+                "Papel <code>evt_mgmt_admin</code> para abrir a página; só um system admin habilita agentes e skills.",
+                "Plugin AIOps AI Specialist (<code>sn_ai_aiops_force</code>), ITOM AIOps e ServiceNow Otto for ITOM instalados.",
+                "Estar na página Configure IT Operations Management."
+              ],
+              path: "Configuration Summary &gt; Event Management &gt; Platform foundations",
+              steps: [
+                "Acesse <strong>Configuration Summary &gt; Event Management &gt; Platform foundations</strong> e expanda <strong>Platform foundations</strong>.",
+                "Selecione <strong>Configure AIOps AI Specialist</strong>.",
+                "Revise os agentes e skills que o especialista usa.",
+                "Se você é system admin, selecione <strong>Enable all</strong>; se não, selecione <strong>Create task</strong> para pedir a ativação.",
+                "Com tudo habilitado, selecione <strong>Mark as configured</strong>.",
+                "Selecione <strong>Onboard AI Specialist</strong> e revise os grupos de atribuição e papéis.",
+                "Para concluir, selecione <strong>Mark as configured</strong>."
+              ],
+              note: "Não é possível habilitar só parte dos agentes e skills. Habilitá-los não adiciona o especialista ao time.",
+              docUrl: D + "it-operations-management/event-management/conf-console-ai-specialist.html"
+            }
+          ],
+          sources: [
+            { title: "ServiceNow Otto for ITOM release notes · versão 2.10.5", url: D + "store-release-notes/store-rn-itom-now-assist-itom.html", note: "Store release notes" },
+            { title: "AIOps Experience release notes · versão 27.2.84", url: D + "store-release-notes/store-rn-itom-aiops-experience.html", note: "Store release notes" },
+            { title: "AIOps LEAP release notes · versão 4.4.3", url: D + "store-release-notes/store-rn-itom-aiops-leap.html", note: "Store release notes" },
+            { title: "Cryptographic Asset Compliance release notes · versão 1.1.4", url: D + "store-release-notes/store-rn-itom-cryptographic-asset-compliance.html", note: "Store release notes" },
+            { title: "Configure observability tool connections for ITOM AI", url: D + "it-operations-management/configure-integration-agents-for-now-assist.html", note: "docs oficiais (Brazil, 11/12/2026)" }
+          ]
+        },
+        {
+          module: "secops", subs: ["CMDB"],
+          kicker: "CMDB Workspace · versão 9.8.0 (Store, dez/2026)",
+          title: "Exposure Snapshot mostra no CMDB Workspace o que está sem agente e o que tem CVE",
+          rows: [
+            ["O que mudou", "<ul><li><strong>Dispositivos sem agente:</strong> computadores sem proteção ou gestão de endpoint reportada ao CMDB.</li><li><strong>Fragmentação de versões:</strong> softwares com muitas versões instaladas.</li><li><strong>Exposição ativa:</strong> versões de software e de sistema operacional que casam com CVEs, com base na inteligência da Armis. Por padrão, CVSS 8 ou maior, com destaque para o catálogo CISA KEV.</li></ul>"],
+            ["Disponibilidade", "O serviço é habilitado automaticamente em instâncias elegíveis nos data centers comerciais dos EUA. Não existe em ambientes regulados nem self-hosted. Exige CMDB 360 ativo e, por padrão, ao menos 500 dispositivos no CMDB."],
+            ["O que é compartilhado", "A parte de CVEs só abre depois do consentimento. Segundo a doc, saem da instância apenas nomes e versões de software e de sistema operacional, sem nome de CI, IP, usuário ou nome da instância."],
+            ["Por que importa", "Usa só dados que já estão no CMDB. O número depende dos conectores: a doc lembra que dispositivo sem agente reportado não é necessariamente dispositivo sem agente."]
+          ],
+          suggestion: "Confirme em qual data center está a sua instância antes de prometer o dashboard. Se ele aparecer, leve o texto de consentimento ao time de segurança antes de selecionar Share and unlock.",
+          howto: [
+            {
+              title: "Completar o Exposure Snapshot",
+              release: "CMDB Workspace 9.8.0",
+              basis: "Página oficial \"Complete your snapshot\" (Brazil, atualizada em 11/12/2026).",
+              prereqs: ["Papel <code>sn_cmdb_admin</code>.", "Primeiro snapshot já concluído."],
+              path: "Workspaces &gt; CMDB Workspace &gt; Insights",
+              steps: [
+                "Acesse <strong>Workspaces &gt; CMDB Workspace</strong> e selecione <strong>Insights</strong> na barra de menu.",
+                "No tile Exposure Snapshot, selecione <strong>View Snapshot</strong>.",
+                "Selecione <strong>Complete your snapshot</strong>.",
+                "Revise o que é e o que nunca é compartilhado; para o detalhe, selecione <strong>Read exactly what is shared</strong>.",
+                "Selecione <strong>Share and unlock</strong>."
+              ],
+              note: "Share and unlock é o consentimento: seu nome e a hora ficam registrados na instância. Em CMDBs grandes, o snapshot completo pode levar algumas horas.",
+              docUrl: D + "servicenow-platform/configuration-management-database-cmdb/cmdb-workspace-review-exposure-snapshot.html"
+            }
+          ],
+          sources: [
+            { title: "CMDB Workspace release notes · versão 9.8.0", url: D + "store-release-notes/store-cmdb-rn-workspace.html", note: "Store release notes" },
+            { title: "Exposure Snapshot dashboard", url: D + "servicenow-platform/configuration-management-database-cmdb/cmdb-workspace-prereqs-exp-snapshot.html", note: "docs oficiais (Brazil, 11/12/2026)" },
+            { title: "Complete your snapshot", url: D + "servicenow-platform/configuration-management-database-cmdb/cmdb-workspace-review-exposure-snapshot.html", note: "docs oficiais" }
+          ]
+        },
+        {
+          module: "secops", subs: ["Discovery"],
+          kicker: "Visibility Content 6.36.0, ACC Framework 7.1.6 e MID Admin Workspace 2.0.4 (Store, dez/2026)",
+          title: "Correções de dezembro: F5 em standby, porta do SQL Server, OpenSSL do agente e MID Server",
+          rows: [
+            ["Visibility Content 6.36.0", "<ul><li>F5 BIG-IP em Standby não é mais marcado como Non-Operational (PRB2094294).</li><li>SQL Server em Windows não recebe mais a porta 1434, da conexão administrativa dedicada, no lugar da porta do listener (PRB2054560).</li><li>JBoss EAP 7+ volta a ter diretório, versão e dados da aplicação descobertos em mais cenários (PRB2085761).</li><li>Cisco Catalyst C9606R traz o serial do equipamento, e não o da placa-mãe (PRB1709829).</li></ul>"],
+            ["ACC Framework 7.1.6", "Corrige várias vulnerabilidades com novas versões de OpenSSL (3.5.10), Go (1.26.11), Ruby (3.3.14) e Brotli (1.2.7). Quem ainda ia para a 7.1.2, da edição anterior, pode ir direto para esta."],
+            ["MID Admin Workspace 2.0.4", "Corrige a autenticação de MID Server em instâncias com Custom URL e migrações IPKI que ficavam travadas. Aviso da release note: depois de migrar para IPKI, as integrações precisam usar a Custom URL."],
+            ["Discovery Admin Workspace 1.24.0", "O Quick Discovery aceita IPs separados por vírgula, espaço ou quebra de linha, e a lista de schedules por IP ganhou filtro por condição."]
+          ],
+          suggestion: "Depois do upgrade, reveja regras de alerta ou relatórios que compensavam F5 em standby como fora de operação. Se a instância usa Custom URL, teste a migração IPKI com um MID Server de homologação antes dos demais.",
+          sources: [
+            { title: "Visibility Content release notes · versão 6.36.0", url: D + "store-release-notes/store-rn-itom-visibility-content.html", note: "Store release notes" },
+            { title: "Agent Client Collector Framework release notes · versão 7.1.6", url: D + "store-release-notes/store-rn-itom-acc-framework.html", note: "Store release notes" },
+            { title: "MID Admin Workspace release notes · versão 2.0.4", url: D + "store-release-notes/store-rn-itom-mid-admin-ws.html", note: "Store release notes" },
+            { title: "Discovery Admin Workspace release notes · versão 1.24.0", url: D + "store-release-notes/store-rn-itom-discovery-admin-workspace.html", note: "Store release notes" }
+          ]
+        },
+        {
+          module: "secops", subs: ["AIOps", "Observabilidade"],
+          kicker: "Health Log Analytics · versão 41.0.12 (Store, dez/2026)",
+          title: "Health Log Analytics deixa o operador definir quanto a anomalia precisa durar",
+          rows: [
+            ["O que mudou", "<ul><li><strong>Sustained Alert:</strong> ao dar esse feedback, o operador escolhe de 15 a 60 minutos, em passos de 5. A duração aparece no alerta e pode ser editada.</li><li><strong>Métricas ausentes:</strong> um aviso aparece quando as métricas de streaming de log não estão sendo coletadas.</li><li><strong>Tokens OTEL sem MID Server:</strong> a validade vira indicador de status, e token expirado bloqueia a ativação.</li><li><strong>MCP:</strong> as ferramentas do HLA configuram sozinhas os pré-requisitos do ITOM Gateway.</li><li><strong>Correção:</strong> regras de alerta com filtro de várias palavras voltam a criar alertas.</li></ul>"],
+            ["Por que importa", "Anomalias curtas de uma métrica ruidosa deixam de gerar alerta sem desligar a detecção. O administrador vê e desativa essas configurações na lista <code>sn_occ_sustained_alert.list</code>."]
+          ],
+          suggestion: "Combine com os operadores um valor inicial e revise a lista de sustained alerts todo mês, para que uma supressão antiga não esconda um problema real. Reveja também as regras com filtro de várias palavras: elas podem passar a disparar depois do upgrade.",
+          sources: [
+            { title: "Health Log Analytics release notes · versão 41.0.12", url: D + "store-release-notes/store-rn-itom-health-log-analytics.html", note: "Store release notes" },
+            { title: "Deactivate sustained alerts", url: D + "it-operations-management/health-log-analytics/hla-sustained-alert-remove.html", note: "docs oficiais (Brazil, 21/12/2026)" }
+          ]
+        },
+        {
+          module: "secops", subs: ["Discovery"],
+          kicker: "Community · post de funcionário da ServiceNow (21/12/2026)",
+          title: "Discovery de AWS por eventos com API key no lugar de basic authentication",
+          rows: [
+            ["O que é", "Derek Kitzelman, da ServiceNow, mostra como receber eventos do AWS Config, via Amazon SNS, na Cloud Events REST API com autenticação por API key. A configuração documentada usa basic authentication."],
+            ["Como funciona", "O post cria um usuário de integração, um inbound authentication profile, uma REST API key e uma REST API access policy para a API Cloud Event. A chave vai na URL do endpoint assinado no SNS."],
+            ["Por que importa", "O autor diz que a ServiceNow planeja descontinuar basic authentication, sem informar data. Como a chave fica visível na URL, ele recomenda restringir quem vê a assinatura no SNS e trocar a chave periodicamente."]
+          ],
+          suggestion: "Faça o piloto numa conta AWS de não produção e confirme que os registros chegam em <code>sn_cmp_cloud_event</code>. Mantenha o discovery agendado: o próprio post trata os eventos como complemento.",
+          sources: [
+            { title: "Replacing Basic Authentication with API Key Authentication for AWS Event-Driven Discovery", url: "https://www.servicenow.com/community/itom-blog/replacing-basic-authentication-with-api-key-authentication-for/ba-p/3630548", note: "ServiceNow Community, post de funcionário" }
+          ]
+        }
+      ],
+      notes: "As release notes da Store não trazem o dia de cada versão, só o mês; as páginas citadas foram atualizadas em 17/12. As páginas de release notes da família Brazil não trouxeram versões novas no período. Também saíram em dezembro, com mudanças menores: Service Observability 1.17.7, CMDB success advisor 3.3.1, Certificate Inventory and Management 4.5.1 e os conectores de IA para LangGraph (1.3.0) e n8n (1.1.2). Em 8/12, a ServiceNow confirmou em press release um produto de Post Quantum Cryptography previsto para o 1º trimestre de 2027, ligado ao Cryptographic Asset Compliance de ITOM. Sem eventos oficiais com data para a agenda."
+    },
+    {
       id: 4,
       date: "2026-12-17",
       period: "5 a 17 de dezembro de 2026",
