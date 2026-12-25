@@ -5,6 +5,88 @@ var D = "https://www.servicenow.com/docs/r/";
 window.RADAR = {
   editions: [
     {
+      id: 3,
+      date: "2026-12-25",
+      period: "21/12 a 25/12/2026, com versões de dezembro da Store e o AI Cost Management, que faltaram na edição nº 2",
+      summary: [
+        { tag: "ação", module: "warn", html: "<strong>IA desligada por padrão:</strong> as versões de dezembro de Enterprise Asset Management (11.0.2), Otto for Contract Management Pro (2.6.5) e Asset Audit Response (2.0.7) trazem muitos AI assets desativados. O que já está em uso ativo continua ligado após o upgrade."},
+        { tag: "custo de IA", module: "secops", html: "<strong>AI Cost Management 2.0:</strong> passa a trazer gastos de ChatGPT Enterprise e dos serviços de IA da AWS, e dá a cada gestor a visão do gasto do próprio time." },
+        { tag: "cloud", module: "secops", html: "<strong>Cloud Cost Management Infra Stack 11.1.0:</strong> só é necessária para quem usa a integração entre AI Cost Management e Cloud Cost Management." },
+        { tag: "contratos", module: "secops", html: "<strong>Contract Management Pro 1.7.16:</strong> pacote de correções em assinatura (inclusive Docusign), aditivos e tarefas de revisão, além de correções de segurança." }
+      ],
+      items: [
+        {
+          module: "secops", subs: ["EAM", "Contratos", "IA (Otto)"], alert: true,
+          kicker: "EAM 11.0.2 · Otto for Contract Management Pro 2.6.5 · Contract Management Pro - Prime 1.0.25 · Asset Audit Response 2.0.7",
+          title: "Upgrade de dezembro: muitos AI assets passam a vir desligados",
+          rows: [
+            ["O que mudou", "A partir da release de dezembro de 2026, muitos AI assets (generative AI skills, AI agents, agentic workflows e AI specialists) vêm <strong>OFF por padrão</strong>. Segundo as release notes, os que você já usa ativamente continuam ON depois do upgrade."],
+            ["Onde ligar", "<ul><li><strong>Generative AI skills:</strong> AI Admin Hub.</li><li><strong>AI agents, agentic workflows e AI specialists:</strong> AI Agent Studio.</li></ul>"],
+            ["Por que importa", "É a mesma mudança que a edição nº 2 mostrou no Otto for Cloud Cost Management 1.2.0, agora em mais apps do módulo. Um recurso de IA que ninguém usava pode aparecer desligado depois do upgrade, e parecer defeito."]
+          ],
+          suggestion: "Antes do upgrade, liste em sub-produção as skills e os agents que o time usa em ativos e contratos. Depois, confira a lista item a item e ligue só o que tiver dono e caso de uso. O passo a passo para ativar uma AI skill está na edição nº 2.",
+          sources: [
+            { title: "Enterprise Asset Management release notes", url: RN + "enterprise-asset-management-rn.html", note: "docs oficiais, versão 11.0.2" },
+            { title: "ServiceNow Otto for Contract Management Pro release notes", url: RN + "cmpro-otto-rn.html", note: "docs oficiais, versão 2.6.5" },
+            { title: "Contract Management Pro - Prime (Store version history)", url: D + "store-release-notes/store-rn-esm-contract-mgmt-pro-prime.html", note: "docs oficiais, versão 1.0.25" },
+            { title: "Asset Audit Response release notes", url: RN + "asset-audit-response-rn.html", note: "docs oficiais, versão 2.0.7" }
+          ]
+        },
+        {
+          module: "secops", subs: ["Cloud Cost", "Custo de IA"],
+          kicker: "AI Cost Management · versão 2.0 · Cloud Cost Management Infra Stack 11.1.0",
+          title: "AI Cost Management 2.0: OpenAI, AWS e gasto por time",
+          rows: [
+            ["O que é", "App da Store (<code>sn_itam_aicm</code>), lançado em 05/11/2026, que reúne gasto e uso de IA de vários fornecedores. A versão 1.0 cobria Anthropic Claude Enterprise e Microsoft Copilot. Segundo a ServiceNow, é vendido separado ou como parte do SAM Advanced e do SAM Prime."],
+            ["O que mudou na 2.0", "<ul><li><strong>ChatGPT Enterprise:</strong> importa custo e uso. Permite limites de gasto por departamento, cost center e usuário.</li><li><strong>AWS:</strong> traz o gasto de Amazon Bedrock, Amazon SageMaker e outros serviços de IA, por service account, produto, modelo, fornecedor do modelo e região.</li><li><strong>Gasto do time:</strong> quem tem a role <code>sn_itam_aicm.user</code> vê o próprio gasto e o de quem responde a ele, pelo campo Manager do usuário. As áreas de administração ficam ocultas.</li></ul>"],
+            ["Atenção", "<ul><li>O gasto de AWS só aparece para a role de AI Cost admin, não na visão do time.</li><li>Campo Manager vazio ou cadeia circular deixa gasto fora do total do time.</li><li>O <strong>Infra Stack 11.1.0</strong> (dez/2026) dá suporte à integração com o Cloud Cost Management e não traz recursos novos de CCM. Quem não usa essa integração não precisa instalar. Depois de ativado, o Infra Stack não pode ser desativado.</li></ul>"],
+            ["Por que importa", "O gasto de IA costuma ficar espalhado entre assinatura, consumo e fatura de cloud. Ver tudo por time ajuda FinOps e ITAM a cobrar o dono certo antes de a fatura chegar."]
+          ],
+          suggestion: "Comece por um fornecedor e um limite mensal por departamento, com alerta antes do teto. Revise o campo Manager dos usuários antes de liberar a visão de time aos gestores.",
+          howto: [
+            { featured: true, title: "integrar o ChatGPT Enterprise ao AI Cost Management", release: "Brazil · AI Cost Management 2.0",
+              basis: "Procedimento \"Add an OpenAI ChatGPT integration\" da documentação oficial.",
+              prereqs: ["Role <code>ai_cost_admin</code>.", "AI Cost Management (<code>sn_itam_aicm</code>) instalado.", "API key do ChatGPT Enterprise com os escopos <code>read:chatgpt.enterprise.usage_limit</code> e <code>read:enterprise.analytics.usage</code>.", "Workspace ID da conta."],
+              path: "All &gt; AI Cost Management &gt; Home",
+              steps: [
+                "Abra <strong>All &gt; AI Cost Management &gt; Home</strong>.",
+                "No painel de navegação do app, vá em <strong>Settings &gt; Integrations</strong>.",
+                "Selecione <strong>Add integration</strong> e depois <strong>ChatGPT Enterprise</strong>.",
+                "Preencha <strong>Name</strong>, <strong>API key</strong> e <strong>Workspace ID</strong>.",
+                "Em <strong>Import usage from</strong>, escolha o período da carga inicial. Os dados vão da data escolhida até ontem.",
+                "Selecione <strong>Add</strong>. A página Integrations mostra o status da importação."
+              ],
+              note: "Crie uma integração para cada conta ChatGPT Enterprise. Por padrão, a carga roda todo dia às 02:00 UTC e atualiza os 31 dias anteriores. Em seguida, defina os limites de gasto (Set up an AI spend limit).",
+              docUrl: "https://www.servicenow.com/docs/r/it-asset-management/asset-management/add-integration-openai.html" }
+          ],
+          sources: [
+            { title: "AI Cost Management release notes", url: RN + "ai-cost-management-rn-static.html", note: "docs oficiais, versões 2.0 e 1.0" },
+            { title: "Add an OpenAI ChatGPT integration", url: D + "it-asset-management/asset-management/add-integration-openai.html", note: "docs oficiais" },
+            { title: "View your team's AI spend", url: D + "it-asset-management/asset-management/view-team-ai-spend.html", note: "docs oficiais" },
+            { title: "Cloud Cost Management Infra Stack (Store version history)", url: D + "store-release-notes/store-rn-itam-cloud-cost-mgmt-infra-stack.html", note: "docs oficiais, versão 11.1.0" },
+            { title: "Cloud Cost Management Infra Stack", url: D + "it-asset-management/cloud-cost-management/ccm-infra-stack.html", note: "docs oficiais" },
+            { title: "Launching today: New solution tackles end-to-end AI costs and control", url: "https://www.servicenow.com/community/sam-blog/launching-today-new-solution-tackles-end-to-end-ai-costs-and/ba-p/3618473", note: "Community, funcionário da ServiceNow, 05/11/2026" }
+          ]
+        },
+        {
+          module: "secops", subs: ["Contratos"],
+          kicker: "Contract Management Pro 1.7.16 · Analytics Pack 1.2.4 · dezembro/2026",
+          title: "Contract Management Pro: correções em assinatura, aditivos e revisão",
+          rows: [
+            ["O que mudou", "<ul><li><strong>Assinatura recusada:</strong> a tarefa do signatário continua ativa, com estado Declined, e aparece na related list da solicitação.</li><li><strong>Docusign:</strong> o envio não falha mais quando o assunto do e-mail passa de 100 caracteres depois da tradução.</li><li><strong>Aditivos:</strong> o envio não mostra mais a mensagem de que não há configuração, e o nome do documento é preenchido no repositório.</li><li><strong>Revisão:</strong> revisores voltam a abrir a lista de tarefas no Contract Workspace.</li><li><strong>Segurança:</strong> a versão inclui correções, sem detalhes publicados na release note.</li></ul>"],
+            ["Dashboard", "Com o Analytics Pack for Contract Management Pro 1.2.4, o Contracts Dashboard fica visível no Contract Workspace."],
+            ["Por que importa", "O erro do assunto acima de 100 caracteres aparece depois da tradução, então pode afetar quem envia contratos em português."]
+          ],
+          suggestion: "No teste do upgrade, inclua três casos: envio pelo Docusign com assunto longo em português, recusa de um signatário e um aditivo do início à assinatura.",
+          sources: [
+            { title: "Contract Management Pro (Store version history)", url: D + "store-release-notes/store-rn-esm-legal-contract-mgmt-pro.html", note: "docs oficiais, versão 1.7.16" },
+            { title: "Analytics Pack for Contract Management Pro (Store version history)", url: D + "store-release-notes/store-rn-esm-legal-analytics-pack-contract-mgmt-pro.html", note: "docs oficiais, versão 1.2.4" }
+          ]
+        }
+      ],
+      notes: "Correção: a edição nº 2 dizia que EAM 11.0.1 e Contract Management Pro 1.7.15 seguiam sem versões novas, mas as páginas oficiais já listam EAM 11.0.2 e Contract Management Pro 1.7.16, de dezembro. O AI Cost Management 1.0, de novembro, também não tinha entrado. A release note da versão 2.0 não informa o dia da publicação. O Data Center Network Asset Management 7.1.1 da Store (dez/2026) só atualiza dependência, sem recursos novos."
+    },
+    {
       id: 2,
       date: "2026-12-21",
       period: "13/11 a 21/12/2026, com complemento de Otto e MCP do Contract Management Pro",
@@ -131,5 +213,7 @@ window.RADAR = {
       notes: "Edição de estreia montada a partir das release notes oficiais. HAM e SAM têm radares próprios; aqui ficam os demais produtos de IT Asset Management. O guia de integrações deste módulo entra numa próxima versão."
     }
   ],
-  events: []
+  events: [
+    { date: "2027-05-04", module: "secops", title: "Knowledge 2027 (Las Vegas)", detail: "Conferência anual da ServiceNow, de 4 a 6 de maio de 2027. Inscrição até 8 de janeiro de 2027 tem desconto de US$ 400 no passe completo.", url: "https://www.servicenow.com/events/knowledge.html" }
+  ]
 };
