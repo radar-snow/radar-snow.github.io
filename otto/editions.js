@@ -3,6 +3,136 @@ var RN = "https://www.servicenow.com/docs/r/release-notes/";
 window.RADAR = {
   editions: [
     {
+      id: 6,
+      date: "2026-12-25",
+      period: "12 a 25 de dezembro de 2026",
+      summary: [
+        { tag: "governança", module: "secops", html: "<strong>AI Passport chegou à doc:</strong> no Brazil Patch 4, o Super Intelligence Control Tower emite um registro assinado para cada agente, com validade de 30 dias, revogação e API de verificação." },
+        { tag: "upgrade", module: "warn", html: "<strong>Antes do Patch 4, revise três pontos do Control Tower:</strong> MCP servers do Arc somem até entrarem numa política, a administração sai do papel de AI steward e o uso por usuário passa a mostrar IDs em hash." },
+        { tag: "release", module: "secops", html: "<strong>Brazil Patch 4 e Patch 3m saíram em 22/12.</strong> O 3m ainda traz o Control Tower, o AI Admin Center e o AI Agent Advisor de novembro, não os de dezembro." },
+        { tag: "admin", module: "warn", html: "<strong>AI Admin Hub vai ser substituído pelo AI Admin Center</strong>, que ganha a versão 6.3. Os modelos Now LLM V2 têm retirada prevista para a release de dezembro, com troca pelo Gemma." },
+        { tag: "tutorial", module: "secops", html: "<strong>Tutorial da semana:</strong> como emitir um AI Passport para um agente no Control Tower." }
+      ],
+      items: [
+        {
+          module: "secops", subs: ["Governança de IA"],
+          kicker: "Super Intelligence Control Tower · Brazil Patch 4",
+          title: "AI Passport entra no Control Tower: identidade assinada e revogável para cada agente",
+          rows: [
+            ["O que mudou", "<ul><li>O <strong>AI Passport</strong>, que em 01/12 só aparecia no comunicado, agora está documentado e listado como novidade do <strong>Brazil Patch 4</strong>.</li><li>É um registro assinado que diz quem é o agente, para que serve, quais modelos, tools e prompts usa e qual é a sua classificação de risco.</li><li>Vale <strong>30 dias</strong>. Um job reemite cinco dias antes do fim, ligado por padrão (<code>sn_ai_passport.scheduled.reissuance.enabled</code>).</li><li>Sistemas externos, como um gateway, consultam o passaporte, as chaves públicas e o status de revogação por API. A conta usada precisa do papel <code>sn_ai_passport.verifier</code>.</li><li>Conter um agente no Control Tower também revoga o passaporte, se houver. Ao reativar o agente, segue um pedido para restaurá-lo.</li></ul>"],
+            ["Quem pode ter", "Só agente gerenciado no Control Tower, com estado Deployed, status Approved, ID de referência, responsável (managed by) e classificação de risco. Risco <em>Unacceptable</em> impede a emissão."],
+            ["Limite importante", "O passaporte é uma <strong>declaração, não uma credencial</strong>: sozinho, não dá acesso a nada. E revogar o passaporte <strong>não para o agente</strong> na plataforma dele. Quem recebe a chamada precisa checar a revogação e bloquear."],
+            ["Também no Patch 4", "<ul><li>O inventário passa a se atualizar sozinho por amostras de trace (sub-agentes, modelos, prompts e tools).</li><li>Descoberta via NVIDIA NeMo Relay e políticas Gate que bloqueiam tools nos dispositivos dos usuários.</li><li>Layouts de página e widgets próprios, e um assistente de configuração na Home (<strong>Complete setup</strong>).</li></ul>"],
+            ["Por que importa", "Os dados que provam que um agente é confiável costumam ficar espalhados e sem assinatura. Com o passaporte, outro sistema consegue conferir esses dados antes de aceitar uma ação."]
+          ],
+          suggestion: "Comece por um agente que fala com sistema de terceiros, como pagamento ou folha. Complete responsável e classificação de risco no inventário, emita o passaporte em homologação e combine com o time de integração quem vai checar a revogação. Sem essa checagem do outro lado, o passaporte só documenta.",
+          howto: [
+            {
+              featured: true,
+              title: "Emitir um AI Passport para um agente",
+              release: "Brazil Patch 4 (Super Intelligence Control Tower)",
+              basis: "Procedimento oficial \"How to issue a passport\"",
+              prereqs: ["Papel sn_ai_governance.ai_steward", "Agente já no Control Tower, gerenciado, Deployed e Approved, com ID de referência, managed by e classificação de risco preenchidos", "Classificação de risco diferente de Unacceptable"],
+              path: "Super Intelligence Control Tower &gt; Inventory",
+              steps: [
+                "No Super Intelligence Control Tower, selecione <strong>Inventory</strong> e abra o agente.",
+                "Na aba <strong>Overview</strong>, em <strong>Key details</strong>, selecione <strong>View</strong> ao lado de AI Passport. Outra opção: na página do asset, <strong>Actions &gt; Issue passport</strong>.",
+                "Revise os valores: identidade, responsáveis, modelos, tools, prompts, uso e finalidade.",
+                "Se algo estiver errado, edite o registro do agente no Control Tower. O rascunho do passaporte se atualiza.",
+                "Selecione <strong>Issue passport</strong>. O status muda para <strong>Active</strong>, e o passaporte já pode ser consultado pela API."
+              ],
+              note: "O passaporte vale 30 dias. Se a opção de emitir não aparecer, o agente não cumpre alguma das condições e nenhum rascunho foi criado.",
+              docUrl: "https://www.servicenow.com/docs/r/intelligent-experiences/aict-issue-an-agent-passport.html"
+            }
+          ],
+          sources: [
+            { title: "Super Intelligence Control Tower release notes (Brazil Patch 4)", url: RN + "ai-control-tower-rn.html", note: "docs oficiais" },
+            { title: "AI Passport", url: "https://www.servicenow.com/docs/r/intelligent-experiences/aict-agent-passport.html", note: "docs oficiais (22/12/2026)" },
+            { title: "How to issue a passport", url: "https://www.servicenow.com/docs/r/intelligent-experiences/aict-issue-an-agent-passport.html", note: "docs oficiais (procedimento)" },
+            { title: "How to revoke an AI Passport", url: "https://www.servicenow.com/docs/r/intelligent-experiences/aict-revoke-an-agent-passport.html", note: "docs oficiais (procedimento)" },
+            { title: "AI Passport APIs", url: "https://www.servicenow.com/docs/r/intelligent-experiences/aict-passport-apis.html", note: "docs oficiais" },
+            { title: "AI agent containment using kill switch protocol manually", url: "https://www.servicenow.com/docs/r/intelligent-experiences/gov-sec-exploring-ai-agent-containment.html", note: "docs oficiais (15/12/2026)" }
+          ]
+        },
+        {
+          module: "secops", subs: ["Governança de IA"],
+          alert: true,
+          kicker: "Super Intelligence Control Tower · impacto de upgrade",
+          title: "Três mudanças do Control Tower no Patch 4 que os usuários vão sentir depois do upgrade",
+          rows: [
+            ["MCP servers no Arc", "Um MCP server só fica disponível para quem está coberto por uma <strong>política do Arc</strong> que o inclua, e a política padrão não inclui nenhum. Servers adicionados antes desta release <strong>deixam de aparecer</strong> até entrarem numa política, e quem já estava conectado precisa conectar de novo. Conectores nativos, como Microsoft 365 e GitHub, não são afetados."],
+            ["Papéis", "<ul><li>A administração da plataforma (descoberta, conexões Veza e de segurança, enforcement points, controles de valor e usuários) passa para o papel <code>sn_ai_governance.workspace_admin</code>. O <strong>AI steward</strong> fica com a governança: políticas, aprovações, achados de segurança e conexões de trace.</li><li>Há grupos prontos por persona, incluindo a nova <strong>AI executive</strong>, só leitura.</li><li>Para gerir os grupos pela página Users and roles, a propriedade <code>com.glide.role_management.provision.enabled</code> precisa estar em true. Ela vem false, e só o <code>security_admin</code> pode mudar.</li></ul>"],
+            ["Uso por usuário", "A aba By user passa a mostrar um <strong>ID em hash</strong> no lugar do nome, mesmo onde antes apareciam nomes. O admin do Control Tower pode escolher entre hash, nomes reais ou esconder a aba, em <strong>Settings &gt; Rules and templates &gt; Templates &gt; Value controls</strong>, no item <code>user.details.display</code>."],
+            ["Outros nomes", "A política <em>Explicit Block</em> agora se chama <strong>Gate</strong>. A action <em>Pull Traceloop Guardrail Spans</em> do Flow Designer foi descontinuada: aparece inativa, mas não foi apagada."],
+            ["Por que importa", "Sem preparo, o upgrade pode virar chamado: ferramenta sumida no Arc, steward sem acesso às configurações e relatório de consumo sem nomes."]
+          ],
+          suggestion: "Antes do upgrade, liste os MCP servers usados no Arc e quem usa cada um, e deixe as políticas desenhadas. Coloque no grupo Control Tower Admin os stewards que também cuidam da plataforma. E alinhe com privacidade e RH se o relatório de uso deve ficar em hash antes de voltar a exibir nomes.",
+          sources: [
+            { title: "Super Intelligence Control Tower release notes (Brazil Patch 4, What's changed)", url: RN + "ai-control-tower-rn.html", note: "docs oficiais" },
+            { title: "Create an MCP server for an Arc policy", url: "https://www.servicenow.com/docs/r/intelligent-experiences/gov-pol-arc-create-mcp-server.html", note: "docs oficiais (procedimento, 14/12/2026)" },
+            { title: "Configuring users and roles", url: "https://www.servicenow.com/docs/r/intelligent-experiences/aict-configuring-users-and-roles.html", note: "docs oficiais" },
+            { title: "Configure user identity display for usage data", url: "https://www.servicenow.com/docs/r/intelligent-experiences/md-configure-user-identity-display.html", note: "docs oficiais (procedimento)" }
+          ]
+        },
+        {
+          module: "secops", subs: ["Administração", "Agentes de IA"],
+          kicker: "Brazil Patch 4 e Patch 3m · 22/12/2026",
+          title: "Brazil Patch 4 e Patch 3m no mesmo dia: o que cada um traz para a IA",
+          rows: [
+            ["O que mudou", "<ul><li><strong>Brazil Patch 4:</strong> 461 correções (segurança no KB3240670).</li><li><strong>Brazil Patch 3m:</strong> 250 correções, mais as apps de IA (segurança no KB3242980).</li><li>Também saíram o Patch 3 Hotfix 1 (22/12) e os hotfixes W51 (17/12). Os W50 aparecem como indisponíveis.</li></ul>"],
+            ["Atenção ao 3m", "A lista de apps do Patch 3m traz <strong>AI Control Tower 7.1.9, AI Admin Center 6.2.5 e AI Agent Advisor 1.5.1</strong>, todos de 05/11. As novidades de dezembro do AI Admin Center (6.3) e do Advisor (1.6) não estão nele. O ServiceNow Otto AI Agents vai na 9.2.3, de 03/12, e o Generative AI Controller na 15.3.0."],
+            ["Correções de IA no Patch 4", "<ul><li><strong>PRB2088628:</strong> cliente externo com token OAuth do Okta não conseguia autenticar no ServiceNow MCP Server.</li><li><strong>PRB2142719:</strong> chamadas em streaming pelo Flow Designer falhavam de forma intermitente, com risco de falta de memória.</li><li><strong>PRB2127736:</strong> e-mail tratado pelo \"Trigger Intent to Action\" não criava o plano de execução do agente.</li><li><strong>PRB2086340:</strong> widget de agente atualizado podia ficar na versão antiga por até 24 horas no chat.</li><li><strong>PRB2096749:</strong> a busca global mostrava a faceta de uma fonte a quem não tem acesso à tabela.</li><li><strong>PRB2088930:</strong> usuários com <code>snc_read_only</code> recebiam \"page not found\" na Home do Control Tower.</li></ul>"],
+            ["Por que importa", "Patch 4 e Patch 3m não são a mesma coisa com nomes diferentes. Quem escolher o 3m esperando os recursos de dezembro do Control Tower vai receber as versões de novembro."]
+          ],
+          suggestion: "Decida pelo que vocês precisam. Se a prioridade é AI Passport ou corrigir o MCP Server com Okta, olhe para o Patch 4 e confira as versões das apps na Store. Depois do upgrade, compare as versões instaladas com a doc antes de procurar um recurso novo.",
+          sources: [
+            { title: "Brazil Patch 4", url: RN + "brazil-patch-4.html", note: "docs oficiais (22/12/2026)" },
+            { title: "Brazil Patch 3m (correções e versões das apps)", url: RN + "bp3m-release-notes.html", note: "docs oficiais (22/12/2026)" },
+            { title: "Patches and hotfixes", url: RN + "available-versions.html", note: "docs oficiais (atualizado em 22/12/2026)" }
+          ]
+        },
+        {
+          module: "secops", subs: ["Administração", "Deprecações"],
+          alert: true,
+          kicker: "AI Admin Center 6.3 · AI Agent Advisor 1.6 · Now LLM Service",
+          title: "AI Admin Hub a caminho da descontinuação, AI Admin Center 6.3 e a troca dos modelos Now LLM V2 pelo Gemma",
+          rows: [
+            ["AI Admin Hub", "A doc diz que o <strong>AI Admin Hub</strong> (<code>sn_nowassist_admin</code>) está sendo preparado para descontinuação e será substituído pelo <strong>AI Admin Center</strong>. Dá para continuar usando por tempo limitado; não há data. O workspace Next Experience do AI Admin Center também será descontinuado: a experiência nova é a Lux."],
+            ["AI Admin Center 6.3", "<ul><li>Consumo de assists somado de <strong>todas as instâncias</strong> da conta.</li><li>Aba de <strong>intenções</strong> detectadas nas conversas de cada assistente.</li><li>Checagem prévia ao configurar uma análise de oportunidades e busca por ferramentas de IA de plugins ainda não instalados (também no AI Agent Advisor 1.6).</li><li>A descoberta de oportunidades de automação agora vem <strong>desligada por padrão</strong>: é preciso configurar e rodar uma análise.</li></ul>"],
+            ["Modelos", "Os modelos <strong>Now LLM V2</strong> (large e small) estão fechados para desenvolvimento novo. A retirada está prevista para a <strong>release de dezembro</strong>, com substituição pelo <strong>Gemma</strong>. A página de modelos ainda não tem a seção de dezembro, então a retirada não está confirmada como concluída."],
+            ["Desambiguação", "Em clientes novos do chat standard ou enhanced, <code>sn_aia.type_2_disamb</code> passa a vir <strong>high</strong>, ou seja, o assistente faz mais perguntas antes de responder. O mesmo vale para quem desinstala e reinstala o ServiceNow Otto AI Agents. No premium chat, o controle é por assistente."],
+            ["Por que importa", "Custom skills e agentes que fixam o Now LLM V2 podem mudar de comportamento quando o modelo for trocado. E documentação interna baseada no AI Admin Hub vai envelhecer."]
+          ],
+          suggestion: "No AI Admin Hub, abra a lista de skills e veja a coluna LLM service. Separe o que usa Now LLM V2 e teste com o Gemma antes da troca, começando pelas custom skills. Em paralelo, passe a rotina de administração para o AI Admin Center na experiência Lux.",
+          sources: [
+            { title: "AI Admin Hub release notes", url: RN + "ai-admin-hub-rn.html", note: "docs oficiais" },
+            { title: "AI Admin Center release notes (versão 6.3)", url: RN + "ai-admin-center-rn.html", note: "docs oficiais" },
+            { title: "AI Agent Advisor release notes (versão 1.6)", url: RN + "ai-agent-advisor-rn.html", note: "docs oficiais" },
+            { title: "Model provider updates", url: "https://www.servicenow.com/docs/r/intelligent-experiences/servicenow-large-language-model-now-llm/now-llm-model-updates.html", note: "docs oficiais (01/12/2026)" }
+          ]
+        },
+        {
+          module: "secops", subs: ["Agentes de IA"],
+          kicker: "AI Agent Studio · AI Desktop Actions · dezembro/2026",
+          title: "Agentes direto no painel do Otto, e AI Desktop Actions aprende com as próprias execuções",
+          rows: [
+            ["AI Agent Studio", "Um agente de IA pode ser usado <strong>direto no painel do Otto</strong> e nos assistentes, sem precisar ser embrulhado num workflow agêntico. O canal se liga na configuração guiada do agente, com o papel <code>sn_aia.admin</code>."],
+            ["AI Desktop Actions (Patch 4)", "Ações adaptativas na web podem gravar os passos de uma execução que deu certo e <strong>repeti-los</strong> na próxima vez no mesmo site. Fica desligado por padrão: a propriedade é <code>sn_naa.adaptive_learning.enabled</code>. Os blocos guardam os passos, não os valores digitados."],
+            ["Ativos OFF por padrão", "O aviso da edição anterior agora aparece também nas release notes do AI Agent Studio e do AI Desktop Actions: ativos de IA vêm desligados a partir de dezembro, e o que está em uso continua ligado."],
+            ["Por que importa", "Publicar um agente simples no painel fica com uma peça a menos para manter. E repetir passos gravados pode reduzir tempo e chamadas ao modelo em tarefas web repetitivas."]
+          ],
+          suggestion: "Reveja workflows agênticos que só existem para expor um único agente no chat: podem ser candidatos a simplificação. Para o Desktop Actions, ligue o aprendizado em homologação, com um site estável e uma tarefa repetida, e compare o tempo das execuções.",
+          sources: [
+            { title: "AI Agent Studio release notes (December 2026)", url: RN + "ai-agents-rn.html", note: "docs oficiais" },
+            { title: "Select channels for an AI agent", url: "https://www.servicenow.com/docs/r/intelligent-experiences/channels-access-aia-new.html", note: "docs oficiais (procedimento)" },
+            { title: "AI Desktop Actions release notes (Brazil Patch 4)", url: RN + "agentic-desktop-rn.html", note: "docs oficiais" },
+            { title: "Reusable skills for adaptive desktop actions for web", url: "https://www.servicenow.com/docs/r/application-development/wa-reusable-skills.html", note: "docs oficiais (11/12/2026)" }
+          ]
+        }
+      ],
+      notes: "Edição de duas semanas (não houve edição em 18/12). As release notes do Control Tower associam as novidades ao Brazil Patch 4, mas não dizem a versão da app da Store; confirme na Store antes de planejar. Várias páginas foram republicadas em 22 e 23/12 e mantêm datas antigas no cabeçalho. AI Search, Autonomous Workforce e Content Understanding não têm seção nova. Os KBs citados estão atrás de login e não foram lidos. Na newsroom, os títulos dos comunicados do período não indicam produto novo do escopo."
+    },
+    {
       id: 5,
       date: "2026-12-11",
       period: "5 a 11 de dezembro de 2026",
@@ -318,5 +448,7 @@ window.RADAR = {
       notes: "Edição de estreia montada a partir das release notes oficiais de AI Experiences da família Brazil. Os recursos de Otto específicos de cada módulo (ITSM, HAM, SAM, HRSD etc.) aparecem nos radares desses módulos. Não encontrei procedimento oficial das novidades desta edição para um tutorial; ele entra quando houver."
     }
   ],
-  events: []
+  events: [
+    { date: "2027-01-19", module: "secops", title: "AI Academy: ServiceNow Arc", detail: "Sessão ao vivo com perguntas, às 11h30 EST (13h30 de Brasília). Inscrição pela página da AI Academy.", url: "https://www.servicenow.com/community/intelligence-ml-articles/ai-academy/ta-p/2522624" }
+  ]
 };
