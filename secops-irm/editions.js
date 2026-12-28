@@ -4,6 +4,558 @@
 window.RADAR = {
   editions: [
     {
+      "id": 8,
+      "date": "2026-12-28",
+      "period": "semana de 21/12 a 28/12/2026 (com as versões da Store de dezembro, que não entraram na edição nº 7)",
+      "summary": [
+        {
+          "tag": "Defender",
+          "module": "warn",
+          "html": "<strong>Microsoft Defender 4.1.2:</strong> o mapeamento de close codes passa a ser obrigatório para salvar o perfil. A versão também corrige client secret gravado em texto puro no log."
+        },
+        {
+          "tag": "Tenable",
+          "module": "warn",
+          "html": "<strong>Tenable 30.6.2 e 6.2.6:</strong> os campos VPRv1 e VPRv2 foram removidos. Confira risk rules, relatórios e scripts antes do upgrade."
+        },
+        {
+          "tag": "BCM",
+          "module": "irm",
+          "html": "<strong>BCM e Operational Resilience:</strong> versões de dezembro na Store. A scenario analysis passa a usar incidentes como fonte para estimar downtime."
+        },
+        {
+          "tag": "IRM",
+          "module": "irm",
+          "html": "<strong>IA desligada por padrão</strong> em instalações novas de IRM, TPRM e TISC. O AI Control Tower 7.2.0 traz o AI Passport e duas ações obrigatórias."
+        },
+        {
+          "tag": "Wiz",
+          "module": "secops",
+          "html": "<strong>Wiz 32.10.1:</strong> a integração Wiz Issues falhava em toda execução e foi corrigida, junto com mais de 20 outros ajustes."
+        }
+      ],
+      "items": [
+        {
+          "module": "secops",
+          "subs": [
+            "SIR",
+            "Upgrades"
+          ],
+          "alert": true,
+          "kicker": "Store · Microsoft Defender Incident ingestion 4.1.2 · dez/2026",
+          "title": "Defender no SIR: mapeamento de fechamento agora é obrigatório e o client secret deixa de ir para o log",
+          "rows": [
+            [
+              "O que mudou",
+              "<ul><li><strong>Mapeamento:</strong> quando o fechamento usa <strong>Incident classification-SIR close code mapping</strong>, cada Classification Code precisa ter pelo menos um SIR close code para o perfil ser salvo. Perfis antigos incompletos continuam ingerindo, mas é preciso completar o mapeamento antes de editar ou copiar.</li><li><strong>Segurança:</strong> o client secret e os access tokens do OAuth eram gravados em texto puro no system log (com debug ligado ou quando falhava a busca de incidentes de exemplo). Isso foi corrigido.</li><li><strong>Limite diário:</strong> com agregação ativa, só os incidentes do Defender que criam um security incident novo contam para o limite diário.</li><li><strong>Sincronização:</strong> o job de fechamento não para mais quando o Defender recusa uma atualização; perfil desativado não envia mais nada ao Defender; acabaram as work notes duplicadas (as antigas não são removidas).</li><li><strong>Migração do Sentinel:</strong> incidentes ativos sem par no Defender aparecem como Skipped, com motivo, e o job mostra In Progress, Completed ou Incomplete.</li></ul>"
+            ],
+            [
+              "Por que importa",
+              "Quem atualizar e tentar editar um perfil antigo pode não conseguir salvar até completar o mapeamento. E o segredo pode ter ficado em logs antigos: a nota diz que ele não é mais gravado, mas não fala em limpar o que já existe."
+            ],
+            [
+              "No mesmo pacote",
+              "O app do <strong>Microsoft Defender for Endpoint</strong> (1.3.6) passa a ignorar espaços no Tenant ID e no Client ID e mostra o motivo quando o Create Indicator falha."
+            ]
+          ],
+          "suggestion": "Antes do upgrade, liste os perfis que usam o mapeamento por close code e complete os que faltam. Se o debug da integração já esteve ligado, considere gerar um client secret novo no Entra ID e revisar quem tem acesso ao system log.",
+          "howto": [
+            {
+              "featured": true,
+              "title": "Completar o mapeamento de fechamento no perfil do Defender",
+              "release": "Família Brazil · Microsoft Defender Incident ingestion (regra nova a partir da 4.1.2)",
+              "basis": "Resumo da página oficial \"Automate incident updates and closures\" (docs, atualizada em 10/09/2026). A exigência de um close code por classificação vem da release note da 4.1.2.",
+              "prereqs": [
+                "Role <code>sn_si.admin</code> ou <code>sn_si.ingestion_profile_admin</code>."
+              ],
+              "path": "All &gt; Microsoft Defender Integration &gt; Defender Incident Profiles",
+              "steps": [
+                "Abra <strong>Defender Incident Profiles</strong> e selecione o perfil.",
+                "Na barra de progresso, selecione <strong>Additional Options</strong>.",
+                "Em Incident Closure Updates, confira <strong>Close Defender Incident upon SIR Incident Closure</strong>, o status e o comentário de fechamento.",
+                "Em <strong>Incident classification</strong>, escolha <strong>Incident classification-SIR close code mapping</strong> (a outra opção é a classificação padrão).",
+                "Associe pelo menos um SIR close code a cada Classification Code.",
+                "Selecione <strong>Finish</strong>.",
+                "Se o perfil estiver inativo, volte à seção <strong>Name</strong> da barra de progresso, marque <strong>Active</strong> e selecione <strong>Continue</strong>."
+              ],
+              "note": "Resultado esperado: ao fechar o security incident, o close code define a Incident Classification no Defender. <em>Sugestão:</em> teste com um incidente de cada classificação em não-produção.",
+              "docUrl": "https://www.servicenow.com/docs/r/security-management/security-incident-response/ms-defender-additional-op.html"
+            }
+          ],
+          "sources": [
+            {
+              "title": "Microsoft Defender Incident ingestion integration for Security Operations release notes (Store, 4.1.2)",
+              "url": "https://www.servicenow.com/docs/r/store-release-notes/store-secops-rn-sir-ms-defender-incident-ingestion-int-sec-ops.html",
+              "note": "Todas as correções citadas."
+            },
+            {
+              "title": "Security Incident Response integration with Microsoft Defender for Endpoint release notes (Store, 1.3.6)",
+              "url": "https://www.servicenow.com/docs/r/store-release-notes/store-secops-rn-sir-ms-defender.html"
+            }
+          ]
+        },
+        {
+          "module": "secops",
+          "subs": [
+            "VR / USEM",
+            "Upgrades"
+          ],
+          "alert": true,
+          "kicker": "Store · Tenable 30.6.2 (USEM) e 6.2.6 · dez/2026",
+          "title": "Tenable: campos VPRv1 e VPRv2 saem da integração e o import do WAS para de falhar",
+          "rows": [
+            [
+              "O que mudou",
+              "<ul><li><strong>Removido:</strong> os campos de risk score VPRv1 e VPRv2. Source Risk Score e Rating passam a vir direto do VPR.</li><li><strong>Tenable.io:</strong> novo parâmetro <strong>Export Properties</strong>, com a lista de propriedades a exportar. Vazio, traz tudo, como antes.</li><li><strong>Tenable.sc:</strong> imports trazem mais atributos: identificadores de host e BIOS, ACR, exposure score, key drivers, EPSS, CVSS v4 e sistema operacional.</li><li><strong>Tenable WAS:</strong> os imports não falham mais por IDs de vulnerabilidade duplicados.</li><li><strong>Só na 30.6.2 (USEM):</strong> o Tenable.cs deixa de devolver HTTP 400 após a troca de nomes de campos na Tenable, e a nota é calculada certo quando o risk score é 0.</li></ul>"
+            ],
+            [
+              "Por que importa",
+              "Relatório, risk rule ou script que lê VPRv1 ou VPRv2 perde o dado depois do upgrade. O EPSS e o CVSS v4 do Tenable.sc abrem espaço para uma priorização melhor."
+            ],
+            [
+              "Documentação nova",
+              "Em 22/12 a doc atualizou as páginas do <strong>Tenable Web Application Scanning</strong> (configurar, importar aplicações e importar vulnerabilidades)."
+            ]
+          ],
+          "suggestion": "Antes de atualizar, procure VPRv1 e VPRv2 em risk rules, relatórios e scripts. Depois, compare a distribuição de Source Rating antes e depois. No Tenable.io com volume alto, teste o Export Properties com a lista mínima de campos que você usa.",
+          "howto": [
+            {
+              "title": "Conectar o Tenable Web App Scanning e fazer o primeiro import",
+              "release": "Família Brazil · Vulnerability Response Integration with Tenable",
+              "basis": "Resumo de três páginas oficiais do Tenable WAS (docs, atualizadas em 22/12/2026).",
+              "prereqs": [
+                "API Access Key e Secret Key geradas na Tenable.",
+                "As páginas não citam a role necessária."
+              ],
+              "path": "Setup Assistant &gt; Scanner Integrations &gt; Tenable.was",
+              "steps": [
+                "Abra o <strong>Tenable.was</strong> no Setup Assistant.",
+                "Preencha Account Name, Instance URL, Access Key e Secret Token e salve. A plataforma valida as credenciais com uma chamada GET /session.",
+                "Vá em All &gt; Tenable WAS Vulnerability Integration &gt; Administration &gt; Integrations.",
+                "Abra <strong>Tenable.was Application List Integration</strong> e selecione <strong>Execute Now</strong>.",
+                "Confira as aplicações na tabela Discovered Applications (<code>sn_vul_app_release</code>).",
+                "Abra <strong>Tenable.was Vulnerabilities Integration</strong> e selecione <strong>Execute Now</strong>.",
+                "Confira Application Vulnerability Entries, Scan Summaries e Application Vulnerable Items (AVITs)."
+              ],
+              "note": "O campo <strong>Lookup strategy</strong> de cada integração define como a aplicação é localizada: <code>default</code> (regra do sistema), <code>cmdb_ci</code> ou <code>cmdb_model</code>.",
+              "docUrl": "https://www.servicenow.com/docs/r/security-management/application-vulnerability-response/configure-tenable-was-integration-using-setup-assistant.html"
+            }
+          ],
+          "sources": [
+            {
+              "title": "Vulnerability Response Integration with Tenable release notes (Store)",
+              "url": "https://www.servicenow.com/docs/r/store-release-notes/store-secops-rn-vr-integration-with-tenable.html",
+              "note": "Versões 30.6.2 e 6.2.6."
+            },
+            {
+              "title": "Configure Tenable WAS using Setup Assistant (docs, 22/12/2026)",
+              "url": "https://www.servicenow.com/docs/r/security-management/application-vulnerability-response/configure-tenable-was-integration-using-setup-assistant.html"
+            }
+          ]
+        },
+        {
+          "module": "secops",
+          "subs": [
+            "VR / USEM",
+            "Configuration Compliance"
+          ],
+          "kicker": "Store · Wiz 32.10.1 (USEM) e 4.3.2 · dez/2026",
+          "title": "Wiz: mais de 20 correções, incluindo a integração Wiz Issues que falhava em toda execução",
+          "rows": [
+            [
+              "O que mudou",
+              "<ul><li>A <strong>Wiz Issues</strong> falhava em toda execução porque a data source não carregava as páginas. As mudanças feitas no Wiz nunca eram aplicadas.</li><li>Findings com status <strong>Rejected</strong> criavam detecções abertas. O filtro de status em \"--None--\" também os importava.</li><li>Findings de <strong>model risk</strong> (AI Security) chegavam sem estado, então os resolvidos no Wiz nunca fechavam na ServiceNow.</li><li>Datas corrigidas: First seen e Last seen dos test results, último scan do CI e \"Import Since\", que agora usa o início da execução.</li><li>A integração de containers ficou mais rápida. O formulário do Wiz ganhou <strong>AI asset record count</strong>, para ajustar o tamanho da página do Security Graph.</li><li>A 4.3.2 (fora do USEM) traz só duas mudanças: cabeçalho User-Agent nas chamadas e classificação certa de snapshots de volume.</li></ul>"
+            ],
+            [
+              "Por que importa",
+              "Se você usa Wiz Issues, o estado na ServiceNow pode estar atrasado em relação ao Wiz. Detecções de findings rejeitados também inflavam o backlog."
+            ],
+            [
+              "O que não sabemos",
+              "Em set/2026 um funcionário da ServiceNow avisou que, a partir da release de dezembro, os findings de AI security do Wiz iriam automaticamente para as tabelas do AI Security Exposure Management em clientes USEM. A release note da 32.10.1 não confirma essa mudança."
+            ]
+          ],
+          "suggestion": "Depois do upgrade, rode a Wiz Issues e compare a contagem por estado com o console do Wiz. Confira também se dashboards de Configuration Compliance perderam itens de IA: se perderam, procure-os no AI Security Exposure Management.",
+          "sources": [
+            {
+              "title": "Vulnerability Response Integration with Wiz release notes (Store)",
+              "url": "https://www.servicenow.com/docs/r/store-release-notes/store-secops-rn-vr-int-wiz.html",
+              "note": "Versões 32.10.1 e 4.3.2."
+            },
+            {
+              "title": "Wiz AI security findings now available in USEM (Community, funcionário ServiceNow, 21/09/2026)",
+              "url": "https://www.servicenow.com/community/secops-articles/wiz-ai-security-findings-now-available-in-usem/ta-p/3600572",
+              "note": "Aviso sobre o roteamento automático em dezembro."
+            }
+          ]
+        },
+        {
+          "module": "secops",
+          "subs": [
+            "VR / USEM"
+          ],
+          "kicker": "Documentação · tabelas atualizadas em 22/12/2026",
+          "title": "Unified Exposure Pipeline: um único app para conectar dezenas de scanners ao USEM",
+          "rows": [
+            [
+              "O que é",
+              "O <strong>Unified Exposure Pipeline</strong> (<code>sn_vul_int_cmn</code>) normaliza ativos, labels e detecções num formato só antes de chegarem ao USEM. A configuração fica no Security Exposure Management Workspace. A página de instalação é de 03/11; é a primeira vez que ele entra neste radar."
+            ],
+            [
+              "O que mudou agora",
+              "As duas tabelas de referência foram atualizadas em 22/12. Elas mostram o que cada scanner entrega (VIT, CVIT, AVIT, test results) e em que tabela grava. A lista tem Tenable, Wiz, Qualys, Rapid7, Microsoft Defender, CrowdStrike, Checkmarx One, BitSight Security Ratings e produtos da Armis, entre outros."
+            ],
+            [
+              "Atenção",
+              "<strong>Não dá para usar os dois modelos na mesma instância.</strong> A doc manda desativar todas as integrações padrão de scanner e limpar os dados delas antes de usar o pipeline."
+            ]
+          ],
+          "suggestion": "Não ative em produção para \"testar um scanner\". Use uma subprod vazia ou um clone descartável, compare os dados com a integração padrão e só então avalie a troca. Para quem está começando no USEM sem integração nenhuma, vale considerar desde o início.",
+          "howto": [
+            {
+              "title": "Configurar um scanner pelo Unified Exposure Pipeline",
+              "release": "Família Brazil · USEM",
+              "basis": "Resumo das páginas oficiais \"Install Unified Exposure Pipeline\" (03/11/2026) e \"Configure a scanner integration using the unified exposure pipeline\" (18/10/2026).",
+              "prereqs": [
+                "Role <code>admin</code>.",
+                "App Unified Exposure Pipeline (<code>sn_vul_int_cmn</code>) instalado, com entitlement válido.",
+                "Integrações padrão de scanner desativadas e com os dados limpos."
+              ],
+              "path": "Workspaces &gt; Security Exposure Management &gt; Administration",
+              "steps": [
+                "Na aba <strong>Integrations</strong>, selecione <strong>Add Integration</strong>.",
+                "Escolha o scanner e selecione <strong>Proceed to configure</strong>.",
+                "Em <strong>Prerequisites</strong>, leia os artigos do scanner e conclua as tarefas pedidas.",
+                "Em <strong>Instance setup</strong>, informe os dados da instância e as credenciais e selecione <strong>Save and continue</strong>.",
+                "Se quiser, preencha <strong>Additional configurations</strong> e selecione <strong>Save</strong>.",
+                "Na caixa Integration saved, selecione <strong>Test connection</strong>."
+              ],
+              "note": "<em>Sugestão:</em> só limpe os dados das integrações atuais depois de backup e aprovação.",
+              "docUrl": "https://www.servicenow.com/docs/r/security-management/add-scanner-integration-uep.html"
+            }
+          ],
+          "sources": [
+            {
+              "title": "Target tables for scanner integrations in unified exposure pipeline (docs, 22/12/2026)",
+              "url": "https://www.servicenow.com/docs/r/security-management/uep-scanners-target-tables.html"
+            },
+            {
+              "title": "Scanner integration exposures in unified exposure pipeline (docs, 22/12/2026)",
+              "url": "https://www.servicenow.com/docs/r/security-management/uep-scanners-asset-types.html"
+            },
+            {
+              "title": "Configure a scanner integration using the unified exposure pipeline (docs)",
+              "url": "https://www.servicenow.com/docs/r/security-management/add-scanner-integration-uep.html",
+              "note": "Aviso sobre não misturar os dois modelos."
+            }
+          ]
+        },
+        {
+          "module": "secops",
+          "subs": [
+            "VR / USEM",
+            "SIR",
+            "Threat Intelligence"
+          ],
+          "kicker": "Store · dezembro/2026",
+          "title": "CI lookup reavalia itens já casados, e outras correções de dezembro em SecOps",
+          "rows": [
+            [
+              "O que mudou",
+              "<ul><li><strong>Security Support Common 30.8.3:</strong> regras de CI lookup de maior prioridade voltam a avaliar itens casados por regras de menor prioridade. A regra por IP casa ativos que só têm IP e não cria mais dispositivos incompletos.</li><li>No mesmo app: phishing reportado por usuário não para mais em silêncio quando uma ingestion rule está sem rule type em instância atualizada.</li><li><strong>Threat Intelligence Support Common 13.8.7:</strong> <code>sn_si.read</code> não cria nem altera mais Related Attack Patterns; <code>sn_si.basic</code> passa a poder.</li><li><strong>NVD 30.7.6:</strong> a integração de CVEs não cai mais por timeout com volume grande.</li><li><strong>AI Security Exposure Management 2.3.4:</strong> criação de employee tasks a partir de posture findings, com sincronização com o Employee Center.</li><li><strong>USEM 31.3.3:</strong> o Migration assistant explica por que um plugin está travado e o que o destrava.</li><li><strong>AWS Security Hub 1.1.5, AWS Inspector 1.2.1, Veracode 30.3.3, FireEye HX 1.1.3 e Palo Alto NGFW 10.5.6:</strong> correções. No FireEye HX, IP e porta remotos vinham trocados; se você contornou no mapeamento, volte ao padrão.</li></ul>"
+            ],
+            [
+              "Por que importa",
+              "A correção do CI lookup pode mudar o CI de Discovered Items e, com ele, o dono das vulnerabilidades. É bom para o CMDB, mas pode mover itens entre grupos."
+            ]
+          ],
+          "suggestion": "Tire uma contagem de VITs por assignment group antes e depois do Security Support Common 30.8.3. Se analistas com role só de leitura editavam attack patterns, ajuste as roles antes do upgrade.",
+          "sources": [
+            {
+              "title": "Security Support Common release notes (Store, 30.8.3)",
+              "url": "https://www.servicenow.com/docs/r/store-release-notes/store-secops-rn-support-common.html"
+            },
+            {
+              "title": "Threat Intelligence Support Common release notes (Store, 13.8.7)",
+              "url": "https://www.servicenow.com/docs/r/store-release-notes/store-secops-rn-threat-intel-common.html"
+            },
+            {
+              "title": "NVD release notes (Store, 30.7.6)",
+              "url": "https://www.servicenow.com/docs/r/store-release-notes/store-secops-rn-vr-nvd.html"
+            },
+            {
+              "title": "AI Security Exposure Management release notes (Store, 2.3.4)",
+              "url": "https://www.servicenow.com/docs/r/store-release-notes/store-secops-rn-vr-ai-security-exposure-mgmt.html"
+            },
+            {
+              "title": "Unified Security Exposure Management release notes (Store, 31.3.3)",
+              "url": "https://www.servicenow.com/docs/r/store-release-notes/store-secops-rn-unified-security-exposure-mgmt.html"
+            },
+            {
+              "title": "AWS Security Hub release notes (Store, 1.1.5)",
+              "url": "https://www.servicenow.com/docs/r/store-release-notes/store-secops-rn-sir-int-aws-security-hub.html"
+            },
+            {
+              "title": "AWS Integration for Security Exposure Management release notes (Store, 1.2.1)",
+              "url": "https://www.servicenow.com/docs/r/store-release-notes/store-secops-rn-vr-aws-int-security-exposure-mgmt.html"
+            },
+            {
+              "title": "Veracode release notes (Store, 30.3.3)",
+              "url": "https://www.servicenow.com/docs/r/store-release-notes/store-secops-rn-vr-integration-with-veracode.html"
+            },
+            {
+              "title": "FireEye HX release notes (Store, 1.1.3)",
+              "url": "https://www.servicenow.com/docs/r/store-release-notes/store-secops-rn-sir-fireeye-hx.html"
+            },
+            {
+              "title": "Palo Alto Networks NGFW release notes (Store, 10.5.6)",
+              "url": "https://www.servicenow.com/docs/r/store-release-notes/store-secops-rn-palo-alto.html"
+            }
+          ]
+        },
+        {
+          "module": "irm",
+          "subs": [
+            "BCM",
+            "Operational Resilience"
+          ],
+          "kicker": "Store e documentação · dez/2026",
+          "title": "BCM e Operational Resilience: versões de dezembro e doc do plano de continuidade atualizada",
+          "rows": [
+            [
+              "O que mudou",
+              "<ul><li><strong>Business Continuity Planning 12.1.4:</strong> atualiza os requisitos de Usage Intelligence (dados de uso do app). A nota não cita mudança em planos, BIA ou exercícios.</li><li><strong>Operational Resilience 23.4.3:</strong> a scenario analysis aceita <strong>incidentes como fonte</strong> e estima o downtime como resultado do modelo. Os passos da análise ficaram configuráveis.</li><li><strong>Digital Operational Resilience Management 23.4.0 e Third-party Information Register 23.4.0 (DORA):</strong> correções no Register of Information, como booleanos em minúsculas no export, código da matriz em branco e registros individuais limitados à própria entidade.</li><li><strong>Doc:</strong> a página \"Create a business continuity plan\" foi atualizada em 23/12. Ela avisa que a role <code>sn_bcp.plan_manager</code> agora inclui <code>sn_doc.writer</code> (leitura e escrita nos modelos de documento).</li></ul>"
+            ],
+            [
+              "Por que importa",
+              "Usar incidentes reais para estimar downtime aproxima o cenário do que já aconteceu na empresa. Quem entrega o registro do DORA deve conferir as correções antes do próximo envio."
+            ],
+            [
+              "O que não mudou",
+              "Crisis Management, Crisis map e a integração com o Everbridge seguem nas versões de out/2026."
+            ]
+          ],
+          "suggestion": "Em Operational Resilience, escolha um serviço crítico com histórico de incidentes e compare o downtime estimado com o RTO da BIA. Em BCM, revise quem tem sn_bcp.plan_manager, porque agora essa pessoa também edita modelos de documento.",
+          "howto": [
+            {
+              "title": "Criar um plano de continuidade com dono individual ou grupo",
+              "release": "Família Brazil · Business Continuity Management",
+              "basis": "Resumo da página oficial \"Create a business continuity plan\" (docs, atualizada em 23/12/2026).",
+              "prereqs": [
+                "Role <code>sn_bcm.program_manager</code> ou <code>sn_bcm.planner</code>.",
+                "Para o filtro de grupo dono: <code>sn_bcp.plan_contributor</code> ou <code>sn_bcp.plan_manager</code>."
+              ],
+              "path": "Workspaces &gt; Business Continuity Workspace &gt; Planning",
+              "steps": [
+                "Na lista Planning, selecione <strong>New</strong> e preencha a aba <strong>Details</strong> (Name, Template, Type, Business Unit, Department, Expires).",
+                "Defina o <strong>Plan owner</strong>, o <strong>Plan owner group</strong> ou os dois. Um deles é obrigatório.",
+                "Na aba <strong>Scope</strong>, adicione o ativo principal e selecione <strong>Update dependencies</strong>. Atualize a página para ver o resultado.",
+                "Confira <strong>Finalized RTO</strong> e <strong>Finalized RPO</strong>, que vêm da BIA mais recente.",
+                "Adicione contribuidores no painel <strong>Contributors</strong> e registre as capacidades de recuperação na aba <strong>Documentation</strong>.",
+                "Preencha <strong>Recovery teams</strong>, <strong>Loss scenarios</strong> e <strong>Recovery tasks</strong>.",
+                "Selecione <strong>Save</strong>. O plano fica em Draft."
+              ],
+              "note": "Se escolher o grupo primeiro, o campo Plan owner só mostra membros dele. Para um dono de fora do grupo, preencha o Plan owner antes. A doc alerta para dependências cíclicas entre recovery tasks e para o limite de 10 níveis de planos ligados.",
+              "docUrl": "https://www.servicenow.com/docs/r/governance-risk-compliance/create-bcp-plan-in-uib-ws.html"
+            }
+          ],
+          "sources": [
+            {
+              "title": "GRC: Business Continuity Planning release notes (Store, 12.1.4)",
+              "url": "https://www.servicenow.com/docs/r/store-release-notes/store-grc-rn-business-continuity-planning.html"
+            },
+            {
+              "title": "GRC: Operational Resilience release notes (Store, 23.4.3)",
+              "url": "https://www.servicenow.com/docs/r/store-release-notes/store-grc-rn-operational-resilience.html"
+            },
+            {
+              "title": "Digital Operational Resilience Management release notes (Store, 23.4.0)",
+              "url": "https://www.servicenow.com/docs/r/store-release-notes/store-grc-rn-digital-operational-resilience-mgmt.html"
+            },
+            {
+              "title": "Digital Resilience Third-party Information Register release notes (Store, 23.4.0)",
+              "url": "https://www.servicenow.com/docs/r/store-release-notes/store-grc-rn-digital-resilience-third-party-info-register.html"
+            },
+            {
+              "title": "Create a business continuity plan (docs, 23/12/2026)",
+              "url": "https://www.servicenow.com/docs/r/governance-risk-compliance/create-bcp-plan-in-uib-ws.html"
+            }
+          ]
+        },
+        {
+          "module": "irm",
+          "subs": [
+            "Advanced Risk",
+            "Audit",
+            "TPRM",
+            "Continuous Authorization and Monitoring"
+          ],
+          "kicker": "Store · apps de IRM 23.4.x · dez/2026",
+          "title": "IRM de dezembro: projetos de risco param de fechar uns aos outros e o CAM exporta e importa objetos",
+          "rows": [
+            [
+              "O que mudou",
+              "<ul><li><strong>Advanced Risk 23.4.1:</strong> um Risk Assessment Project indo para Monitor fechava outro projeto sem relação, com os assessments. Agora só fecha o assessment anterior da mesma entidade e risco, e o projeto só fecha quando todos os assessments dele fecham.</li><li><strong>Audit 23.4.3 e Audit Workspace 23.4.1:</strong> um control test pode ser ligado a vários issues.</li><li><strong>Continuous Authorization and Monitoring Workspace 23.4.1:</strong> um POA&amp;M pode ser ligado a vários objetos, e dá para exportar e importar controles, baseline controls, evidências e POA&amp;Ms. O app base (23.4.1) traz correções de segurança.</li><li><strong>TPRM (Vendor Risk Management Workspace 23.4.2):</strong> suporte à deduplicação de empresas pelo plugin novo Company DeDuplication Management. Só vendor risk admins apagam vendor contacts. O botão Generate predicted issues só aparece com a skill de issue recommendation ativa.</li></ul>"
+            ],
+            [
+              "Por que importa",
+              "O erro do Advanced Risk começou com o suporte a múltiplas entidades e pode ter fechado projetos e avaliações que ainda valiam."
+            ]
+          ],
+          "suggestion": "Em Advanced Risk, procure projetos fechados na mesma data em que outro projeto foi para Monitor. A nota não diz que a correção reabre os antigos, então verifique caso a caso. As releases de janeiro/2027 (Project Elevate) vêm logo depois: avalie juntar os testes.",
+          "sources": [
+            {
+              "title": "GRC: Advanced Risk release notes (Store, 23.4.1)",
+              "url": "https://www.servicenow.com/docs/r/store-release-notes/store-grc-rn-advanced-risk.html"
+            },
+            {
+              "title": "GRC: Audit Management release notes (Store, 23.4.3)",
+              "url": "https://www.servicenow.com/docs/r/store-release-notes/store-grc-rn-audit-mgmt.html"
+            },
+            {
+              "title": "GRC: Continuous Authorization and Monitoring Workspace release notes (Store, 23.4.1)",
+              "url": "https://www.servicenow.com/docs/r/store-release-notes/store-grc-rn-continuous-authorization-monitor-ws.html"
+            },
+            {
+              "title": "GRC: Vendor Risk Management Workspace release notes (Store, 23.4.2)",
+              "url": "https://www.servicenow.com/docs/r/store-release-notes/store-grc-rn-vendor-risk-mgmt-workspace.html"
+            }
+          ]
+        },
+        {
+          "module": "irm",
+          "subs": [
+            "Estratégia e agentes",
+            "Licenciamento",
+            "Upgrades"
+          ],
+          "alert": true,
+          "kicker": "Store e documentação · dez/2026",
+          "title": "IA desligada por padrão em instalações novas, e AI Control Tower 7.2.0 com AI Passport e ações obrigatórias",
+          "rows": [
+            [
+              "O que mudou",
+              "<ul><li><strong>Skills e agentes de IA chegam desligados</strong> em instalações novas de Otto for IRM, IRM Foundation, Advanced e Prime, TPRM e TISC. Em upgrades, o que estava ativo continua ativo.</li><li><strong>Smart Assessment (Otto for SAE 23.4.2):</strong> a skill Smart Assessment Response Assist vem desativada. É preciso ligá-la no AI Admin Hub e na categoria do template. A nota não faz ressalva para quem já usava.</li><li><strong>AI Control Tower 7.2.0:</strong> primeira versão do <strong>AI Passport</strong> (1.0.1), registro assinado que diz quem é o agente, o que usa e qual o risco. O passaporte é revogado quando o agente é contido.</li><li><strong>Ação obrigatória 1:</strong> a role de admin do Control Tower passa a cobrir a administração da plataforma; inclua os antigos administradores AI steward no grupo Control Tower Admin.</li><li><strong>Ação obrigatória 2:</strong> plugins legados de health, engagement e productivity, tabelas de template v1 e endpoints antigos do cost wizard foram removidos.</li></ul>"
+            ],
+            [
+              "Por que importa",
+              "Uma skill \"sumida\" depois de uma instalação nova provavelmente só está desligada. No Control Tower, quem não ajustar o grupo pode perder administradores."
+            ],
+            [
+              "Atenção",
+              "Revogar o AI Passport não para o agente na plataforma dele. O sistema que consome o passaporte precisa checar a revogação e bloquear."
+            ]
+          ],
+          "suggestion": "Inclua no checklist de upgrade: listar skills ativas antes e depois, testar o Response Assist nos assessments e revisar os membros do Control Tower Admin.",
+          "howto": [
+            {
+              "title": "Revogar o AI Passport de um agente",
+              "release": "Família Brazil · Super Intelligence Control Tower (AI Control Tower)",
+              "basis": "Resumo da página oficial \"How to revoke an AI Passport\" (docs, atualizada em 10/12/2026).",
+              "prereqs": [
+                "Role <code>sn_ai_governance.ai_steward</code>.",
+                "Passaporte no estado Active."
+              ],
+              "steps": [
+                "No Super Intelligence Control Tower, selecione <strong>Inventory</strong> e abra o agente.",
+                "Na aba <strong>Overview</strong>, em Key details, selecione <strong>View</strong> ao lado de AI Passport.",
+                "No cabeçalho da página, selecione <strong>Revoke passport</strong>.",
+                "Informe o motivo (mínimo de 10 caracteres) e confirme em <strong>Revoke passport</strong>."
+              ],
+              "note": "O status muda para Revoked e aparece um aviso vermelho com data, hora e motivo. Para restaurar o acesso, é preciso emitir uma versão nova.",
+              "docUrl": "https://www.servicenow.com/docs/r/intelligent-experiences/aict-revoke-an-agent-passport.html"
+            }
+          ],
+          "sources": [
+            {
+              "title": "AI Control Tower release notes (Store, 7.2.0)",
+              "url": "https://www.servicenow.com/docs/r/store-release-notes/store-integrationhub-rn-ai-control-tower.html"
+            },
+            {
+              "title": "ServiceNow Otto for IRM release notes (Store, 23.4.0)",
+              "url": "https://www.servicenow.com/docs/r/store-release-notes/store-grc-rn-now-assist-irm.html"
+            },
+            {
+              "title": "Otto for Smart Assessment Engine release notes (Store, 23.4.2)",
+              "url": "https://www.servicenow.com/docs/r/store-release-notes/store-grc-rn-now-assist-smart-assessment-engine.html"
+            },
+            {
+              "title": "Otto for TPRM release notes (Store, 23.4.0)",
+              "url": "https://www.servicenow.com/docs/r/store-release-notes/store-grc-rn-now-assist-tprm.html"
+            },
+            {
+              "title": "Otto for TISC release notes (Store, 2.6.4)",
+              "url": "https://www.servicenow.com/docs/r/store-release-notes/store-secops-rn-now-assist-tisc.html"
+            },
+            {
+              "title": "AI Passport (docs, 22/12/2026)",
+              "url": "https://www.servicenow.com/docs/r/intelligent-experiences/aict-agent-passport.html"
+            }
+          ]
+        },
+        {
+          "module": "secops",
+          "subs": [
+            "Upgrades",
+            "Segurança da plataforma"
+          ],
+          "kicker": "Release notes · 22/12/2026",
+          "title": "Brazil Patch 4: 461 correções, e o aviso de CVEs de dezembro ganha mais versões na tabela",
+          "rows": [
+            [
+              "O que mudou",
+              "<ul><li>O <strong>Brazil Patch 4</strong> saiu em 22/12/2026 com 461 correções. As de segurança estão no KB3240670, que exige login e não foi lido.</li><li>Para IRM: campos de authorization boundary que sumiam após upgrade de Zurich para apps Australia 22.x (CAM, PRB2121820) e textos de política importados de DOCX que não se ajustavam ao celular (PRB2069711).</li><li>Para SecOps: na AI Search, usuário sem acesso à tabela de security incidents ainda via a fonte \"Security Incidents\" nos filtros.</li><li>O <strong>KB3241765</strong> (CVEs de dezembro) foi atualizado em 22/12. A tabela agora inclui Brazil Patch 3 e posteriores, Zurich 12b e Australia 7m, 8m e 9m.</li></ul>"
+            ],
+            [
+              "Por que importa",
+              "O texto do KB confirma que Patch 3 e Patch 4 já têm as três correções. A ServiceNow também diz que não identificou exploração das outras duas CVEs."
+            ]
+          ],
+          "suggestion": "Se você anotou as versões seguras na semana passada, refaça a conferência com a tabela nova. Quem planeja o Patch 4 deve incluir as escalações de On-Call Scheduling no teste, porque o momento em que elas disparam mudou.",
+          "sources": [
+            {
+              "title": "Brazil Patch 4 (release notes, 22/12/2026)",
+              "url": "https://www.servicenow.com/docs/r/release-notes/brazil-patch-4.html"
+            },
+            {
+              "title": "KB3241765 – December 2026 CVE Advisory Notification (Now Support, público, atualizado em 22/12/2026)",
+              "url": "https://support.servicenow.com/kb?id=kb_article_view&sysparm_article=KB3241765"
+            }
+          ]
+        },
+        {
+          "module": "irm",
+          "subs": [
+            "Regulatory Change"
+          ],
+          "kicker": "Community (administradora) · 21/12/2026",
+          "title": "Guia oficial para começar com Regulatory Change Management",
+          "rows": [
+            [
+              "O que é",
+              "Artigo de Mary Hain (administradora da Community) que explica o ciclo de um alerta regulatório, quem faz o quê, por onde começar e como o RCM se liga a riscos, auditoria, TPRM, BCM e AI Control Tower."
+            ],
+            [
+              "Destaques",
+              "<ul><li>Provedores com app na Store: Bloomberg Regology, Corlytics, Cube, LexisNexis, Templar Shield, Verano.ai e Wipro / Edgile. Também dá para usar RSS, importação em massa e cadastro manual.</li><li>Para ligar um provedor: instalar o RCM e o conector, conectar o feed por REST <strong>ou</strong> SFTP (não os dois), ativar os fluxos e mapear a taxonomia. O setup pede a role <code>sn_grc_reg_change.admin</code>.</li></ul>"
+            ],
+            [
+              "Por que importa",
+              "Ajuda a adotar por partes. O artigo sugere começar pela etapa que mais dói, não pelo ciclo inteiro."
+            ]
+          ],
+          "suggestion": "Se hoje o controle é em planilha, comece só com a entrada e a atribuição de alertas. Leve avaliação de impacto e planos de ação para uma segunda fase.",
+          "sources": [
+            {
+              "title": "Getting started with ServiceNow IRM's Regulatory Change Management (Community, Mary Hain, Administrator, 21/12/2026)",
+              "url": "https://www.servicenow.com/community/grc-articles/getting-started-with-irm-s-regulatory-change-management/ta-p/3630516"
+            }
+          ]
+        }
+      ],
+      "notes": "Correção: a edição nº 7 dizia que as páginas da Store republicadas em 17/12 não tinham versões novas, inclusive a de Business Continuity Planning. Hoje essas páginas trazem versões de dezembro/2026, reunidas nesta edição. As release notes da Store informam só o mês, não o dia. BCM: houve novidade (Business Continuity Planning 12.1.4, Operational Resilience 23.4.3, apps de DORA 23.4.0 e doc do plano atualizada em 23/12). Crisis Management, Crisis map e Everbridge seguem em out/2026, então o card do Everbridge não muda. Sem \"Como aplicar\": Wiz, pacote de SecOps, apps 23.4.x de IRM e Brazil Patch 4 são correções sem procedimento próprio; não achei página oficial para a scenario analysis com incidentes nem para o plugin Company DeDuplication Management; o guia de Regulatory Change é introdutório. Não lidos por exigirem login: KB3240670 e os FAQs das CVEs (KB3241763 e KB3241764). Newsroom: nenhum comunicado desde 17/12. Agenda: a data do Office Hours de janeiro foi calculada pela regra da página de inscrição (última terça do mês). Radar de erros: os registros novos vêm das release notes de Tenable, Wiz, Defender e Threat Intelligence. Para MISP, RSS, Checkmarx e BitSight não achei erros novos. No changelog da Checkmarx, a versão mais recente continua sendo a 1.0.37 (jun/2026). Nos fóruns, as buscas cobriram títulos e textos públicos da Community."
+    },
+    {
       "id": 7,
       "date": "2026-12-21",
       "period": "semana de 14/12 a 21/12/2026",
@@ -1354,6 +1906,20 @@ window.RADAR = {
 
   /* Agenda: eventos oficiais. A página esconde automaticamente os que já passaram. */
   events: [
+    {
+      "date": "2027-01-21",
+      "module": "secops",
+      "title": "A Fireside Chat with U.S. Bank: From Finding to Fix with Configuration Compliance in USEM",
+      "detail": "webinar online · Configuration Compliance e a ida do U.S. Bank para o USEM · 9h–10h PT (14h–15h em Brasília); quem se inscrever recebe a gravação",
+      "url": "https://www.servicenow.com/community/secops-events/a-fireside-chat-with-u-s-bank-from-finding-to-fix-with/ec-p/3631262"
+    },
+    {
+      "date": "2027-01-26",
+      "module": "secops",
+      "title": "Office Hours: Security Operations Applications (janeiro)",
+      "detail": "ServiceNow Exchange · online; a página de inscrição diz que acontece toda última terça do mês, às 8h PT (13h em Brasília)",
+      "url": "https://info.servicenow.com/ServiceNowExchange-SecurityandRisk-Solutions.html"
+    },
     {"date":"2026-12-29","module":"secops","title":"Office Hours: Security Operations Applications (dezembro)","detail":"ServiceNow Exchange · online; a página de inscrição diz que acontece toda última terça do mês, às 8h PT (13h em Brasília)","url":"https://info.servicenow.com/ServiceNowExchange-SecurityandRisk-Solutions.html"},
     { date: "2026-11-24", module: "secops", title: "Office Hours: Security Operations Applications", detail: "ServiceNow Exchange · online, perguntas livres ao time de produto de SecOps", url: "https://www.servicenow.com/community/secops-events/servicenow-exchange-office-hours-security-operations/ec-p/3622626" },
     {"date":"2026-11-18","module":"secops","title":"What's New &amp; What's Next for Security Case Management, Q4 2026","detail":"webinar do time de produto · SIR, TISC e Otto para SIR · 8h–9h PT (13h–14h em Brasília)","url":"https://www.servicenow.com/community/secops-events/what-s-new-amp-what-s-next-for-security-case-management-q4-2026/ev-p/3620823"},

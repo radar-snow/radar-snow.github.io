@@ -25,6 +25,7 @@ window.RADAR_INT = {
       "app": "Vulnerability Response Integration with Tenable",
       "builtBy": "ServiceNow",
       "compat": [
+        "A partir das versões 30.6.2 (USEM) e 6.2.6, os campos VPRv1 e VPRv2 não existem mais; Source Risk Score e Rating vêm do VPR.",
         "Exige Vulnerability Response 12.1 ou superior.",
         "Tenable.sc a partir da versão 5.13; Tenable.cs a partir da 5.0.1.",
         "Integração multi-source: dá para ter mais de uma instância Tenable. A primeira serve de modelo para as seguintes."
@@ -70,6 +71,42 @@ window.RADAR_INT = {
         "Para rescan sob demanda no Tenable.io, as integrações Tenable.io Template e Scan Credential precisam estar ativas (Tenable Vulnerability Integration &gt; Administration &gt; Integrations)."
       ],
       "issues": [
+        {
+          "level": "oficial",
+          "status": "mudança",
+          "date": "2026-12",
+          "added": "2026-12-28",
+          "problem": "Depois do upgrade para 30.6.2 (USEM) ou 6.2.6, os campos de risk score VPRv1 e VPRv2 somem dos registros do Tenable",
+          "fix": "Foram removidos da integração. Source Risk Score e Rating passam a vir direto do VPR. <em>Sugestão:</em> procure esses campos em risk rules, relatórios e scripts antes de atualizar.",
+          "src": {
+            "title": "Tenable release notes (Store, 30.6.2 e 6.2.6, dez/2026)",
+            "url": "https://www.servicenow.com/docs/r/store-release-notes/store-secops-rn-vr-integration-with-tenable.html"
+          }
+        },
+        {
+          "level": "oficial",
+          "status": "resolvido",
+          "date": "2026-12",
+          "added": "2026-12-28",
+          "problem": "Imports do Tenable WAS falham por IDs de vulnerabilidade duplicados",
+          "fix": "Corrigido nas versões 30.6.2 (USEM) e 6.2.6.",
+          "src": {
+            "title": "Tenable release notes (Store, 30.6.2 e 6.2.6, dez/2026)",
+            "url": "https://www.servicenow.com/docs/r/store-release-notes/store-secops-rn-vr-integration-with-tenable.html"
+          }
+        },
+        {
+          "level": "oficial",
+          "status": "resolvido",
+          "date": "2026-12",
+          "added": "2026-12-28",
+          "problem": "Imports do Tenable.cs devolvem erro HTTP 400 depois que a Tenable trocou nomes de campos; Last Scan Date e Last Found ficam sem valor correto",
+          "fix": "Corrigido na versão 30.6.2 (USEM). A nota da 6.2.6 não cita essa correção.",
+          "src": {
+            "title": "Tenable release notes (Store, 30.6.2, dez/2026)",
+            "url": "https://www.servicenow.com/docs/r/store-release-notes/store-secops-rn-vr-integration-with-tenable.html"
+          }
+        },
         {
           "level": "comunidade",
           "status": "contorno",
@@ -285,6 +322,10 @@ window.RADAR_INT = {
       ],
       "docs": [
         {
+          "title": "Tenable WAS: configurar pelo Setup Assistant",
+          "url": "https://www.servicenow.com/docs/r/security-management/application-vulnerability-response/configure-tenable-was-integration-using-setup-assistant.html"
+        },
+        {
           "title": "Preparing for the Tenable Vulnerability Integration",
           "url": __DOCS + "vulnerability-response/tenable-setup-checklist.html"
         },
@@ -315,6 +356,7 @@ window.RADAR_INT = {
       "app": "Vulnerability Response Integration with Wiz",
       "builtBy": "ServiceNow (substituiu os 3 apps feitos pela Wiz em 31/07/2025)",
       "compat": [
+        "A versão 32.10.1 (USEM) corrige a Wiz Issues e o tratamento de findings Rejected; a 4.3.2 (fora do USEM) não cita essas correções.",
         "Depende de Vulnerability Response e apps de suporte (NVD, Integration with CISA, job de CWE), Container Vulnerability Response e Configuration Compliance, que são assinaturas separadas.",
         "A partir das versões 30.3 (workspace USEM) e 1.3 (workspace legado), a chave de detecção do Host Vulnerability passou a usar UUID.",
         "Findings de AI security exigem a versão 32.8.4 ou superior e o escopo <code>read:ai_security_findings</code> na conta de serviço."
@@ -356,6 +398,42 @@ window.RADAR_INT = {
         "Depois de mudar a chave em Vulnerability Response &gt; Administration &gt; Configure Detection Granularity, rode um <strong>import completo</strong> para ver o efeito."
       ],
       "issues": [
+        {
+          "level": "oficial",
+          "status": "resolvido",
+          "date": "2026-12",
+          "added": "2026-12-28",
+          "problem": "A integração Wiz Issues falha em toda execução porque a data source não carrega as páginas; as mudanças feitas no Wiz nunca chegam à ServiceNow",
+          "fix": "Corrigido na versão 32.10.1 (USEM). <em>Sugestão:</em> depois do upgrade, rode a integração e compare os estados com o console do Wiz.",
+          "src": {
+            "title": "Wiz release notes (Store, 32.10.1, dez/2026)",
+            "url": "https://www.servicenow.com/docs/r/store-release-notes/store-secops-rn-vr-int-wiz.html"
+          }
+        },
+        {
+          "level": "oficial",
+          "status": "resolvido",
+          "date": "2026-12",
+          "added": "2026-12-28",
+          "problem": "Findings com status Rejected no Wiz criam detecções abertas; com o filtro Status em \"--None--\", eles também são importados",
+          "fix": "Corrigido na versão 32.10.1 (USEM).",
+          "src": {
+            "title": "Wiz release notes (Store, 32.10.1, dez/2026)",
+            "url": "https://www.servicenow.com/docs/r/store-release-notes/store-secops-rn-vr-int-wiz.html"
+          }
+        },
+        {
+          "level": "oficial",
+          "status": "resolvido",
+          "date": "2026-12",
+          "added": "2026-12-28",
+          "problem": "Findings de model risk (AI Security) resolvidos no Wiz nunca fecham na ServiceNow, porque chegam sem estado",
+          "fix": "Corrigido na versão 32.10.1 (USEM).",
+          "src": {
+            "title": "Wiz release notes (Store, 32.10.1, dez/2026)",
+            "url": "https://www.servicenow.com/docs/r/store-release-notes/store-secops-rn-vr-int-wiz.html"
+          }
+        },
         {
           "level": "oficial",
           "status": "contorno",
@@ -502,6 +580,7 @@ window.RADAR_INT = {
       "app": "Microsoft Defender integration for Security Operations",
       "builtBy": "ServiceNow",
       "compat": [
+        "A partir da versão 4.1.2, o mapeamento por close code exige pelo menos um SIR close code para cada Classification Code.",
         "A Microsoft adiou para março/2027 a descontinuação da experiência do Sentinel no portal Azure. Quem usa a integração Sentinel com SIR deve migrar para a do Defender portal.",
         "A integração tem um utilitário de migração que converte perfis Sentinel em perfis Defender (KB2795226).",
         "Ambientes de nuvem suportados: GLOBAL, US-GOV-GCC-HIGH, US-GOV-DOD e CHINA."
@@ -541,6 +620,54 @@ window.RADAR_INT = {
         "Teste a volta: feche um incidente no SIR e confira o status no Defender."
       ],
       "issues": [
+        {
+          "level": "oficial",
+          "status": "mudança",
+          "date": "2026-12",
+          "added": "2026-12-28",
+          "problem": "Perfil de incidentes do Defender não salva depois do upgrade para 4.1.2 quando usa \"Incident classification-SIR close code mapping\" com mapeamento incompleto",
+          "fix": "É a regra nova: cada Classification Code precisa de pelo menos um SIR close code. Perfis incompletos continuam ingerindo, mas complete o mapeamento antes de editar ou copiar. O passo a passo está na edição nº 8.",
+          "src": {
+            "title": "Microsoft Defender Incident ingestion release notes (Store, 4.1.2, dez/2026)",
+            "url": "https://www.servicenow.com/docs/r/store-release-notes/store-secops-rn-sir-ms-defender-incident-ingestion-int-sec-ops.html"
+          }
+        },
+        {
+          "level": "oficial",
+          "status": "resolvido",
+          "date": "2026-12",
+          "added": "2026-12-28",
+          "problem": "Client secret e access tokens do OAuth aparecem em texto puro no system log (com debug ligado ou quando falha a busca de incidentes de exemplo)",
+          "fix": "Corrigido na versão 4.1.2. A nota não fala em limpar logs antigos. <em>Sugestão:</em> se o debug já esteve ligado, gere um client secret novo e restrinja o acesso aos logs.",
+          "src": {
+            "title": "Microsoft Defender Incident ingestion release notes (Store, 4.1.2, dez/2026)",
+            "url": "https://www.servicenow.com/docs/r/store-release-notes/store-secops-rn-sir-ms-defender-incident-ingestion-int-sec-ops.html"
+          }
+        },
+        {
+          "level": "oficial",
+          "status": "resolvido",
+          "date": "2026-12",
+          "added": "2026-12-28",
+          "problem": "Com agregação de incidentes ativa, o limite diário de criação de security incidents é atingido cedo demais e bloqueia novos incidentes",
+          "fix": "Corrigido na versão 4.1.2: só contam os incidentes do Defender que criam um security incident novo.",
+          "src": {
+            "title": "Microsoft Defender Incident ingestion release notes (Store, 4.1.2, dez/2026)",
+            "url": "https://www.servicenow.com/docs/r/store-release-notes/store-secops-rn-sir-ms-defender-incident-ingestion-int-sec-ops.html"
+          }
+        },
+        {
+          "level": "oficial",
+          "status": "limitação",
+          "date": "2026-12",
+          "added": "2026-12-28",
+          "problem": "Create Indicator do Microsoft Defender for Endpoint falha para IPs, domínios e URLs com a ação Block and Remediate",
+          "fix": "O Defender só aceita Block and Remediate para hashes de arquivo. A partir da versão 1.3.6 do app, a work note mostra o motivo da falha junto com a lista de observables.",
+          "src": {
+            "title": "Defender for Endpoint release notes (Store, 1.3.6, dez/2026)",
+            "url": "https://www.servicenow.com/docs/r/store-release-notes/store-secops-rn-sir-ms-defender.html"
+          }
+        },
         {
           "level": "servicenow",
           "status": "observação",
@@ -687,6 +814,18 @@ window.RADAR_INT = {
         "Técnicas revogadas pela MITRE ficam marcadas como revoked e não podem ser usadas."
       ],
       "issues": [
+        {
+          "level": "oficial",
+          "status": "mudança",
+          "date": "2026-12",
+          "added": "2026-12-28",
+          "problem": "Usuário com a role <code>sn_si.read</code> não consegue mais criar nem alterar Related Attack Patterns",
+          "fix": "Mudança de permissão no Threat Intelligence Support Common 13.8.7. Agora <code>sn_si.basic</code> pode criar e editar. Revise as roles dos analistas.",
+          "src": {
+            "title": "Threat Intelligence Support Common release notes (Store, 13.8.7, dez/2026)",
+            "url": "https://www.servicenow.com/docs/r/store-release-notes/store-secops-rn-threat-intel-common.html"
+          }
+        },
         {
           "added": "2026-11-09",
           "level": "comunidade",
@@ -1091,7 +1230,7 @@ window.RADAR_INT = {
           "date": "2026-12",
           "added": "2026-12-14",
           "problem": "Em Personal Developer Instance, as tabelas de Application Vulnerability Response (ex.: <code>sn_vul_app_vulnerable_item</code>) aparecem vazias até para admin, a REST API devolve \"[]\" na leitura e 403 na criação. As ACLs chamam <code>sn_sec_cmn.EntitlementUtils.hasEntitlement('sn_vul', 'vr_application_vulnerability_response')</code>, que retorna false na PDI",
-          "fix": "Sem resposta até 14/12. Pelo relato, os registros existem (o demo data carrega cerca de 5.000 AVITs), mas ficam ocultos por falta do entitlement de AVR. Afeta quem testa integrações que gravam em AVR, como a do Checkmarx One, em PDI. <em>Sugestão:</em> teste em uma subprod com a licença de Application Vulnerability Response, não em PDI.",
+          "fix": "Atualizado em 28/12: outro usuário respondeu só com a indicação do KB0794197, sem explicar; a thread não está marcada como resolvida e o KB não foi lido. Pelo relato, os registros existem (o demo data carrega cerca de 5.000 AVITs), mas ficam ocultos por falta do entitlement de AVR. Afeta quem testa integrações que gravam em AVR, como a do Checkmarx One, em PDI. <em>Sugestão:</em> teste em uma subprod com a licença de Application Vulnerability Response, não em PDI.",
           "src": {
             "title": "Application Vulnerability Response returns no records on a developer instance (Community, usuário, dez/2026)",
             "url": "https://www.servicenow.com/community/secops-forum/application-vulnerability-response-returns-no-records-on-a/td-p/3629338"
