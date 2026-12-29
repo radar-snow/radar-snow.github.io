@@ -10,7 +10,7 @@ var __BG_DEPREC = {
   "fix": "A doc da Brazil avisa que quem tem assinatura ativa ainda pode ativar o plugin por um <strong>plugin activation request</strong> (processo descrito no KB0867184). <em>Sugestão:</em> trate a Brazil como a última release suportada e planeje a substituição antes do próximo upgrade."
 };
 window.RADAR_INT = {
-  "reviewed": "2026-12-22",
+  "reviewed": "2026-12-29",
   "release": "Brazil",
   "tag": "HRSD",
   "items": [
@@ -188,6 +188,18 @@ window.RADAR_INT = {
         "As tarefas do SuccessFactors aparecem em View to dos."
       ],
       "issues": [
+        {
+          "added": "2026-12-29",
+          "level": "oficial",
+          "status": "resolvido",
+          "date": "2026-12",
+          "problem": "SuccessFactors Learning Spoke: respostas com falha ou diferentes de 201, sem corpo de erro, são informadas como sucesso com saídas vazias",
+          "fix": "Corrigido no <strong>SuccessFactors Learning Spoke 1.1.2</strong>, que é um app separado do SuccessFactors spoke. <em>Sugestão:</em> se você usa o spoke de Learning, revise execuções antigas marcadas como sucesso e com saída vazia.",
+          "src": {
+            "title": "SuccessFactors Learning Spoke release notes, v1.1.2",
+            "url": "https://www.servicenow.com/docs/r/store-release-notes/store-integrationhub-rn-successfactors-learning-spoke.html"
+          }
+        },
         {
           "added": "2026-12-22",
           "level": "oficial",
@@ -602,6 +614,18 @@ window.RADAR_INT = {
         "Uma ação do spoke de teste no Flow Designer lista arquivos do OneDrive sem erro de autorização."
       ],
       "issues": [
+        {
+          "added": "2026-12-29",
+          "level": "oficial",
+          "status": "mudança",
+          "date": "2026-12",
+          "problem": "OneDrive Spoke for Document Service Framework: o arquivo mais recente passa a ser copiado mesmo sem versão nova no OneDrive/SharePoint",
+          "fix": "Mudança da versão <strong>4.0.2</strong> desse app, separado do OneDrive spoke. <em>Sugestão:</em> se você usa edição colaborativa de documentos, teste se o arquivo que volta para a instância é o esperado.",
+          "src": {
+            "title": "Microsoft OneDrive Spoke for Document Service Framework release notes, v4.0.2",
+            "url": "https://www.servicenow.com/docs/r/store-release-notes/store-integrationhub-rn-microsoft-onedrive-doc-service.html"
+          }
+        },
         {
           "added": "2026-12-22",
           "level": "oficial",

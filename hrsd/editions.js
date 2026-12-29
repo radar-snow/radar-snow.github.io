@@ -3,6 +3,243 @@ var RN = "https://www.servicenow.com/docs/r/release-notes/";
 window.RADAR = {
   "editions": [
     {
+      "id": 4,
+      "date": "2026-12-29",
+      "period": "22 a 29 dez/2026 (EmployeeWorks, Otto e correções da Store)",
+      "summary": [
+        {
+          "tag": "upgrade",
+          "module": "warn",
+          "html": "<strong>EmployeeWorks Web App Extended</strong> agora é outro plugin: <code>sn_ex_emp_hub_mw_adv</code>. O ID antigo mudou de nome e virou app de apoio."
+        },
+        {
+          "tag": "IA",
+          "module": "warn",
+          "html": "<strong>Casos de RH em respostas do Otto:</strong> um relato na Community aponta o Knowledge Graph como origem provável. Vale testar o acesso no seu portal."
+        },
+        {
+          "tag": "EmployeeWorks",
+          "module": "secops",
+          "html": "<strong>Delegação planejada</strong> nas preferências e visões de itens abertos e concluídos em Tasks and Requests."
+        },
+        {
+          "tag": "correções",
+          "module": "secops",
+          "html": "<strong>Recommended Actions 45.0.3 e Alumni Center 4.3.6</strong> corrigem acesso em RH e o perfil de ex-funcionários."
+        }
+      ],
+      "items": [
+        {
+          "module": "secops",
+          "subs": [
+            "EmployeeWorks"
+          ],
+          "kicker": "EmployeeWorks Web App Extended · dez/2026",
+          "title": "O plugin do EmployeeWorks Extended mudou de ID",
+          "rows": [
+            [
+              "O que mudou",
+              "<ul><li>Até novembro, o nome ServiceNow EmployeeWorks Web App Extended era do plugin <code>sn_ex_emp_hub_adv</code>. Ele agora se chama <strong>Employee Experience Extended App Services</strong>, funciona como app de apoio e é instalado automaticamente.</li><li>O app a instalar daqui para frente é o novo <strong>ServiceNow EmployeeWorks Web App Extended</strong>, com o ID <code>sn_ex_emp_hub_mw_adv</code>.</li><li>O Employee Slate (built for Now Assist) passa a se chamar <strong>Now Assist Virtual Agent Web App</strong> (<code>sn_ex_emp_hub_na</code>).</li></ul>"
+            ],
+            [
+              "Por que importa",
+              "O mesmo nome já pertenceu a dois plugins. A ServiceNow orienta conferir o ID na Store, não só o nome. Configurações, dados e funções continuam iguais, segundo o post."
+            ],
+            [
+              "Atenção",
+              "<ul><li>Quem testou a versão de outubro ou novembro em subprodução ainda encontra essa versão na Store para instalar em produção.</li><li>Problema conhecido: antes da Australia Patch 10 ou da Brazil Patch 4, o ServiceNow Otto for Setup pode mostrar o nome antigo após instalar o Now Assist Virtual Agent Web App 1.7.2. O app funciona. A correção é atualizar a instância e instalar o Otto for Setup 7.0.0.</li></ul>"
+            ]
+          ],
+          "suggestion": "Procure os dois IDs na lista de apps de cada instância e registre qual está instalado antes da próxima atualização. Troque também o ID em documentos de implantação e em pipelines que instalam o app pelo identificador.",
+          "sources": [
+            {
+              "title": "EmployeeWorks and Now Assist Virtual Agent Web App: what to install starting December 2026",
+              "url": "https://www.servicenow.com/community/sn-employeeworks-blog/employeeworks-and-now-assist-virtual-agent-web-app-what-to/ba-p/3630830",
+              "note": "blog de funcionário ServiceNow, 22/12/2026"
+            },
+            {
+              "title": "ServiceNow EmployeeWorks Web App Extended release notes",
+              "url": "https://www.servicenow.com/docs/r/store-release-notes/store-rn-esm-sn-employeeworks-web-app-extended.html",
+              "note": "Store Version History, v1.0.2, 17/12/2026"
+            }
+          ]
+        },
+        {
+          "module": "secops",
+          "subs": [
+            "EmployeeWorks"
+          ],
+          "kicker": "EmployeeWorks Web App · dez/2026",
+          "title": "Delegação planejada e visão de itens abertos e concluídos",
+          "rows": [
+            [
+              "Delegates",
+              "<ul><li>A pessoa define um delegado com início e fim, em <strong>Preferences &gt; Delegates</strong>, e escolhe quais tarefas ele cobre. Em setembro só dava para delegar item a item.</li><li>A aba só aparece com o plugin <strong>Granular Delegation</strong> instalado e as regras configuradas. Quem já delega no Employee Center não precisa configurar nada novo.</li></ul>"
+            ],
+            [
+              "Tasks and Requests",
+              "Um controle no topo mostra se a lista é de itens abertos ou finalizados. Sem tarefas abertas, a página pode abrir direto na aba Requests, e o admin liga ou desliga essa troca na própria página."
+            ],
+            [
+              "Microsites",
+              "Os microsites do Employee Center Pro podem ser reutilizados nas páginas de tópico. A doc pede para revisá-los no modo escuro, que o Employee Center não tinha, e avisa que cores fixadas pelo autor podem sobrepor o tema."
+            ]
+          ],
+          "suggestion": "Antes das férias coletivas ou de licenças longas, combine com os gestores o uso da delegação com datas, para aprovações de RH não ficarem paradas. Confira nas regras quais tarefas sensíveis de RH podem ser delegadas.",
+          "sources": [
+            {
+              "title": "What's New in ServiceNow EmployeeWorks Web App (December 2026)",
+              "url": "https://www.servicenow.com/community/sn-employeeworks-blog/what-s-new-in-servicenow-employeeworks-web-app-december-2026/ba-p/3630823",
+              "note": "blog de funcionário ServiceNow, 22/12/2026"
+            },
+            {
+              "title": "Delegates",
+              "url": "https://www.servicenow.com/docs/r/employee-service-management/employee-experience-foundation/delegates-empworks.html",
+              "note": "docs oficiais, atualizado em 22/12/2026"
+            },
+            {
+              "title": "Microsites",
+              "url": "https://www.servicenow.com/docs/r/employee-service-management/va-web-app-extended-microsites.html",
+              "note": "docs oficiais, atualizado em 09/12/2026"
+            }
+          ],
+          "howto": [
+            {
+              "featured": true,
+              "title": "ajustar ou desligar os Favoritos no EmployeeWorks",
+              "release": "Brazil, versões de dezembro/2026 do EmployeeWorks Web App",
+              "basis": "Procedimento \"Configure Favorites\" da documentação oficial.",
+              "prereqs": [
+                "Role <code>admin</code>.",
+                "Os Favoritos vêm ligados por padrão."
+              ],
+              "path": "All &gt; AI Experience &gt; ServiceNow EmployeeWorks Web App",
+              "steps": [
+                "Navegue até <strong>All &gt; AI Experience &gt; ServiceNow EmployeeWorks Web App</strong>.",
+                "Abra a aba <strong>AI Experience Properties</strong> e selecione a propriedade de favoritos.",
+                "Para desligar, defina <code>enable</code> como <code>false</code> no campo <strong>Value</strong>.",
+                "Para trocar o ícone, defina <code>icon</code> com o nome de um ícone.",
+                "Para renomear a página, defina <code>title</code> com um nome diferente de Favorites.",
+                "Salve e confira o resultado no portal."
+              ],
+              "note": "Desligar esconde a ação de favoritar, o item da barra lateral e a página Favorites. Se você usa outro dos plugins compatíveis, repita os passos nele. <em>Sugestão:</em> em portais em português, aproveite o <code>title</code> para traduzir o nome da página.",
+              "docUrl": "https://www.servicenow.com/docs/r/employee-service-management/employee-experience-foundation/eslate-configure-favorites.html"
+            }
+          ]
+        },
+        {
+          "module": "secops",
+          "subs": [
+            "IA (Otto)",
+            "Case and Knowledge"
+          ],
+          "kicker": "Otto e AI Search no Employee Center · Community, 25/12/2026",
+          "title": "Casos de RH podem aparecer em respostas do Otto no Employee Center",
+          "rows": [
+            [
+              "O relato",
+              "Um cliente viu dados de HR Case em respostas geradas pelo Otto na busca do <code>/esc</code>, mesmo sem HR Case entre as fontes do Search Profile. O log do prompt trazia a seção \"KG_INFORMATION (HR Case)\"."
+            ],
+            [
+              "O que a ServiceNow respondeu",
+              "<ul><li>Um funcionário apontou o <strong>Knowledge Graph</strong> como origem provável: os Summary Genius Results podem usar esse conteúdo além das fontes indexadas.</li><li>Ele ressalva que isso não prova que aqueles casos deveriam ser visíveis para quem buscou. Se a pessoa recebeu dados de um caso que não pode ler, a orientação é tratar como possível exposição, guardar as evidências e abrir um caso no suporte.</li></ul>"
+            ],
+            [
+              "O que dá para ajustar",
+              "<ul><li>Rever o schema do Knowledge Graph usado pela experiência ou desativar o Summary Genius Result afetado.</li><li>O KB2925695 cita a propriedade <code>sn_ais_assist.disable_knowledge_graph_nlq_on_portal</code>. O artigo trata de registros de usuário na busca do portal e avisa que ela também desliga o Knowledge Graph no Virtual Agent, no Now Assist Panel e nos Genius Results.</li></ul>"
+            ]
+          ],
+          "suggestion": "É um relato único e ainda sem solução aceita. Mesmo assim, faça um teste simples em subprodução: busque o mesmo assunto como o dono do caso e como alguém sem acesso, e compare as respostas e o log do prompt.",
+          "sources": [
+            {
+              "title": "HR Cases Appearing in Otto-Generated Answers in Employee Center",
+              "url": "https://www.servicenow.com/community/hrsd-forum/hr-cases-appearing-in-otto-generated-answers-in-employee-center/td-p/3631512",
+              "note": "fórum HRSD, com resposta de funcionário ServiceNow, 25/12/2026"
+            },
+            {
+              "title": "KB2925695: User Records are searchable on portal when Knowledge Graph is enabled",
+              "url": "https://support.servicenow.com/kb?id=kb_article_view&sysparm_article=KB2925695",
+              "note": "ServiceNow Support"
+            }
+          ]
+        },
+        {
+          "module": "secops",
+          "subs": [
+            "IA (Otto)",
+            "EmployeeWorks"
+          ],
+          "kicker": "IA desligada por padrão · versões de dez/2026",
+          "title": "Release notes divergem sobre a IA que já está em uso",
+          "rows": [
+            [
+              "O que dizem",
+              "<ul><li><strong>Otto for HRSD 13.7.1:</strong> os workflows em uso param de rodar até serem ativados.</li><li><strong>EmployeeWorks Web App 1.7.1:</strong> muitos recursos de IA passam a vir desligados, mas os que estão em uso <strong>continuam ligados</strong> após o upgrade.</li></ul>"
+            ],
+            [
+              "Por que importa",
+              "Para RH, a nota específica do Otto for HRSD é a mais restritiva e segue publicada assim. O alerta da edição nº 3 continua valendo."
+            ]
+          ],
+          "suggestion": "Não conte com nenhum dos dois comportamentos. Anote o estado das skills, dos agentes e dos workflows antes de atualizar em subprodução e compare depois.",
+          "sources": [
+            {
+              "title": "EmployeeWorks Web App Version 1.7.1",
+              "url": "https://www.servicenow.com/docs/r/release-notes/employeeworks-rn-2026-12.html",
+              "note": "release notes da Brazil, atualizado em 14/12/2026"
+            },
+            {
+              "title": "ServiceNow Otto for HRSD release notes",
+              "url": "https://www.servicenow.com/docs/r/store-release-notes/store-rn-hr-now-assist-hrsd.html",
+              "note": "Store Version History, v13.7.1, 17/12/2026"
+            }
+          ]
+        },
+        {
+          "module": "secops",
+          "subs": [
+            "Case and Knowledge",
+            "Employee Center"
+          ],
+          "kicker": "ServiceNow Store · dez/2026",
+          "title": "Correções em Recommended Actions, Alumni Center e Employee Profile",
+          "rows": [
+            [
+              "Recommended Actions 45.0.3",
+              "<ul><li>Corrige o acesso às recomendações em HRSD quando o processamento assíncrono está ligado.</li><li>A ação Open record abre o formulário certo para subtipos de caso filho.</li><li>Abrir a janela de Add link in worknote não conclui mais a orientação.</li></ul>"
+            ],
+            [
+              "Alumni Center 4.3.6",
+              "Ex-funcionários passam a conseguir atualizar seus dados pessoais no perfil e ver todos os seus casos no painel lateral do HR Case. O item Get Support aparece na posição certa e abre a janela de suporte."
+            ],
+            [
+              "Employee Profile 14.3.4",
+              "Corrige problemas no widget My Team e nos campos Assignable by."
+            ]
+          ],
+          "suggestion": "Se o time desistiu das Recommended Actions porque elas não apareciam nos casos de RH, vale testar de novo após atualizar. No Alumni Center, teste com um usuário externo real, não com um admin.",
+          "sources": [
+            {
+              "title": "Recommended Actions release notes",
+              "url": "https://www.servicenow.com/docs/r/store-release-notes/store-rn-csm-rec-actions.html",
+              "note": "Store Version History, 17/12/2026"
+            },
+            {
+              "title": "Alumni Center release notes",
+              "url": "https://www.servicenow.com/docs/r/store-release-notes/store-rn-hr-alumni-service-center.html",
+              "note": "Store Version History, 17/12/2026"
+            },
+            {
+              "title": "Employee Profile release notes",
+              "url": "https://www.servicenow.com/docs/r/store-release-notes/store-rn-hr-employee-profile.html",
+              "note": "Store Version History, 17/12/2026"
+            }
+          ]
+        }
+      ],
+      "notes": "Nenhum app de HR da Store recebeu versão nova depois de 17/12/2026. As correções do último item são daquela leva e não tinham entrado na edição nº 3. Os dois posts do EmployeeWorks saíram em 22/12, dia da edição anterior."
+    },
+    {
       "id": 3,
       "date": "2026-12-22",
       "period": "25 nov a 22 dez/2026 (versões da ServiceNow Store e EmployeeWorks)",
