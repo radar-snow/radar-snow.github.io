@@ -3,6 +3,288 @@ var RN = "https://www.servicenow.com/docs/r/release-notes/";
 window.RADAR = {
   "editions": [
     {
+      "id": 6,
+      "date": "2026-12-29",
+      "period": "23 a 29/12/2026 (Brazil Patch 4, Australia Patch 10 e Zurich Patch 14, lançados em 22/12)",
+      "summary": [
+        {
+          "tag": "catálogo",
+          "module": "warn",
+          "html": "<strong>ACL de campo passa a valer nos reference qualifiers:</strong> a mudança atinge campos e variáveis de catálogo e está no Brazil Patch 4, no Australia Patch 10 e no Zurich Patch 14. Teste os formulários com usuários sem role antes do upgrade."
+        },
+        {
+          "tag": "on-call",
+          "module": "warn",
+          "html": "<strong>A mudança do On-Call já está disponível:</strong> Brazil Patch 4 e Australia Patch 10 saíram em 22/12. Quem tem business rule com <code>setUseEngines(false)</code> precisa checar antes de atualizar."
+        },
+        {
+          "tag": "change",
+          "module": "secops",
+          "html": "<strong>Change Lockdown:</strong> o Brazil Patch 4 corrige uma UI policy action que podia sumir em silêncio no upgrade e o flow de aprovação que abria como corrompido."
+        },
+        {
+          "tag": "ia",
+          "module": "secops",
+          "html": "<strong>KB content creation AI agent:</strong> gerava artigos mesmo com a skill KB generation desligada. Corrigido no Brazil Patch 4 e no Australia Patch 10."
+        },
+        {
+          "tag": "tutorial",
+          "module": "secops",
+          "html": "<strong>Tutorial da semana:</strong> como conferir no incidente se o escalonamento de on-call chegou a quem devia."
+        }
+      ],
+      "items": [
+        {
+          "module": "secops",
+          "subs": [
+            "Service Catalog",
+            "Upgrade e segurança"
+          ],
+          "alert": true,
+          "kicker": "Brazil Patch 4 · Australia Patch 10 · Zurich Patch 14 · PRB2152598 · KB3241264",
+          "title": "Reference qualifiers passam a respeitar as ACLs de campo",
+          "rows": [
+            [
+              "O que mudou",
+              "As ACLs de campo são aplicadas na avaliação dos reference qualifiers de campos e de variáveis de catálogo. No Brazil Patch 4, é o primeiro item da lista de correções de maior impacto."
+            ],
+            [
+              "Onde",
+              "Nas três famílias, nos patches de 22/12/2026."
+            ],
+            [
+              "O que a doc não diz",
+              "As release notes trazem só o título. Os detalhes estão no KB3241264, citado nas notas da Australia e da Zurich, que exige login e não foi lido."
+            ],
+            [
+              "Por que importa",
+              "<em>Interpretação do Radar:</em> um filtro que usa um campo que o solicitante não pode ler pode passar a devolver outra lista, ou lista vazia, no portal."
+            ]
+          ],
+          "suggestion": "Leia o KB3241264 no Now Support antes de agendar o upgrade. Em subprod, liste as variáveis de referência com reference qualifier, veja quais campos cada filtro usa e teste os itens mais pedidos como um usuário sem role. Testar só como admin tende a esconder o problema.",
+          "sources": [
+            {
+              "title": "Brazil Patch 4 release notes",
+              "url": "https://www.servicenow.com/docs/r/release-notes/brazil-patch-4.html",
+              "note": "docs oficiais"
+            },
+            {
+              "title": "Australia Patch 10 release notes",
+              "url": "https://www.servicenow.com/docs/r/australia/release-notes/australia-patch-10.html",
+              "note": "docs oficiais"
+            },
+            {
+              "title": "Zurich Patch 14 release notes",
+              "url": "https://www.servicenow.com/docs/r/zurich/release-notes/zurich-patch-14.html",
+              "note": "docs oficiais"
+            },
+            {
+              "title": "KB3241264",
+              "url": "https://support.servicenow.com/kb?id=kb_article_view&sysparm_article=KB3241264",
+              "note": "KB oficial, exige login; não lido"
+            }
+          ]
+        },
+        {
+          "module": "secops",
+          "subs": [
+            "Incident",
+            "Upgrade e segurança"
+          ],
+          "alert": true,
+          "kicker": "On-Call Scheduling · Brazil Patch 4 · Australia Patch 10 · PRB2088853",
+          "title": "On-Call: a mudança anunciada na edição nº 5 já pode ser instalada",
+          "rows": [
+            [
+              "O que mudou",
+              "Os dois patches saíram em 22/12. A doc confirma que, por padrão, a ação da trigger rule começa depois que o registro é salvo no banco."
+            ],
+            [
+              "Propriedade",
+              "<code>com.snc.on_call_rotation.trigger_rule.safe_event_dispatch</code> vem como <code>true</code>. Em <code>false</code>, a instância pode processar a regra antes do salvamento, e a notificação pode falhar de forma intermitente."
+            ],
+            [
+              "Atenção",
+              "Mesmo com <code>true</code>, o escalonamento pode falhar se uma business rule desliga os engines com <code>setUseEngines(false)</code>. As configurações afetadas estão na edição nº 5 e no KB3235156."
+            ],
+            [
+              "Também novo",
+              "<code>com.snc.trigger_rules.wf_context_flush_days_ago</code> define por quantos dias ficam os registros de <code>trigger_rule_wf_context</code> antes da limpeza diária. O padrão é 45."
+            ]
+          ],
+          "suggestion": "Antes do upgrade, procure business rules ativas com <code>setUseEngines</code> nas tabelas com trigger rule e nas tabelas pai. Depois, crie um incidente de teste, reatribua para outro grupo e siga o tutorial abaixo para ver quem foi acionado.",
+          "howto": [
+            {
+              "featured": true,
+              "title": "acompanhar um escalonamento de on-call pelo incidente",
+              "release": "Brazil",
+              "basis": "Procedimento \"Track the progress of an escalation\" da documentação oficial.",
+              "prereqs": [
+                "Qualquer role que permita ler incidentes.",
+                "Log de escalonamento ligado: propriedade <code>com.snc.on_call_rotation.log_escalations</code> em <code>true</code>, que é o padrão."
+              ],
+              "path": "Incident &gt; abrir o incidente &gt; campo Assignment group",
+              "steps": [
+                "Abra o incidente que acionou o on-call.",
+                "No campo <strong>Assignment group</strong>, veja o ícone <strong>On-Call Escalation Tracking</strong>. Verde indica escalonamento ativo; preto, encerrado.",
+                "Selecione o ícone para abrir a janela de acompanhamento.",
+                "Em <strong>Escalation Path</strong>, confira o horário de início, o grupo e o turno responsável.",
+                "Na linha do tempo, veja as respostas: check verde preenchido é aceito, check vazio é pulado e X vermelho é recusado.",
+                "Selecione o horário ou o nome da pessoa para ver, na aba <strong>Contact Information</strong>, horários, meios de contato e respostas."
+              ],
+              "note": "O escalonamento é cancelado quando o incidente muda para um grupo sem trigger rule correspondente. Quem tem <code>rota_admin</code> ou <code>admin</code> também pode consultar All &gt; On-Call Scheduling &gt; Escalations &gt; Escalation Logs.",
+              "docUrl": "https://www.servicenow.com/docs/r/it-service-management/on-call-scheduling/track-escalation-progress-oncall.html"
+            }
+          ],
+          "sources": [
+            {
+              "title": "Brazil Patch 4 release notes",
+              "url": "https://www.servicenow.com/docs/r/release-notes/brazil-patch-4.html",
+              "note": "docs oficiais"
+            },
+            {
+              "title": "Australia Patch 10 release notes",
+              "url": "https://www.servicenow.com/docs/r/australia/release-notes/australia-patch-10.html",
+              "note": "docs oficiais"
+            },
+            {
+              "title": "System properties for On-Call Scheduling",
+              "url": "https://www.servicenow.com/docs/r/it-service-management/on-call-scheduling/on-call-properties.html",
+              "note": "docs oficiais, atualizado em 11/12/2026"
+            },
+            {
+              "title": "Track the progress of an escalation",
+              "url": "https://www.servicenow.com/docs/r/it-service-management/on-call-scheduling/track-escalation-progress-oncall.html",
+              "note": "docs oficiais"
+            },
+            {
+              "title": "KB3235156",
+              "url": "https://support.servicenow.com/kb?id=kb_article_view&sysparm_article=KB3235156",
+              "note": "KB oficial citado na doc; não lido"
+            }
+          ]
+        },
+        {
+          "module": "secops",
+          "subs": [
+            "Change",
+            "Upgrade e segurança"
+          ],
+          "kicker": "Brazil Patch 4 · PRB2115891 e PRB2101966",
+          "title": "Change Lockdown: regra que sumia no upgrade e flow que abria corrompido",
+          "rows": [
+            [
+              "UI policy action ausente",
+              "O registro de fábrica do <code>com.snc.change_management.lockdown</code> tinha um sys_id que podia colidir com outro já existente. Nesse caso, o upgrade pulava o arquivo e a regra do formulário de change não existia na instância."
+            ],
+            [
+              "Como aparece",
+              "Sem erro na tela. O sinal é uma linha \"Duplicate entry\" com o sys_id <code>4c5d6e7f8a9b0c1d2e3f4a5b6c7d8e9f</code> no log de upgrade do banco."
+            ],
+            [
+              "Flow de aprovação",
+              "O flow \"Change Lockdown - Request Approval\" abria com a mensagem de flow corrompido depois do upgrade."
+            ]
+          ],
+          "suggestion": "Se você usa Change Lockdown, consulte <code>sys_ui_policy_action</code> por esse sys_id. Se não houver registro, a restrição não está valendo no formulário, e vale antecipar o Patch 4.",
+          "sources": [
+            {
+              "title": "Brazil Patch 4 release notes",
+              "url": "https://www.servicenow.com/docs/r/release-notes/brazil-patch-4.html",
+              "note": "docs oficiais"
+            }
+          ]
+        },
+        {
+          "module": "secops",
+          "subs": [
+            "Service Operations Workspace",
+            "Incident",
+            "Service Catalog"
+          ],
+          "kicker": "Brazil Patch 4 · correções que não estavam no Patch 3 nem no 3m",
+          "title": "Correções no SOW, no incidente e no catálogo",
+          "rows": [
+            [
+              "SOW",
+              "Enviar e-mail pela aba Communicate do incidente falhava às vezes com erro inesperado (PRB1959387). Apagar o texto de um filtro de coluna não removia o filtro da lista (PRB2101604). O componente Catalog Item mostrava só um anexo (PRB2064954)."
+            ],
+            [
+              "Incident",
+              "ACLs criadas por apps com escopo em <code>task_time_worked</code> podiam esconder os registros de tempo de quem não tem o role daquele app. Faltavam ACLs globais (PRB2086436)."
+            ],
+            [
+              "Catálogo",
+              "Catalog client scripts com UI type desktop não rodavam nas variáveis do RITM na experiência AIUX (PRB2138663)."
+            ],
+            [
+              "Change",
+              "A tradução da descrição das perguntas de Assess Risk não aparecia no SOW (PRB2059559)."
+            ],
+            [
+              "Desempenho",
+              "O job PA Forecast Job Schedule podia consumir memória até derrubar nós em instâncias grandes (PRB2085646)."
+            ],
+            [
+              "Em outras famílias",
+              "O Australia Patch 10 também traz PRB2064954, PRB2138663 e PRB2085646. No Zurich Patch 14, quem tem só <code>catalog_builder_editor</code> volta a ver UI policy e client script no Catalog Builder (PRB2091274)."
+            ]
+          ],
+          "suggestion": "Se técnicos reclamam que o time worked sumiu, procure ACLs de apps com escopo em <code>task_time_worked</code> antes de mexer em roles: o PRB2086436 descreve esse sintoma.",
+          "sources": [
+            {
+              "title": "Brazil Patch 4 release notes",
+              "url": "https://www.servicenow.com/docs/r/release-notes/brazil-patch-4.html",
+              "note": "docs oficiais"
+            },
+            {
+              "title": "Australia Patch 10 release notes",
+              "url": "https://www.servicenow.com/docs/r/australia/release-notes/australia-patch-10.html",
+              "note": "docs oficiais"
+            },
+            {
+              "title": "Zurich Patch 14 release notes",
+              "url": "https://www.servicenow.com/docs/r/zurich/release-notes/zurich-patch-14.html",
+              "note": "docs oficiais"
+            }
+          ]
+        },
+        {
+          "module": "secops",
+          "subs": [
+            "IA (Otto)",
+            "Upgrade e segurança"
+          ],
+          "kicker": "Brazil Patch 4 · Australia Patch 10 · PRB2139146 e PRB2088628",
+          "title": "Agente que criava artigos com a skill desligada e MCP Server com tokens da Okta",
+          "rows": [
+            [
+              "Criação de artigos",
+              "O KB content creation AI agent vinha ativo e gerava artigos mesmo com a skill KB generation (ITSM, CSM ou HR) desligada. Agora ele para e avisa que a skill não está ligada, e vem inativo em instalações novas."
+            ],
+            [
+              "MCP Server",
+              "Clientes externos com token OAuth emitido pela Okta falhavam na autenticação, com erro de emissor não confiável, mesmo com a configuração feita conforme a doc."
+            ]
+          ],
+          "suggestion": "Se você desligou a skill KB generation por decisão de governança, confira no AI Agent Studio se o agente está ativo e desative-o até aplicar o patch. Depois, revise os artigos criados a partir de incidentes nesse período.",
+          "sources": [
+            {
+              "title": "Brazil Patch 4 release notes",
+              "url": "https://www.servicenow.com/docs/r/release-notes/brazil-patch-4.html",
+              "note": "docs oficiais"
+            },
+            {
+              "title": "Australia Patch 10 release notes",
+              "url": "https://www.servicenow.com/docs/r/australia/release-notes/australia-patch-10.html",
+              "note": "docs oficiais"
+            }
+          ]
+        }
+      ],
+      "notes": "Esta edição cobre patches lançados em 22/12, no mesmo dia da edição nº 5, que ainda dizia que o Patch 4 não estava disponível. Só entraram correções que não constam nas notas do Brazil Patch 3 e do Patch 3m. As release notes dos principais apps de ITSM na Store seguem as de 17/12, e as da Brazil para Change, Incident, Request, Service Catalog e SOW seguem de setembro. Os KBs citados não foram lidos."
+    },
+    {
       "id": 5,
       "date": "2026-12-22",
       "period": "16 a 22/12/2026 (versões da Store de dezembro e Brazil Patch 3m)",

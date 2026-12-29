@@ -7,7 +7,7 @@ var __EXP = __D + "employee-service-management/employee-experience-foundation/";
 var __KB = "https://support.servicenow.com/kb?id=kb_article_view&sysparm_article=";
 var __IBM = "https://ibmresilient.github.io/resilient-community-apps/fn_service_now/docs/install_guide/README.html";
 window.RADAR_INT = {
-  "reviewed": "2026-12-22",
+  "reviewed": "2026-12-29",
   "release": "Brazil",
   "tag": "ITSM",
   "items": [
@@ -51,6 +51,7 @@ window.RADAR_INT = {
           "steps": [
             "Ajuste <code>sn_host</code>, <code>sn_api_uri</code> e <code>sn_table_name</code>.",
             "Informe a credencial da ServiceNow. Se houver opção de <code>sn_api_key</code>, prefira-a a usuário e senha (veja o alerta de Basic Auth abaixo).",
+            "Para usar <code>sn_api_key</code>, crie também na ServiceNow a API key, um inbound authentication profile e uma API access policy ligada a ele. Se os dois métodos estiverem preenchidos, a API key tem precedência.",
             "Opcional: <code>render_rich_text</code> para manter notas em HTML."
           ]
         }
@@ -60,6 +61,23 @@ window.RADAR_INT = {
         "Adicione uma nota e um anexo no incidente da ServiceNow e confira se chegam no SOAR."
       ],
       "issues": [
+        {
+          "added": "2026-12-29",
+          "level": "fabricante",
+          "status": "ver KB",
+          "date": "2026-06",
+          "problem": "Na configuração inicial com SIR, a criação do registro volta HTTP 500 com <code>ScopeAccessNotGrantedException: create access to sn_si_incident not granted</code>",
+          "fix": "A IBM diz que alguns clientes precisam de permissões específicas na ServiceNow; a solução completa exige login no site da IBM e não foi lida. A página é de junho de 2026. <em>Sugestão:</em> confira primeiro se o usuário de integração tem <code>sn_si.integration_user</code> e veja o acesso entre escopos em System Logs &gt; Application Logs.",
+          "src": { "title": "QRadar SOAR: ServiceNow returning HTTP 500 for sn_si_incident (IBM)", "url": "https://www.ibm.com/support/pages/qradar-soar-servicenow-returning-http-500-snsiincident" }
+        },
+        {
+          "added": "2026-12-29",
+          "level": "fabricante",
+          "status": "observação",
+          "problem": "Depois de criar a API access policy só com o perfil de API key, chamadas com usuário e senha para a mesma API deixam de funcionar",
+          "fix": "Comportamento descrito no guia da IBM: se o perfil de API key é o único da policy, Basic Auth fica bloqueado naquela API. Para aceitar os dois durante a migração, inclua também um perfil de basic auth na policy.",
+          "src": { "title": "ServiceNow Installation Guide (IBM)", "url": __IBM }
+        },
         {
           "added": "2026-12-22",
           "level": "oficial",
@@ -181,7 +199,8 @@ window.RADAR_INT = {
       "compat": [
         "Notificações acionáveis exigem <strong>ITSM Pro</strong>; chat agente-usuário e Employee Center funcionam com ITSM Standard ou superior.",
         "Instalar o ITSM for Microsoft 365 dispensa instalar o Conversational Integration with Microsoft Teams separado.",
-        "Aprovações com e-Signature ainda não são suportadas no Teams."
+        "Aprovações com e-Signature ainda não são suportadas no Teams.",
+        "Versão mais recente na Store: IT Service Management for Microsoft 365 <strong>2.12.4</strong> (dez/2026), que só atualiza os apps dependentes (<a href=\"https://www.servicenow.com/docs/r/store-release-notes/store-rn-itsm-ms-365.html\">histórico de versões</a>)."
       ],
       "vendorSide": [
         "Conta com papel <strong>Global Administrator</strong> no Microsoft 365 para dar o consentimento de administrador.",
@@ -216,6 +235,15 @@ window.RADAR_INT = {
       ],
       "issues": [
         {
+          "added": "2026-12-29",
+          "level": "comunidade",
+          "status": "ver KB",
+          "date": "2026-07",
+          "problem": "Com app self-configured, o portal não abre dentro do Teams e mostra \"Security constraints prevent access to requested page\"; no navegador funciona e as notificações continuam chegando",
+          "fix": "Na resposta aceita, o usuário resolveu com o KB3137145, indicado pelo Now Support, e limpeza de cache. Outro usuário relatou o erro desde o Zurich Patch 10 HF 3 e disse que outros dois KBs não bastaram. O KB3137145 não foi lido.",
+          "src": { "title": "Microsoft Teams Integration: Security constraints prevent access (Community, solução aceita, jul/2026)", "url": "https://www.servicenow.com/community/developer-forum/microsoft-teams-integration-quot-security-constraints-prevent/m-p/3576941" }
+        },
+        {
           "added": "2026-11-13",
           "level": "oficial",
           "status": "limitação",
@@ -246,6 +274,7 @@ window.RADAR_INT = {
         { "title": "IT Service Management integration with Microsoft Teams and Microsoft 365", "url": __EXP + "sn-ms-teams.html" },
         { "title": "Integrating ServiceNow with Microsoft Teams and Microsoft 365", "url": __EXP + "setup-sn-ms-teams.html" },
         { "title": "ServiceNow for Microsoft Teams and Microsoft 365", "url": __EXP + "c_ServiceNowForMSTeams.html" },
+        { "title": "Notify connector com app próprio: passo a passo e diferenças de tela (Community, funcionário ServiceNow, nov/2026)", "url": "https://www.servicenow.com/community/itsm-articles/setting-up-the-notify-connector-for-microsoft-teams-with-a-self/ta-p/3624567" },
         { "title": "Collaboration services (Teams e Slack em incidentes)", "url": __D + "it-service-management/collaboration-services/collab-services-tcm.html" }
       ]
     }
